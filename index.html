@@ -661,6 +661,16 @@ body:has(#nb:not([hidden])) #ja-copyright,body:has(.nb:not([hidden])) #ja-copyri
 .tlab{background:#eef0ff!important;color:#4338ca!important;font-weight:700}
 .kpi b{font:700 26px/1.1 Inter,system-ui,sans-serif!important;letter-spacing:-.02em}
 @media(max-width:600px){.top h1,.top #setBtn span{display:none!important}}
+.ckgrid{grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:5px!important}
+.cks{padding:4px 2px 3px!important;border-width:2px!important;border-radius:10px!important}
+.cks svg{width:26px!important;height:26px!important}
+.cks b{font-size:10.5px!important;font-weight:600;line-height:1.25}
+.cks .st{font-size:9px!important;padding:0 4px!important;margin-top:1px!important}
+.cks .gb{width:12px!important;height:12px!important;font-size:7.5px!important;line-height:12px!important;top:2px!important;left:2px!important}
+.ckcol h4{font:700 14px Inter,system-ui,sans-serif!important}
+@media(max-width:600px){.ckgrid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+.cks .st{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+@media(max-width:1000px) and (min-width:761px){.cklay:not(.noside){grid-template-columns:190px minmax(0,1fr)!important}.cks b{font-size:10px!important}.cks .st{font-size:8.5px!important;padding:0 3px!important}}
 </style>
 </head>
 <body>
@@ -1132,7 +1142,7 @@ function viewCk(){const c=C();c.checks=c.checks||[];
  <div class="ckbar"><i style="width:${n.S/T*100}%;background:#2fa36b"></i><i style="width:${n.L/T*100}%;background:#ffc93c"></i><i style="width:${n.E/T*100}%;background:#7d8cff"></i></div>
  <div class="row" style="margin:0"><button data-act="ckAll">Mark all submitted</button><button data-act="ckWow">Give card…</button><button data-act="ckCopy" ${n.M?'':'disabled'}>Copy missing names</button><button data-act="ckArch" class="${!k.arch&&n.M==0?'pri':''}">${k.arch?'Unarchive':'Archive'}</button><button data-act="ckRename">Rename</button><button data-act="ckReset">Clear ticks</button><button class="ghost" data-act="ckDel" style="color:var(--tom)">Delete</button></div><p class="note" id="ckMsg" aria-live="polite" style="margin:6px 0 0"></p></div>
  <div class="row" style="margin:14px 0 10px"><span class="seg" role="group" aria-label="Show">${[['all','Everyone'],['in','Handed in'],['S','On time'],['L','Late'],['E','Excused'],['miss','Missing']].map(([a,b])=>`<button data-ckf="${a}" aria-pressed="${ckFilter==a}">${b}${a=='all'?'':` <small>${a=='in'?n.S+n.L:a=='miss'?n.M:n[a]}</small>`}</button>`).join('')}</span><span class="seg" role="group" aria-label="Order">${[['col','By row'],['az','A–Z'],['seat','Seat order']].map(([a,b])=>`<button data-cks="${a}" aria-pressed="${ckSort==a}">${b}</button>`).join('')}</span><span class="note">Tap: missing → submitted → late → excused</span></div>
- ${(()=>{const tileF=s=>{const v=k.st[s.id]||'M';return `<button class="cks ${v}" data-ckt="${s.id}">${S.showG!==false?gb(s):''}${v=='S'&&ckJust==s.id?`<span class="stamp">${tick}</span>`:v=='S'?`<span class="stamp" style="animation:none">${tick}</span>`:''}${av(s.av,0,s.g)}<b>${esc(s.name)}</b><span class="st">${CKS[v]}</span></button>`};
+ ${(()=>{const tileF=s=>{const v=k.st[s.id]||'M';return `<button class="cks ${v}" data-ckt="${s.id}">${S.showG!==false?gb(s):''}${v=='S'&&ckJust==s.id?`<span class="stamp">${tick}</span>`:v=='S'?`<span class="stamp" style="animation:none">${tick}</span>`:''}${av(s.av,0,s.g)}<b>${esc(s.name)}</b><span class="st">${v=='S'?'On time':CKS[v]}</span></button>`};
   if(!list.length)return `<div class="empty">${ckFilter=='miss'?'Nobody is missing. Well done, class!':ckFilter=='L'?'Nobody is late.':ckFilter=='E'?'Nobody is excused.':'No students here.'}</div>`;
   if(ckSort!='col')return `<div class="ckgrid">${list.map(tileF).join('')}</div>`;
   const S2=seatsOf(c),colOf=id=>{const i=S2.map.indexOf(id);return i<0?-1:Math.floor(i/S2.size)%S2.cols},groups={};list.forEach(s=>{const g=colOf(s.id);(groups[g]=groups[g]||[]).push(s)});
