@@ -881,6 +881,19 @@ main:has(.selbar){padding-bottom:140px!important}
 .crow .cno{width:20px}
 .crow .pts{min-width:30px;height:26px;line-height:26px;padding:0 6px;font-size:13px}
 .crow .gbd{flex:none;width:7px;height:7px;border-radius:50%;margin-right:-2px}.crow .gbd.B{background:#3b82f6}.crow .gbd.G{background:#ec4899}
+/* compact, cute class goal bar */
+.goalbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(100deg,#fff8e1 0%,#fff1f6 55%,#f1efff 100%);border:1px solid #fde7b0;border-radius:16px;padding:8px 10px 8px 12px;margin:0 0 8px;box-shadow:0 2px 8px #f59e0b14}
+.gb-egg{display:flex;align-items:center;gap:8px;flex:none}.gb-egg .cegg{filter:drop-shadow(0 2px 2px #e59a0033);animation:eggbob 3s ease-in-out infinite}
+@keyframes eggbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
+.gb-egg b{display:block;font:800 24px/1 Fredoka,"Baloo 2",Nunito,sans-serif;color:#b45309}.gb-egg span{font-size:11px;font-weight:700;color:#92400e}
+.gb-prog{flex:1 1 150px;min-width:130px}.gb-l{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#92400e;margin-bottom:3px}.gb-l b{color:#b45309}
+.gb-bar{height:10px;border-radius:6px;background:#fde7b0;overflow:hidden}.gb-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#fbbf24,#f97316);transition:width .4s}
+.gb-tiers{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:0 1 auto}
+.gbt{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:12px;background:#ffffffb3;border:1px solid #eadfcf;color:#64748b;white-space:nowrap}
+.gbt small{font-weight:800;color:#94a3b8}.gbt.got{color:#334155}.gbt.on{background:#fff;border-color:#f59e0b;color:#92400e;box-shadow:0 0 0 2px #fde68a}
+.gb-next{font-size:11px;font-weight:600;color:#a16207;white-space:nowrap}
+.gb-act{display:flex;gap:6px;flex:none;margin-left:auto}.gb-act button{min-height:34px!important;border-radius:17px!important;padding:0 12px!important;font-size:12.5px!important}
+.gb-spin{animation:spinpulse 1.6s ease-in-out infinite}@keyframes spinpulse{50%{box-shadow:0 0 0 5px #a78bfa55!important}}
 </style>
 </head>
 <body>
@@ -926,7 +939,7 @@ const icOf=k=>IC[k.ic]?k.ic:(k.pts>0?'star':'cloud');
 const icon=(k,fill)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[icOf(k)]}" fill="${fill||'currentColor'}"/></svg>`;
 const SAMPLE=['Aisha','Ben','Chen Wei','Dhruv','Elena','Farah','Gabriel','Hana','Irfan','Jia Yi','Kai','Lina','Marcus','Nur','Omar','Priya'];
 const SAMPLE_G={Aisha:'G',Ben:'B','Chen Wei':'B',Dhruv:'B',Elena:'G',Farah:'G',Gabriel:'B',Hana:'G',Irfan:'B','Jia Yi':'G',Kai:'B',Lina:'G',Marcus:'B',Nur:'G',Omar:'B',Priya:'G'};
-const DEFAULT_TIERS=[{from:1,name:'Bronze',items:['5 minutes free time','Music while we work','Brain-break game','Sit with a friend','Stickers for everyone','Teacher tells a joke']},{from:5,name:'Silver',items:['15 minutes game time','Draw on the whiteboard','Homework pass (one task)','Show and tell','Lesson outdoors','Class picks the read-aloud']},{from:10,name:'Gold',items:['Class party','Movie session','Pyjama day','Extra PE time','Class picnic','Mystery surprise']}];
+const DEFAULT_TIERS=[{from:10,name:'Bronze',items:['5 minutes free time','Music while we work','Brain-break game','Sit with a friend','Stickers for everyone','Teacher tells a joke']},{from:25,name:'Silver',items:['15 minutes game time','Draw on the whiteboard','Homework pass (one task)','Show and tell','Lesson outdoors','Class picks the read-aloud']},{from:50,name:'Gold',items:['Class party','Movie session','Pyjama day','Extra PE time','Class picnic','Mystery surprise']}];
 function newClass(name,names){return{id:uid(),name,students:names.map((n,i)=>({id:uid(),name:n,g:SAMPLE_G[n]||'',av:Math.floor(Math.random()*1e6)})),cards:DEFAULT_CARDS.map(c=>({...c})),eggGoal:10,avType:'animal',panel:'goal',grade:'',layout:'single',log:[],att:{},checks:[],clog:[],mySubj:[],rw:{tiers:JSON.parse(JSON.stringify(DEFAULT_TIERS)),spins:[]}}}
 let S={classes:[newClass('Year 4 Maple',SAMPLE)],cur:0,v:1};
 S.classes[0].sample=true;
@@ -1101,7 +1114,8 @@ function awardFx(k,stus,label){const good=k.pts>0,shown=stus.slice(0,8);
   <div class="awTxt">${esc(k.name)}</div><small>${who}${!label&&stus.length==1?' · now '+ptsOf(C(),stus[0].id)+' points':''}</small></div>`,2300,()=>{
   beep(good);if(good)confetti(stus.length>3?200:120);else if(!RM){const b=document.createElement('div');b.id='rainBox';b.innerHTML=Array.from({length:40},()=>`<i class="rain" style="left:${Math.random()*100}vw;animation-delay:${-Math.random()}s;animation-duration:${.6+Math.random()*.5}s"></i>`).join('');document.body.appendChild(b)}})}
 function tierOf(c,egg){const ts=c.rw.tiers;let t=ts[0],i=0;ts.forEach((x,k)=>{if(egg>=x.from){t=x;i=k}});return{t,i}}
-const pendingSpins=c=>Math.max(0,Math.floor(classPts(c)/c.eggGoal)-c.rw.spins.length);
+const lastEgg=c=>c.rw.spins.reduce((m,s,i)=>Math.max(m,s.egg||i+1),0),nextEgg=c=>Math.max(lastEgg(c)+1,Math.min(...c.rw.tiers.map(t=>+t.from||1)));
+const pendingSpins=c=>Math.max(0,Math.floor(classPts(c)/c.eggGoal)-nextEgg(c)+1);
 let rwRot=0,rwBusy=false;
 function drawWheelOn(cv,it){const x=cv.getContext('2d'),n=Math.max(it.length,1),R=cv.width/2;x.clearRect(0,0,cv.width,cv.width);
  it.forEach((t,i)=>{const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n;x.beginPath();x.moveTo(R,R);x.arc(R,R,R-4,a0,a1);x.fillStyle=COLS[i%10];x.fill();x.strokeStyle='#fff';x.lineWidth=4;x.stroke();
@@ -1110,13 +1124,13 @@ function drawWheelOn(cv,it){const x=cv.getContext('2d'),n=Math.max(it.length,1),
 function tierLadder(c,light){const e=Math.floor(classPts(c)/c.eggGoal),cur=tierOf(c,Math.max(1,e)).i;return `<div class="tiers">${c.rw.tiers.map((t,i)=>`<div class="${i==cur?'on':''}" ${light&&i!=cur?'style="background:var(--panel)"':''}><span>${esc(t.name)} rewards</span><span>from egg ${t.from}</span></div>`).join('')}</div>`}
 function openReward(){const c=C(),pend=pendingSpins(c);rwRot=0;
  if(!pend){const last=c.rw.spins.slice(-8).reverse();openSheet(`<div class="row" style="margin:0"><h2 style="font-size:26px">Reward wheel</h2><button class="ghost" data-act="close">Close</button></div><p>No reward spins waiting. Every golden egg unlocks one spin, and bigger rewards unlock at higher tiers.</p>${tierLadder(c,true)}<h3 style="font-size:18px;margin:14px 0 6px">Rewards won</h3><div class="hist">${last.length?last.map(s=>`<div><span>Egg ${s.egg} · ${esc(s.prize)}</span><span class="note">${esc(s.tier)} · ${dt(s.t)}</span></div>`).join(''):'<p class="note">None yet.</p>'}</div>`);return}
- const egg=c.rw.spins.length+1,{t,i}=tierOf(c,egg);
+ const egg=nextEgg(c),{t,i}=tierOf(c,egg);
  openSheet(`<div class="rwhead"><span class="tag T${Math.min(i+1,3)}">${esc(t.name)} tier</span><h2 style="margin-top:6px">Golden egg ${egg} reward!</h2><p class="note" style="margin:4px 0 8px">${pend>1?pend+' spins waiting':'Spin the wheel for a class reward'}</p></div>
  <div class="wheelbox" style="margin:10px auto;width:min(320px,76vw)"><canvas id="rwWheel" width="680" height="680"></canvas></div>
  <div class="prize" id="rwPrize" aria-live="polite"></div>
  <div class="row" style="justify-content:center"><button class="pri" data-act="rwSpin" id="rwBtn" style="min-width:160px;font-size:18px">Spin!</button><button data-act="close">Later</button></div>`);
  drawWheelOn($('#rwWheel'),t.items)}
-function rewardSpin(){if(rwBusy)return;const c=C();if(!pendingSpins(c))return;const egg=c.rw.spins.length+1,{t}=tierOf(c,egg),it=t.items,i=Math.floor(Math.random()*it.length),seg=360/it.length;
+function rewardSpin(){if(rwBusy)return;const c=C();if(!pendingSpins(c))return;const egg=nextEgg(c),{t}=tierOf(c,egg),it=t.items,i=Math.floor(Math.random()*it.length),seg=360/it.length;
  rwBusy=true;$('#rwBtn').disabled=true;rwRot=rwRot-(rwRot%360)+360*6+(360-(i*seg+seg/2));$('#rwWheel').style.transform=`rotate(${rwRot}deg)`;
  let k=0;const tk=setInterval(()=>{sfx('tick');if(++k>22)clearInterval(tk)},150);
  setTimeout(()=>{rwBusy=false;c.rw.spins.push({t:Date.now(),egg,tier:t.name,prize:it[i]});save();renderEgg();if(tab=='class')render();const pz=$('#rwPrize');if(!pz)return;pz.textContent=it[i];sfx('egg');confetti(220);
@@ -1276,6 +1290,12 @@ function clsSorted(c){const st=c.students.slice(),k=c.listSort||'no',num=s=>{con
 function cRow(s,c,abs){const p=ptsOf(c,s.id),on=sel.has(s.id);
  return `<div class="crow${on?' on':''}${abs?' abs':''}"><button class="cck" data-csel="${s.id}" aria-pressed="${on}" aria-label="Select ${esc(s.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
  <button class="cmain" data-stu="${s.id}" aria-label="Give ${esc(s.name)} a card"><span class="cno">${s.no?esc(s.no):''}</span>${av(s.av,0,s.g)}<span class="cnm"><b>${esc(s.name)}</b>${s.cls||abs?`<small>${esc(clsLabel(s.cls)||'')}${abs?`${s.cls?' · ':''}absent`:''}</small>`:''}</span>${S.showG!==false&&s.g?`<i class="gbd ${s.g}" title="${s.g=='B'?'Boy':'Girl'}"></i>`:''}<span class="pts ${p<0?'lo':''} ${bumped.has(s.id)?'bump':''}">${p}</span></button></div>`}
+const cuteEgg=(w,gold)=>`<svg class="cegg" viewBox="0 0 40 46" width="${w}" height="${w*1.15}" aria-hidden="true"><defs><linearGradient id="egG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe17a"/><stop offset="1" stop-color="#ffb627"/></linearGradient></defs><ellipse cx="20" cy="25" rx="16" ry="19.5" fill="${gold?'url(#egG)':'#eef0f6'}" stroke="${gold?'#e59a00':'#d5d9e4'}" stroke-width="1.6"/><ellipse cx="14" cy="16" rx="4" ry="6" fill="#fff" opacity=".6"/>${gold?'<circle cx="14.5" cy="27" r="1.9" fill="#4a2c00"/><circle cx="25.5" cy="27" r="1.9" fill="#4a2c00"/><circle cx="15.2" cy="26.3" r=".6" fill="#fff"/><circle cx="26.2" cy="26.3" r=".6" fill="#fff"/><ellipse cx="11" cy="31" rx="2.6" ry="1.6" fill="#ff8fa3" opacity=".7"/><ellipse cx="29" cy="31" rx="2.6" ry="1.6" fill="#ff8fa3" opacity=".7"/><path d="M17.5 31q2.5 2.4 5 0" fill="none" stroke="#4a2c00" stroke-width="1.5" stroke-linecap="round"/>':''}</svg>`;
+function goalBar(c){const w=classPts(c),g=c.eggGoal,e=Math.floor(w/g),r=w%g,ts=c.rw.tiers,cur=ts.filter(t=>e>=t.from).pop(),nx=ts.find(t=>e<t.from),pend=pendingSpins(c),med={bronze:'🥉',silver:'🥈',gold:'🥇'};
+ return `<section class="goalbar" aria-label="Class goal"><div class="gb-egg">${cuteEgg(34,true)}<div><b>${e}</b><span>golden egg${e==1?'':'s'}</span></div></div>
+ <div class="gb-prog"><div class="gb-l"><span>Next egg</span><b>${r}/${g}</b></div><div class="gb-bar"><i style="width:${r/g*100}%"></i></div></div>
+ <div class="gb-tiers">${ts.map(t=>`<span class="gbt ${cur===t?'on':''} ${e>=t.from?'got':''}" title="${esc(t.name)} rewards from egg ${t.from}">${med[(t.name||'').toLowerCase()]||'🎁'} ${esc(t.name)} <small>${t.from}</small></span>`).join('')}<span class="gb-next">${nx?`${nx.from-e} egg${nx.from-e==1?'':'s'} to ${esc(nx.name)}`:'Top tier!'}</span></div>
+ <div class="gb-act">${pend?`<button class="pri gb-spin" data-act="reward">🎡 Spin${pend>1?' ×'+pend:''}</button>`:`<button data-act="reward" title="Rewards won">🎁 ${c.rw.spins.length}</button>`}<button class="pri" data-act="classPts">+ Class points</button></div></section>`}
 function viewClass(){const c=C(),a=c.att[today()]||{};multi=false;
  if(!c.students.length)return `<div class="empty"><h2>No students yet</h2><p>Add your class list in Settings.</p><button class="pri" data-act="settings">Add students</button></div>`;
  const nono=!c.students.some(s=>s.no)?' nono':'',st=clsSorted(c),ids=new Set(c.students.map(s=>s.id));[...sel].forEach(x=>ids.has(x)||sel.delete(x));
@@ -1290,9 +1310,9 @@ function viewClass(){const c=C(),a=c.att[today()]||{};multi=false;
  <h4 class="vrlab">Sort by</h4><div class="seg" role="group" aria-label="Sort by">${LSORT.map(([k,t])=>`<button data-lsort="${k}" aria-pressed="${(c.listSort||'no')==k}">${t}</button>`).join('')}</div>
  <h4 class="vrlab">Give points</h4><button data-act="selAll">${n&&n>=pres?'Clear selection':'Select all present'}</button>
  <button data-act="giveAll">Card for everyone</button><button class="pri" data-act="classPts">Class points</button>
- <h4 class="vrlab">Side panel</h4><div class="seg" role="group" aria-label="Side panel">${[['goal','Goal'],['fame','Hall of fame'],['hide','Hide']].map(([k,t])=>`<button data-panel="${k}" aria-pressed="${c.panel==k}">${t}</button>`).join('')}</div></div>
- ${recent}<p class="note chelp">Tap a name to give one student a card. Tick the boxes to give several students the same card.</p>
- <div class="cv ${c.panel!='hide'?'has':''}"><div>${body}</div>${sidePanel(c)}</div>
+ <h4 class="vrlab">Show</h4><div class="seg" role="group" aria-label="Show">${[['goal','Class goal'],['fame','Hall of fame'],['hide','Neither']].map(([k,t])=>`<button data-panel="${k}" aria-pressed="${c.panel==k}">${t}</button>`).join('')}</div></div>
+ ${c.panel=='goal'||!c.panel?goalBar(c):''}${recent}<p class="note chelp">Tap a name to give one student a card. Tick the boxes to give several students the same card.</p>
+ <div class="cv ${c.panel=='fame'?'has':''}"><div>${body}</div>${c.panel=='fame'?sidePanel(c):''}</div>
  ${n?`<div class="selbar" role="region" aria-label="Selected students"><b>${n} selected</b><button class="pri" data-act="giveSel">Give card to ${n}</button><button data-act="selClear">Clear</button></div>`:''}
  ${c.sample?'<p class="note">Sample class with made-up names. Edit or replace it in Settings.</p>':''}`}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-csel],[data-cselg],[data-lsort],[data-act=selAll],[data-act=selClear]');if(!t)return;e.stopPropagation();const c=C(),a=c.att[today()]||{};
@@ -1716,7 +1736,7 @@ const clsLabel=v=>{v=(v||'').trim();const m=v.match(/^([1-6])\s*([A-Za-z]{2})$/)
 function splitCls(name){const m=(name||'').match(/^(.*?)[\s,(\-–]+\(?([1-6])\s?(RP|CA|IT|AG|GR|IN|Respect|Care|Integrity|Agility|Gratitude|Innovation)\)?$/i);if(!m||!m[1].trim())return{name,cls:''};
  let code=m[3].toUpperCase();if(code.length>2){code=Object.keys(CLSV).find(k=>CLSV[k].toUpperCase()==code)||code}return{name:m[1].trim(),cls:m[2]+' '+code}}
 const splitNo=n=>{const m=(n||'').match(/^\s*(\d{1,3})[\s.)\-:]+(\S.*)$/);return m?{no:m[1],name:m[2].trim()}:{no:'',name:n}};
-function migCls(){let ch=false;(S.classes||[]).forEach(c=>(c.students||[]).forEach(s=>{if(!s.no){const q=splitNo(s.name);if(q.no){s.name=q.name;s.no=q.no;ch=true}}if(s.cls)return;const r=splitCls(s.name);if(r.cls){s.name=r.name;s.cls=r.cls;ch=true}}));if(ch)try{save()}catch(e){}}
+function migCls(){let ch=false;(S.classes||[]).forEach(c=>{if(c.rw&&!c.rw.tv2){const F={bronze:10,silver:25,gold:50};(c.rw.tiers||[]).forEach(t=>{const f=F[(t.name||'').trim().toLowerCase()];if(f)t.from=f});c.rw.tiers.sort((a,b)=>a.from-b.from);c.rw.tv2=1;ch=true}});(S.classes||[]).forEach(c=>(c.students||[]).forEach(s=>{if(!s.no){const q=splitNo(s.name);if(q.no){s.name=q.name;s.no=q.no;ch=true}}if(s.cls)return;const r=splitCls(s.name);if(r.cls){s.name=r.name;s.cls=r.cls;ch=true}}));if(ch)try{save()}catch(e){}}
 const clsTag=s=>{if(!s)return '';const t=[s.cls?clsLabel(s.cls):'',s.no?'No. '+s.no:''].filter(Boolean).join(' · ');return t?`<small class="ncls">${esc(t)}</small>`:''};
 function parseNames(txt){txt=txt.trim();if(!txt)return[];return (txt.includes('\n')?txt.split('\n'):txt.split(/[,;]\s*(?![bgBG]\b)/)).map(l=>l.trim()).filter(Boolean).map(l=>{let g='',cls='';let t=l.trim();const m=t.match(/^(.*?)[\s,;(-]+(b|g|boy|girl|m|f|male|female)\)?$/i);if(m){const k=m[2].toLowerCase()[0];g=k=='b'||k=='m'?'B':'G';t=m[1].trim()}const c2=splitCls(t);if(c2.cls){t=c2.name;cls=c2.cls;const m2=t.match(/^(.*?)[\s,;(-]+(b|g|boy|girl)\)?$/i);if(m2&&!g){const k=m2[2].toLowerCase()[0];g=k=='b'?'B':'G';t=m2[1].trim()}}return{name:t,g,cls}})}
 let setTab='class';
