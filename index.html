@@ -839,6 +839,48 @@ label.nbimp:not(.pri){background:#fff;border:1px solid #e4e7ef;border-radius:10p
 .cks.gw .st{background:linear-gradient(90deg,#f59e0b,#f97316)!important;color:#fff!important}
 .ovt .ovg{color:#f59e0b;font-weight:900;margin-left:2px}
 .cks.gw .stamp{display:none!important}
+/* Class page: list */
+.vrlab{display:none}#vrail .vrlab{display:block;margin:6px 0 0!important;font-size:10.5px!important;text-transform:uppercase;letter-spacing:.06em!important;color:var(--mute);font-weight:700}
+.chelp{margin:0 0 8px!important;font-size:12px}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.crow{display:flex;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .12s,background .12s}
+.crow.on{border-color:var(--acc);background:#eef0ff;box-shadow:0 0 0 1px var(--acc)}
+.crow.abs{opacity:.5}
+.crow .cck{flex:none;width:44px;min-height:52px!important;padding:0!important;border:0!important;border-right:1px solid var(--line)!important;border-radius:0!important;background:#f8f9fc!important;display:flex;align-items:center;justify-content:center;color:transparent}
+.crow .cck svg{width:22px;height:22px;border:2px solid #c7cdda;border-radius:7px;padding:2px;box-sizing:border-box;background:#fff}
+.crow.on .cck svg{background:var(--acc);border-color:var(--acc);color:#fff}
+.crow .cmain{flex:1;min-width:0;display:flex!important;align-items:center;gap:8px;padding:4px 10px 4px 6px!important;border:0!important;border-radius:0!important;background:transparent!important;min-height:52px!important;text-align:left;position:relative}
+.crow .cmain:hover{background:#f8f9ff!important}
+.crow .cno{flex:none;width:24px;text-align:right;font-weight:800;font-size:13px;color:#64748b;font-variant-numeric:tabular-nums}
+.crow .cmain>svg{flex:none;width:38px!important;height:38px!important;margin:0!important}
+.crow .cnm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.crow .cnm b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0f172a}
+.crow .cnm small{font-size:11px;font-weight:600;color:#6366f1}
+.crow .gb{position:static!important;flex:none}
+.crow .pts{position:static!important;flex:none;min-width:34px;height:28px;line-height:28px;border-radius:14px;padding:0 8px;text-align:center;font-weight:800;font-size:14px;background:#fef3c7;color:#92400e;transform:none!important}
+.crow .pts.lo{background:#ffe4e6;color:#be123c}
+body[data-nf=baloo] .crow .cnm b{font-family:"Baloo 2",Nunito,system-ui,sans-serif!important;font-weight:800!important;font-size:17px;letter-spacing:0!important}
+body[data-nf=fredoka] .crow .cnm b{font-family:Fredoka,Nunito,system-ui,sans-serif!important;font-weight:600!important;font-size:17px;letter-spacing:0!important}
+body[data-nf=nunito] .crow .cnm b{font-family:Nunito,system-ui,sans-serif!important;font-weight:900!important;letter-spacing:0!important}
+.cgrp{margin-bottom:12px}.cgrp h4{display:flex;align-items:center;gap:8px;margin:2px 0 6px!important;font-size:14px}.cgrp h4 span{color:var(--mute);font-size:12px;font-weight:600}
+.cgrp .cgck{min-height:30px!important;padding:0 12px!important;font-size:13px!important;border-radius:15px!important}
+.cgrp .cgck[aria-pressed=true]{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+.selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:7;display:flex;align-items:center;gap:10px;background:#0f172a;color:#fff;padding:8px 10px 8px 18px;border-radius:30px;box-shadow:0 10px 30px #0f172a55}
+body.tabhide .selbar{bottom:calc(18px + env(safe-area-inset-bottom))}
+.selbar b{font-size:14px;white-space:nowrap}.selbar button{min-height:40px!important;border-radius:20px!important;padding:0 16px!important;font-size:14px!important}
+.selbar button:not(.pri){background:#1e293b!important;color:#fff!important;border-color:#334155!important}
+main:has(.selbar){padding-bottom:140px!important}
+.clist{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))!important}
+.clist.nono .cno{display:none}
+.crow .cnm small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .gb{width:16px!important;height:16px!important;font-size:9px!important;line-height:16px!important}
+.clist{grid-template-columns:repeat(auto-fill,minmax(272px,1fr))!important;gap:5px!important}
+.crow .cck{width:38px!important;min-height:46px!important}.crow .cck svg{width:20px;height:20px}
+.crow .cmain{min-height:46px!important;gap:6px!important;padding:3px 8px 3px 4px!important}
+.crow .cmain>svg{width:34px!important;height:34px!important}
+.crow .cno{width:20px}
+.crow .pts{min-width:30px;height:26px;line-height:26px;padding:0 6px;font-size:13px}
+.crow .gbd{flex:none;width:7px;height:7px;border-radius:50%;margin-right:-2px}.crow .gbd.B{background:#3b82f6}.crow .gbd.G{background:#ec4899}
 </style>
 </head>
 <body>
@@ -858,7 +900,7 @@ label.nbimp:not(.pri){background:#fff;border:1px solid #e4e7ef;border-radius:10p
 <div class="fs" id="fs" hidden></div>
 <div class="fs hwb" id="hwb" hidden></div>
 <div class="nb" id="nb" hidden></div>
-<button class="fab" data-act="award"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z" fill="currentColor"/></svg>Award</button>
+
 <nav class="tabs" id="tabs"></nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div id="sheetIn"></div></div>
 <div class="pop" id="pop" aria-live="polite"></div>
@@ -1228,23 +1270,38 @@ function seatArrange(kind){const c=C(),s=seatsOf(c);let ids=c.students.map(x=>x.
  if(kind=='mix'||kind=='similar'){const sorted=shuffle(ids).sort((a,b)=>ptsOf(c,b)-ptsOf(c,a)),T=Math.max(1,Math.ceil(ids.length/s.size));
   if(kind=='similar')ids=sorted;else{const tb=Array.from({length:T},()=>[]);sorted.forEach((id,i)=>{const r=Math.floor(i/T),k=i%T;tb[r%2?T-1-k:k].push(id)});ids=[];tb.forEach(t=>{while(t.length<s.size)t.push(null);ids.push(...t)})}}
  rebuild(c,ids);if(c.tallBack!==false&&kind!='compact')tallBack(c);save();render();if(kind!='compact'&&!RM)document.body.animate&&setTimeout(()=>document.querySelectorAll('.seat[data-sid]').forEach((el,i)=>el.animate([{transform:'translateY(-30px) scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:380,delay:i*18,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'backwards'})),0)}
-function viewClass(){const c=C(),a=c.att[today()]||{};
+const LSORT=[['no','Register No.'],['cls','Class'],['name','Name A–Z']];
+function clsSorted(c){const st=c.students.slice(),k=c.listSort||'no',num=s=>{const n=parseInt(s.no);return isNaN(n)?1e9:n},nm=(a,b)=>a.name.localeCompare(b.name);
+ if(k=='name')st.sort(nm);else if(k=='cls')st.sort((a,b)=>(clsLabel(a.cls)||'~').localeCompare(clsLabel(b.cls)||'~')||num(a)-num(b)||nm(a,b));else st.sort((a,b)=>num(a)-num(b)||nm(a,b));return st}
+function cRow(s,c,abs){const p=ptsOf(c,s.id),on=sel.has(s.id);
+ return `<div class="crow${on?' on':''}${abs?' abs':''}"><button class="cck" data-csel="${s.id}" aria-pressed="${on}" aria-label="Select ${esc(s.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+ <button class="cmain" data-stu="${s.id}" aria-label="Give ${esc(s.name)} a card"><span class="cno">${s.no?esc(s.no):''}</span>${av(s.av,0,s.g)}<span class="cnm"><b>${esc(s.name)}</b>${s.cls||abs?`<small>${esc(clsLabel(s.cls)||'')}${abs?`${s.cls?' · ':''}absent`:''}</small>`:''}</span>${S.showG!==false&&s.g?`<i class="gbd ${s.g}" title="${s.g=='B'?'Boy':'Girl'}"></i>`:''}<span class="pts ${p<0?'lo':''} ${bumped.has(s.id)?'bump':''}">${p}</span></button></div>`}
+function viewClass(){const c=C(),a=c.att[today()]||{};multi=false;
  if(!c.students.length)return `<div class="empty"><h2>No students yet</h2><p>Add your class list in Settings.</p><button class="pri" data-act="settings">Add students</button></div>`;
- let body;const st=c.students;
- if(c.classView=='chart')body=seatRoom(c,false);
- else if(c.layout=='single'||1)body=`<div class="grid">${st.map(s=>stuBtn(s,c,a[s.id]=='A')).join('')}</div>`;
- else{const n=c.layout=='pairs'?2:4,ds=[];for(let i=0;i<st.length;i+=n)ds.push(st.slice(i,i+n));
-  body=`<div class="grid ${c.layout}">${ds.map(d=>`<div class="desk">${d.map(s=>stuBtn(s,c,a[s.id]=='A')).join('')}</div>`).join('')}</div>`}
+ const nono=!c.students.some(s=>s.no)?' nono':'',st=clsSorted(c),ids=new Set(c.students.map(s=>s.id));[...sel].forEach(x=>ids.has(x)||sel.delete(x));
+ let body;
+ if((c.listSort||'no')=='cls'){const g=[];st.forEach(s=>{const k=clsLabel(s.cls)||'No class';let G=g.find(x=>x.k==k);if(!G)g.push(G={k,s:[]});G.s.push(s)});
+  body=g.map(G=>{const all=G.s.every(s=>sel.has(s.id));return `<div class="cgrp"><h4><button class="cgck" data-cselg="${esc(G.k)}" aria-pressed="${all}">${all?'✓ ':''}${esc(G.k)}</button><span>${G.s.length}</span></h4><div class="clist${nono}">${G.s.map(s=>cRow(s,c,a[s.id]=='A')).join('')}</div></div>`}).join('')}
+ else body=`<div class="clist${nono}">${st.map(s=>cRow(s,c,a[s.id]=='A')).join('')}</div>`;
  const rec=c.log.filter(l=>!l.memo).slice(-10).reverse();
- const recent=`<div class="recent" aria-label="Recently awarded">${rec.length?rec.map(l=>{const s=c.students.find(x=>x.id==l.sid);if(!s)return'';const k=c.cards.find(x=>x.id==l.cid)||{pts:l.pts};return `<div>${av(s.av,0,s.g)}<span class="ic ${l.pts<0?'no':''}">${icon(k)}</span>${esc(s.name)} <span class="note">${l.pts>0?'+':''}${l.pts}</span></div>`}).join(''):'<div style="animation:none">No cards given yet. Tap a student or the Award button to start.</div>'}</div>`;
- return `<div class="row"><h2>${multi?`${sel.size} selected`:esc(c.name)+(c.grade?` <span class="note" style="font-family:Nunito;font-size:16px">${esc(c.grade)}</span>`:'')}</h2>
- <div class="seg" role="group" aria-label="Class view">${[['roster','Roster'],['chart','Seating chart']].map(([k,n])=>`<button data-cview="${k}" aria-pressed="${(c.classView||'roster')==k}">${n}</button>`).join('')}</div>
- <button data-act="multi" ${multi?'class="pri"':''}>${multi?'Done selecting':'Select several'}</button>
- ${multi?`<button class="pri" data-act="giveSel" ${sel.size?'':'disabled'}>Give card</button>`:`<button class="pri" data-act="classPts">Class points</button><button data-act="giveAll">Card for everyone</button>`}
- ${(c.classView||'roster')=='chart'?`<button class="fullbtn" data-act="fsOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Full screen</button>`:''}<button data-tab="seats">Edit seats</button>
- ${c.classView=='chart'?'':`<div class="seg" role="group" aria-label="Side panel">${[['goal','Goal'],['fame','Hall of fame'],['hide','Hide']].map(([k,n])=>`<button data-panel="${k}" aria-pressed="${c.panel==k}">${n}</button>`).join('')}</div>`}</div>
- ${c.classView=='chart'?`<div>${body}</div>`:`${recent}<div class="cv ${c.panel!='hide'?'has':''}"><div>${body}</div>${sidePanel(c)}</div>`}
+ const recent=`<div class="recent" aria-label="Recently awarded">${rec.length?rec.map(l=>{const s=c.students.find(x=>x.id==l.sid);if(!s)return'';const k=c.cards.find(x=>x.id==l.cid)||{pts:l.pts};return `<div>${av(s.av,0,s.g)}<span class="ic ${l.pts<0?'no':''}">${icon(k)}</span>${esc(s.name)} <span class="note">${l.pts>0?'+':''}${l.pts}</span></div>`}).join(''):'<div style="animation:none">No cards given yet. Tap a name to give a card, or tick a few students first.</div>'}</div>`;
+ const n=sel.size,pres=c.students.filter(s=>a[s.id]!='A').length;
+ return `<div class="row"><h2>${esc(c.name)}${c.grade?` <span class="note" style="font-family:Nunito;font-size:16px">${esc(c.grade)}</span>`:''}</h2>
+ <h4 class="vrlab">Sort by</h4><div class="seg" role="group" aria-label="Sort by">${LSORT.map(([k,t])=>`<button data-lsort="${k}" aria-pressed="${(c.listSort||'no')==k}">${t}</button>`).join('')}</div>
+ <h4 class="vrlab">Give points</h4><button data-act="selAll">${n&&n>=pres?'Clear selection':'Select all present'}</button>
+ <button data-act="giveAll">Card for everyone</button><button class="pri" data-act="classPts">Class points</button>
+ <h4 class="vrlab">Side panel</h4><div class="seg" role="group" aria-label="Side panel">${[['goal','Goal'],['fame','Hall of fame'],['hide','Hide']].map(([k,t])=>`<button data-panel="${k}" aria-pressed="${c.panel==k}">${t}</button>`).join('')}</div></div>
+ ${recent}<p class="note chelp">Tap a name to give one student a card. Tick the boxes to give several students the same card.</p>
+ <div class="cv ${c.panel!='hide'?'has':''}"><div>${body}</div>${sidePanel(c)}</div>
+ ${n?`<div class="selbar" role="region" aria-label="Selected students"><b>${n} selected</b><button class="pri" data-act="giveSel">Give card to ${n}</button><button data-act="selClear">Clear</button></div>`:''}
  ${c.sample?'<p class="note">Sample class with made-up names. Edit or replace it in Settings.</p>':''}`}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-csel],[data-cselg],[data-lsort],[data-act=selAll],[data-act=selClear]');if(!t)return;e.stopPropagation();const c=C(),a=c.att[today()]||{};
+ if(t.dataset.csel){const id=t.dataset.csel;sel.has(id)?sel.delete(id):sel.add(id)}
+ else if(t.dataset.cselg){const g=c.students.filter(s=>(clsLabel(s.cls)||'No class')==t.dataset.cselg),all=g.every(s=>sel.has(s.id));g.forEach(s=>all?sel.delete(s.id):sel.add(s.id))}
+ else if(t.dataset.lsort){c.listSort=t.dataset.lsort;save()}
+ else if(t.dataset.act=='selClear')sel.clear();
+ else{const pres=c.students.filter(s=>a[s.id]!='A');if(sel.size>=pres.length)sel.clear();else pres.forEach(s=>sel.add(s.id))}
+ const y=scrollY;render();scrollTo(0,y)},true);
 
 const ST={P:'Present',L:'Late',E:'Left early',A:'Absent'},ORDER=['P','L','E','A'];
 let attDate=today();
