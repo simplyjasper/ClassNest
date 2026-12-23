@@ -796,6 +796,9 @@ body.railmin main{padding-top:52px!important}
 .stu b{background:#f6f7fb;border-radius:6px;padding:0 4px}
 .cks .ncls{font-size:7.5px!important;line-height:11px!important;padding:0 4px}
 .room.d3 .seat .ncls{transform:rotateX(-9deg)}
+
+label.nbimp:not(.pri){background:#fff;border:1px solid #e4e7ef;border-radius:10px;color:#0f172a;font-weight:600;font-size:12.5px;min-height:34px;padding:6px 10px}
+.vrbody label.nbimp:not(.pri){width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1670,6 +1673,34 @@ async function bkLoad(file){const m=$('#bkMsg'),say=t=>m&&(m.textContent=t);try{
   try{typeof save=='function'&&save()}catch(e){}location.reload()})}catch(e){say(e.message||"Couldn't read that file.")}}
 function confirmSheet(msg,yes){openSheet(`<h2 style="font-size:24px;margin-bottom:12px">${msg}</h2><div class="row"><button class="neg" id="yes">Yes</button><button data-act="close">Cancel</button></div>`);$('#yes').onclick=()=>{closeSheet();yes()}}
 
+/* --- notes-only backup / restore (merges, never replaces) --- */
+function nbSay(t){nbBusy=t;render();setTimeout(()=>{if(nbBusy==t){nbBusy='';tab=='nt'&&render()}},12000)}
+async function nbBackup(){const m=$('#ntMsg'),say=t=>m&&(m.textContent=t);try{await nsInit();const L=NS.lib,docs=L.docs||[],out=[];let miss=0;
+ for(let k=0;k<docs.length;k++){const d=docs[k];say(`Packing note ${k+1} of ${docs.length}…`);let pdf=null;try{pdf=await b64of(await nsGetFile(d))}catch(e){miss++}
+  const ann={};for(let i=0;i<(d.pages||0);i++){try{const s=await nsGetAnn(d.id,i);if(s&&s.length)ann[i]=s}catch(e){}}out.push({id:d.id,pdf,ann})}
+ const j={app:'ClassNest',kind:'notes',v:1,at:new Date().toISOString(),lib:L,files:out};
+ const blob=new Blob([JSON.stringify(j)],{type:'application/json'});await saveOut('ClassNest-notes-'+today()+'.json',blob,'application/json');
+ nbSay(`Notes backup saved: ${docs.length} note${docs.length==1?'':'s'}, ${(blob.size/1048576).toFixed(1)} MB.${miss?` ${miss} PDF${miss==1?' was':'s were'} not on this device and were left out.`:''} Keep it in Files, iCloud Drive or Google Drive, then use Restore notes on the other device.`)}
+ catch(e){say("Couldn't make the notes backup: "+(e.message||e))}}
+async function nbRestore(file){const m=$('#ntMsg'),say=t=>m&&(m.textContent=t);try{say('Reading backup…');const j=JSON.parse(await file.text());if(j.app!='ClassNest')throw new Error('This is not a ClassNest backup file.');
+ let lib,files=[];
+ if(j.kind=='notes'){lib=j.lib;files=j.files||[]}
+ else if(j.kv){const kv=j.kv,nl=kv.find(([k])=>k=='nlib');if(!nl)throw new Error('This backup has no notes in it.');lib=nl[1];if(lib&&lib.json)lib=JSON.parse(lib.json);
+  const fm=new Map((j.files||[]).map(([k,v])=>[k,v&&v.__blob]));files=(lib.docs||[]).map(d=>{const ann={};for(let i=0;i<(d.pages||0);i++){const a=kv.find(([k])=>k==annKey(d.id,i));if(a&&a[1]&&a[1].s&&a[1].s.length)ann[i]=a[1].s}return{id:d.id,pdf:fm.get(d.id)||null,ann}})}
+ if(!lib||!lib.docs)throw new Error('This backup has no notes in it.');
+ await nsInit();const L=NS.lib,fmap={};
+ for(const f of lib.folders||[]){const ex=L.folders.find(x=>x.id==f.id)||L.folders.find(x=>x.name.trim().toLowerCase()==f.name.trim().toLowerCase());if(ex)fmap[f.id]=ex.id;else{L.folders.push({...f});fmap[f.id]=f.id}}
+ const F=new Map(files.map(x=>[x.id,x]));let add=0,upd=0,same=0,k=0;
+ for(const d of lib.docs){k++;say(`Restoring note ${k} of ${lib.docs.length}…`);const cur=L.docs.find(x=>x.id==d.id),tt=x=>x.updated||x.created||0;
+  if(cur&&tt(cur)>=tt(d)){same++;continue}
+  const f=F.get(d.id),nd={...d,folder:fmap[d.folder]||'gen'};delete nd.asset;delete nd.url;
+  if(f&&f.pdf){const blob=await (await fetch(f.pdf)).blob();await nsPutFile(nd,blob)}else if(cur){nd.asset=cur.asset;nd.url=cur.url}
+  if(f&&f.ann)for(const [p,s] of Object.entries(f.ann))nsSaveAnn(nd.id,+p,s);
+  if(cur){Object.assign(cur,nd);upd++}else{L.docs.push(nd);add++}}
+ nsSaveLib();setTimeout(()=>{nbSay(`Restored: ${add} new note${add==1?'':'s'}${upd?`, ${upd} updated`:''}${same?`, ${same} already up to date`:''}. Notes already on this device were kept.`)},60)}
+ catch(e){say(e.message||"Couldn't read that file.")}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-n=nbbk]');if(b){e.stopPropagation();nbBackup()}},true);
+document.addEventListener('change',e=>{if(e.target.id=='nbRest'&&e.target.files.length){const f=e.target.files[0];e.target.value='';nbRestore(f)}});
 /* timer & stopwatch */
 let tTotal=S.tLast||300,tLeft=S.tLast||300,tRun=false,tInt=null,wStart=0,wAcc=0,wInt=null;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -2137,7 +2168,7 @@ function viewNotes(){if(!NS.lib){nsInit().then(()=>{if(tab=='nt')render()});retu
   const cnt=id=>D.filter(d=>d.folder==id).length,cur=L.folders.find(f=>f.id==nbF);
   const folders=[['all','All notes',D.length],['recent','Recent',''],['star','Starred',D.filter(d=>d.star).length],...L.folders.map(f=>[f.id,f.name,cnt(f.id)])];
   return `<div class="row"><h2>Notes</h2><input id="nbQ" type="search" placeholder="Search notes" value="${esc(nbQ)}" style="flex:1 1 180px;max-width:320px;min-height:38px"><span class="seg" role="group" aria-label="Sort">${[['recent','Recent'],['name','A–Z']].map(([k,n])=>`<button data-nsort="${k}" aria-pressed="${nbSort==k}">${n}</button>`).join('')}</span>
-   ${D.length?`<button data-n="nselmode" aria-pressed="${!!nbSel}">${nbSel?'Done':'Select'}</button>`:''}<button data-n="newnb">+ New notebook</button><label class="pri nbimp" tabindex="0">Import PDF<input type="file" id="nbFile" accept="application/pdf,.pdf,image/*" multiple></label></div>
+   ${D.length?`<button data-n="nselmode" aria-pressed="${!!nbSel}">${nbSel?'Done':'Select'}</button>`:''}<button data-n="newnb">+ New notebook</button><label class="pri nbimp" tabindex="0">Import PDF<input type="file" id="nbFile" accept="application/pdf,.pdf,image/*" multiple></label><button data-n="nbbk" title="Save all notes, PDFs and writing to one file">Back up notes</button><label class="btn nbimp" tabindex="0" title="Add notes from a backup file">Restore notes<input type="file" id="nbRest" accept=".json,application/json"></label></div>
   <p class="note" id="ntMsg" aria-live="polite">${nbBusy?esc(nbBusy):`Imports go into <b>${esc(cur?cur.name:'General')}</b>. PDFs and photos of worksheets work.`}</p>
   <div class="nlay"><nav class="nfold" aria-label="Folders">${folders.map(([id,n,c])=>`<button data-nf="${id}" aria-pressed="${nbF==id}">${['all','recent','star'].includes(id)?'':`<i style="background:${scol(n)}"></i>`}<span>${esc(n)}</span><small>${c}</small></button>`).join('')}<button data-n="newfold" class="ghost">+ Folder</button>
    ${cur&&cur.id!='gen'?`<div class="nfact"><button class="ghost" data-n="renfold">Rename</button><button class="ghost" data-n="delfold" style="color:var(--tom)">Delete</button></div>`:''}</nav>
