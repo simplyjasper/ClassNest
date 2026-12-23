@@ -7,7 +7,7 @@
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%232f5a4d%22/%3E%3Cpath%20d%3D%22M50%209l1.6%203.4%203.4%201.6-3.4%201.6L50%2019l-1.6-3.4L45%2014l3.4-1.6z%22%20fill%3D%22%23ffe28a%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2229%22%20rx%3D%2213.5%22%20ry%3D%2216.5%22%20fill%3D%22%23ffc93c%22/%3E%3Cellipse%20cx%3D%2226.5%22%20cy%3D%2220%22%20rx%3D%224%22%20ry%3D%226%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%3Cellipse%20cx%3D%2227%22%20cy%3D%2230%22%20rx%3D%221.8%22%20ry%3D%222.3%22%20fill%3D%22%233b2a12%22/%3E%3Cellipse%20cx%3D%2237%22%20cy%3D%2230%22%20rx%3D%221.8%22%20ry%3D%222.3%22%20fill%3D%22%233b2a12%22/%3E%3Ccircle%20cx%3D%2223.5%22%20cy%3D%2234%22%20r%3D%222.2%22%20fill%3D%22%23ff8fa3%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2240.5%22%20cy%3D%2234%22%20r%3D%222.2%22%20fill%3D%22%23ff8fa3%22%20opacity%3D%22.75%22/%3E%3Cpath%20d%3D%22M29.5%2034.5q2.5%202.4%205%200%22%20fill%3D%22none%22%20stroke%3D%22%233b2a12%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M8%2038c3%2013%2012%2019%2024%2019s21-6%2024-19z%22%20fill%3D%22%23b8763f%22/%3E%3Cpath%20d%3D%22M8%2038c7%203%2015%204.5%2024%204.5S49%2041%2056%2038%22%20fill%3D%22none%22%20stroke%3D%22%238a5428%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M12%2045c6%203%2013%204.5%2020%204.5s14-1.5%2020-4.5M17%2052c5%202%2010%203%2015%203s10-1%2015-3%22%20fill%3D%22none%22%20stroke%3D%22%23d9a066%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M6%2037l5%202M58%2037l-5%202M9%2042l-4-1M55%2042l4-1%22%20stroke%3D%22%238a5428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, playful, quick to use mid-lesson; big targets, no clutter
    IDEA: a classroom chalkboard with pencil-yellow trim and sticker cards
@@ -512,7 +512,7 @@ main p.note{margin:2px 0 6px;font-size:13px}
 @media(max-width:700px){.nlay{grid-template-columns:minmax(0,1fr)}.nfold{position:static;display:flex;overflow-x:auto;gap:4px}.nfold button{flex:none}.nfact{flex:none}.ngrid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:9px}}
 /* notes editor */
 .nb{position:fixed;inset:0;z-index:26;background:#3b4440;display:flex;flex-direction:column}.nb[hidden]{display:none}
-.nbbar{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:5px;align-items:center;padding:6px max(1vw,8px);padding-top:calc(6px + env(safe-area-inset-top));background:var(--board);border-bottom:3px solid var(--yel);color:#fff}
+.nbbar{display:grid;gap:6px;padding:6px max(1vw,10px) 8px;padding-top:calc(6px + env(safe-area-inset-top));background:var(--board);border-bottom:3px solid var(--yel);color:#fff}
 .nbbar button{min-height:36px;padding:0 8px;font-size:14px}.nbbar .bcols{gap:3px;padding:0 2px}.nbbar .bcols button{width:27px;height:27px}.nbbar .seg{background:#ffffff1a;box-shadow:none}.nbbar .seg button{background:transparent;color:#fff}.nbbar .seg button[aria-pressed=true]{background:var(--yel);color:#2a2100}.nbbar .seg button:disabled{opacity:.35}
 .nbbar svg{width:20px;height:20px;display:block}.nbbar .nbx{background:#fff;color:#1c2522}
 .nbbar .nbmore{font-size:20px;padding:0 12px;background:#ffffff1a;color:#fff}.nbtitle{background:transparent;color:#fff;box-shadow:none;font-size:15px!important;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -536,9 +536,131 @@ button.nbpg{background:none;border:0;color:inherit;text-decoration:underline dot
 .nbbot>*{flex:none}.nbbot::-webkit-scrollbar{display:none}.nbbot button{min-height:36px;padding:0 9px;font-size:14px;display:inline-flex;align-items:center;white-space:nowrap}.nbbot .seg{background:#ffffff1a;box-shadow:none}.nbbot .seg button{background:transparent;color:#fff}.nbbot .seg button[aria-pressed=true],.nbbot>button[aria-pressed=true]{background:var(--yel);color:#2a2100}.nbbot>button{background:#ffffff1a;color:#fff}.nbbot svg{width:20px;height:20px}.nbbot .nbpg{display:inline-flex;align-items:center;justify-content:center;height:36px;line-height:1;min-width:58px;padding:0 4px;font-size:14px;font-weight:800}.nbbar .nbsnap{background:#ffffff1a;color:#fff}.nbbar .nbsnap[aria-pressed=true]{background:var(--yel);color:#2a2100}.nbbar .bcols[hidden]{display:none}
 .nbbot .bl{font-size:12px;font-weight:700;padding:0 6px;color:#cfe0d8;align-self:center}
 .nbbot.min{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:none;border:0;padding:0}.nbbot .nbshow{background:var(--board);color:#fff;box-shadow:0 3px 10px #0006;border:2px solid var(--yel)}
-.nbbar>*{flex:none}.nbbar::-webkit-scrollbar{display:none}.nbbar button{display:inline-flex;align-items:center;white-space:nowrap}.pol{margin-left:5px;font-size:13px}.nbtitle{max-width:130px!important}.nbcol{transform-origin:0 0}
+.nbbusy{position:absolute;inset:0;z-index:40;background:#0006;display:grid;place-items:center}.nbbusy div{background:#fff;color:#1c2522;border-radius:16px;padding:14px 20px;display:flex;gap:12px;align-items:center;font-weight:800;box-shadow:0 8px 30px #0005}.nbbusy i{width:22px;height:22px;border-radius:50%;border:3px solid #ddd;border-top-color:#2fa36b;animation:nbspin .8s linear infinite}@keyframes nbspin{to{transform:rotate(360deg)}}
+.nbaddp{display:grid;gap:6px;margin-bottom:12px}.nbaddp b{font-weight:800}
+.nbtopmin{gap:8px}.nbmintool{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--yel);color:#2a2100}.nbmintool svg{width:20px;height:20px}
+.nbr1,.nbr2{display:flex;align-items:center;gap:8px;min-width:0}.nbr1>*,.nbr2>*{flex:none}
+.nbr1 .nbtitle{flex:1 1 auto;min-width:0;max-width:none!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block!important;text-align:left;background:transparent;color:#fff;font-weight:800;font-size:16px}
+.nbr2{flex-wrap:wrap;justify-content:center;row-gap:6px}.nbr2>*+*{position:relative;margin-left:6px}.nbr2>*+*:before{content:'';position:absolute;left:-8px;top:8px;bottom:8px;width:1px;background:#ffffff30}
+.nbtools button{width:42px;padding:0!important;justify-content:center;position:relative}.nbcaret{position:absolute;right:3px;bottom:3px;border:3.5px solid transparent;border-right-color:currentColor;border-bottom-color:currentColor;opacity:.7}
+.nbbar .bcols{display:inline-flex;gap:6px}.nbbar .bcols button{width:30px;height:30px;min-height:0!important;padding:0!important;border-radius:50%;flex:none}.nbopts{display:inline-flex}
+@media(max-width:700px){.nsz input{width:90px}.nbtools button{width:38px}}.nbbar::-webkit-scrollbar{display:none}.nbbar button{display:inline-flex;align-items:center;white-space:nowrap}.pol{margin-left:5px;font-size:13px}.nbtitle{max-width:130px!important}.nbcol{transform-origin:0 0}
 .nbta{position:absolute;z-index:3;min-width:140px;min-height:1.6em;padding:0;margin:0;border:2px dashed #2563eb;background:#ffffffcc;font-family:Nunito,Arial,sans-serif;font-weight:600;line-height:1.25;resize:both;outline:none}
 .nbhint{position:absolute;bottom:calc(66px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#000b;color:#fff;font-size:13px;font-weight:700;border-radius:14px;padding:5px 14px;pointer-events:none;max-width:92vw;text-align:center}.nbhint:empty{display:none}
+</style>
+<style id="cn-theme">/* ===== ClassNest Notes: light professional theme ===== */
+:root{color-scheme:light!important;--bg:#f6f7fb;--panel:#ffffff;--ink:#0f172a;--mute:#64748b;--line:#e4e7ef;--board:#ffffff;--board2:#f1f3f9;
+ --yel:#4f46e5;--acc:#4f46e5;--acc2:#ec4899;--accbg:#eef0ff;--ok:#10b981;--tom:#f43f5e}
+body{font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+h1,h2,h3,h4{font-family:Inter,system-ui,-apple-system,sans-serif!important;letter-spacing:-.02em;font-weight:700}
+button,input,select{font-family:inherit}
+button{font-weight:600;border-radius:10px;box-shadow:none;border:1px solid var(--line);background:#fff;color:var(--ink);transition:background .15s,border-color .15s,color .15s}
+button:hover{border-color:#cfd5e3}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}
+input,select{font-size:14px;min-height:36px;border:1px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus{border-color:var(--acc)}
+.pri,label.pri{background:linear-gradient(135deg,#4f46e5,#7c3aed)!important;color:#fff!important;border:0!important;box-shadow:0 2px 6px #4f46e533!important}
+.ghost{border-color:transparent}
+main button{min-height:34px!important;padding:0 12px;font-size:13px!important}
+.row h2,main .row h2{font-size:20px!important}
+.note,main p.note{font-size:12.5px!important;color:var(--mute)}
+.cnt{font-size:12.5px}
+/* header */
+.top{background:#fff!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 1px 2px #0f172a0a;padding:8px max(3vw,14px)!important}
+.top h1{font-size:16px!important;font-weight:700;display:block!important;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px}
+.nlogo{width:30px;height:30px;flex:none}
+.nbrandsub{background:linear-gradient(90deg,#4f46e5,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-weight:700}
+#setBtn{color:var(--ink)!important;background:#fff!important;border:1px solid var(--line)!important;min-height:34px;font-size:13px}
+#setBtn span{display:inline!important}
+/* library */
+.nfold button{font-size:13px!important;min-height:34px!important;border:0;color:#334155;border-radius:8px}
+.nfold button:hover{background:#eef1f7}
+.nfold button[aria-pressed=true]{background:var(--accbg)!important;color:var(--acc)!important;box-shadow:none!important}
+.nfold i{border-radius:50%;width:9px;height:9px}
+.ngrid{gap:14px!important;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important}
+.nthumb{border-radius:10px!important;box-shadow:0 1px 2px #0f172a14,0 4px 14px #0f172a0f!important;border:1px solid var(--line)!important;transition:transform .15s,box-shadow .15s}
+.nthumb:hover{transform:translateY(-2px);box-shadow:0 2px 4px #0f172a14,0 10px 24px #0f172a1a!important}
+.ngrid .nstar,.ngrid .nmore{background:#ffffffee!important;color:#475569!important;border:1px solid var(--line)!important;box-shadow:0 1px 3px #0002!important}
+.ngrid .nstar.on{color:#f59e0b!important}
+.ngrid .nmeta b{font-size:12.5px;font-weight:600}
+.npages{background:#0f172acc!important;color:#fff}
+.nthumb.sel{outline:2px solid var(--acc)!important}.nthumb.sel .nchk{background:var(--acc)!important}
+.nselbar{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 4px 14px #0f172a12}
+.empty h2{font-size:18px}
+/* sheets */
+.sheet{background:#0f172a66!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sheet>div{background:#fff!important;border-radius:16px!important;box-shadow:0 20px 50px #0f172a33;border:1px solid var(--line)}
+.sheet h2{font-size:18px!important}
+.sheet button{min-height:36px;font-size:13px}
+.exgrid button{background:#fff!important;border:1px solid var(--line)!important;font-size:14px!important}
+.exgrid button[aria-pressed=true]{border-color:var(--acc)!important;background:var(--accbg)!important;color:var(--acc)}
+.pggrid button[aria-pressed=true]{background:var(--acc)!important;color:#fff!important}
+.pggrid button{font-size:14px!important;height:46px!important}
+.seg{background:#f1f3f9;border-radius:10px;padding:3px;box-shadow:none!important;border:0}
+.seg button{border:0!important;background:transparent;color:#475569;min-height:30px}
+.seg button[aria-pressed=true]{background:#fff!important;color:var(--acc)!important;box-shadow:0 1px 3px #0f172a1f!important}
+/* editor */
+.nb{background:#eceef4!important}
+.nbbar,.nbbot{background:#fff!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:0 1px 3px #0f172a0d}
+.nbbar{border-bottom:1px solid var(--line)!important}.nbbot{border-top:1px solid var(--line)!important}
+.nbbar button,.nbbot button{font-size:13px!important;min-height:34px!important}
+.nbbar .seg,.nbbot .seg{background:#f1f3f9!important}
+.nbbar .seg button,.nbbot .seg button{color:#334155!important;background:transparent!important}
+.nbbar .seg button[aria-pressed=true],.nbbot .seg button[aria-pressed=true],.nbbot>button[aria-pressed=true]{background:var(--acc)!important;color:#fff!important;box-shadow:0 2px 6px #4f46e540!important}
+.nbbar .nbx{background:#f1f3f9!important;color:var(--ink)!important;border:0}
+.nbbar .nbmore,.nbbot>button,.nbbar .nbsnap{background:#f1f3f9!important;color:#334155!important;border:0}
+.nbbar .nbsnap[aria-pressed=true]{background:var(--acc)!important;color:#fff!important}
+.nbtitle,.nbr1 .nbtitle{color:var(--ink)!important;font-size:14px!important;font-weight:600!important;border:0}
+.nbr2>*+*:before{background:var(--line)!important}
+.nsz{background:#f1f3f9!important;color:#334155}.nsz i:after{background:#334155!important}.nsz input{accent-color:var(--acc)}
+.nbbar .bcols button{border:2px solid #fff!important;box-shadow:0 0 0 1px var(--line)!important;width:26px!important;height:26px!important}
+.nbbar .bcols button[aria-pressed=true]{outline:none!important;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--acc)!important}
+.nbbot .bl{color:var(--mute)!important}
+.nbbot .nbshow{background:#fff!important;color:var(--acc)!important;border:1px solid var(--line)!important;box-shadow:0 4px 14px #0f172a26!important}
+.nbmintool{background:var(--acc)!important;color:#fff!important}
+.nbp{box-shadow:0 1px 3px #0f172a1f,0 8px 24px #0f172a14!important}
+.nbnum{color:#94a3b8!important}
+.nbhint{background:#0f172ae6!important;font-size:12px!important;font-weight:600!important}
+.nbbusy div{border:1px solid var(--line)}.nbbusy i{border-top-color:var(--acc)!important}
+.nbpg{color:var(--ink)}
+body:has(#nb:not([hidden])) #ja-copyright,body:has(.nb:not([hidden])) #ja-copyright{bottom:calc(56px + env(safe-area-inset-bottom))!important}
+
+/* ===== ClassNest classroom: light professional theme extras ===== */
+:root{--yel:#f59e0b;--board:#4f46e5;--board2:#4338ca}
+.top select{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;min-height:34px!important;font-size:13px!important;font-weight:600}
+.top .eggbtn{background:#fff7e6!important;border:1px solid #fde3b0!important;color:#92400e}
+.top .egg .bar{background:#eef0f6!important;border:0!important}.top .egg .bar i{background:linear-gradient(90deg,#f59e0b,#ec4899)!important}
+.top #eggTxt{color:var(--mute)!important;font-weight:600}
+.top .spinchip{background:linear-gradient(135deg,#f59e0b,#ec4899)!important;color:#fff!important;border:0}
+.top .gear,.top #setBtn{color:var(--ink)!important}
+.tabs{background:#fff!important;border-top:1px solid var(--line)!important;box-shadow:0 -1px 3px #0f172a0d}
+.tabs button{color:#64748b!important;font-weight:600;border:0!important}
+.tabs button[aria-current=true]{color:var(--acc)!important;background:var(--accbg)!important;border-radius:10px}
+.card{border-radius:14px!important;border:1px solid var(--line);box-shadow:0 1px 2px #0f172a0a!important}
+.stage,.side{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 60%,#a855f7 100%)!important;border:0!important;box-shadow:0 8px 24px #4f46e533}
+.hwb{background:linear-gradient(135deg,#312e81,#4f46e5)!important}
+.stage .seg,.wstage .seg,.dstage .seg,.fsbar .seg{background:#ffffff26!important}
+.stage .seg button,.wstage .seg button{color:#fff!important}
+.stage .seg button[aria-pressed=true],.wstage .seg button[aria-pressed=true],.fsbar .seg button[aria-pressed=true]{background:#fff!important;color:#4f46e5!important}
+.stage .pri{background:#fff!important;color:#4f46e5!important;box-shadow:0 4px 12px #0003!important}
+.stage button:not(.pri):not([class*=tz]):not([class*=nz]){border-color:#ffffff40}
+.room{background:#eef1f8!important;border:1px solid var(--line)}.desk{background:#dfe5f2!important}
+.cards .w{background:#fff8e6!important;border:1px solid #fde3b0!important}.cards .n{background:#ffeef0!important;border:1px solid #fecdd3!important}
+.tools button{border:0!important;color:#475569}.tools button[aria-pressed=true]{background:var(--acc)!important;color:#fff!important}
+.ckitem[aria-pressed=true]{background:var(--acc)!important;color:#fff!important}.ckitem[aria-pressed=true] .m{color:#e0e7ff!important}
+.sesec{background:#fff!important;border:1px solid var(--line);box-shadow:none!important}
+.fab{background:linear-gradient(135deg,#4f46e5,#7c3aed)!important;color:#fff!important;border:0!important;box-shadow:0 8px 20px #4f46e555!important}
+.stepper{background:#f1f3f9!important;box-shadow:none!important}.stepper button{border:0;background:transparent}
+.empty{color:var(--mute)}
+/* keep the playful timer/noise scenes as they are */
+.tz button,.nzwrap button{font-family:Nunito,system-ui,sans-serif}
+#ja-copyright{bottom:calc(60px + env(safe-area-inset-bottom))!important}
+.spot{animation:cnpulse 1.6s ease-in-out infinite!important}@keyframes cnpulse{50%{box-shadow:0 8px 24px #4f46e533,0 0 0 10px #a855f722}}
+.tbl{background:#fff!important;border:1px solid #d9def0;box-shadow:0 2px 0 #c7cde3,0 6px 14px #0f172a12!important}
+.tlab{background:#eef0ff!important;color:#4338ca!important;font-weight:700}
+.kpi b{font:700 26px/1.1 Inter,system-ui,sans-serif!important;letter-spacing:-.02em}
+@media(max-width:600px){.top h1,.top #setBtn span{display:none!important}}
 </style>
 </head>
 <body>
@@ -1862,14 +1984,19 @@ function nPaint(x,s){const P=s.p||[];x.save();x.lineCap='round';x.lineJoin='roun
   x.restore()}
 const NI=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
 const NTOOLS=[['pen','Pen','<path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/>'],['cal','Calligraphy','<path d="M12 3l5 5-7 9-4-4z"/><path d="M6 13l-2 7 7-2"/><circle cx="12.5" cy="9.5" r="1"/>'],['hl','Highlighter','<path d="M5 19h6M9 15l-3 3 1 1h4l1-1M9 15l7-7 3 3-7 7z"/>'],['er','Eraser','<path d="M7 20h11M5 15l8-8 6 6-5 5H9z"/>'],['tx','Text','<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'],['line','Line','<path d="M5 19L19 5"/>'],['rect','Box','<rect x="4" y="6" width="16" height="12" rx="1.5"/>'],['oval','Circle','<ellipse cx="12" cy="12" rx="8" ry="6"/>'],['hand','Scroll','<path d="M8 13V5.5a1.5 1.5 0 013 0V11m0-1.5v-3a1.5 1.5 0 013 0V11m0-3a1.5 1.5 0 013 0v5c0 4-2.5 7-6.5 7-3 0-4.5-1.5-6-4l-1.8-3.2a1.4 1.4 0 012.3-1.6L8 13"/>']];
-function nbBar(){const pal=nTool=='hl'?NHL:NPEN,z=NBS?Math.round(NBS.zoom*100):100;
-  return `<button class="nbx" data-n="close">‹ Notes</button><button class="nbtitle" data-n="rename" title="Rename">${esc(NBS?NBS.doc.name:'')}</button>
-  <span class="seg" role="group" aria-label="Tool">${NTOOLS.map(([k,n,d])=>`<button data-nt="${k}" aria-pressed="${nTool==k}" aria-label="${n}" title="${n}">${NI(d)}</button>`).join('')}</span>
-  <span class="bcols" role="group" aria-label="Colour" ${nTool=="er"?"hidden":""}>${pal.map((c,i)=>`<button data-nc="${i}" aria-pressed="${nCol==i}" aria-label="Colour ${i+1}" style="--c:${c}"></button>`).join('')}</span>
-  ${nTool=="er"?`<span class="seg" role="group" aria-label="Eraser"><button data-n="erpart" aria-pressed="${S.nbEraseMode!="stroke"}">Erase part</button><button data-n="erwhole" aria-pressed="${S.nbEraseMode=="stroke"}">Whole stroke</button></span>`:""}${nTool=="hl"?`<button class="nbsnap" data-n="hlsnap" aria-pressed="${S.nbHlSnap!==false}" title="Wrap highlights neatly around words (PDFs with real text)">Snap to words</button>`:""}
-  ${nTool=="hand"?"":`<label class="nsz" title="Size"><i id="nbSzDot" style="--d:${Math.max(3,Math.min(22,szW(nTool)*(nTool=="hl"?.8:nTool=="er"?.5:nTool=="tx"?.6:2.4)))}px"></i><input type="range" id="nbSz" min="1" max="10" step="1" value="${szVal(nTool)}" aria-label="Size, 1 to 10"><b id="nbSzN">${szVal(nTool)}</b></label>`}
-  <span class="seg"><button data-n="undo" aria-label="Undo" ${nUndo.length?'':'disabled'}>${NI('<path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/>')}</button><button data-n="redo" aria-label="Redo" ${nRedo.length?'':'disabled'}>${NI('<path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/>')}</button></span>
-  <button data-n="more" aria-label="More options" class="nbmore">⋯</button>`}
+function nbBar(){const pal=nTool=='hl'?NHL:NPEN,SH=['line','rect','oval'],isSh=SH.includes(nTool),shp=isSh?nTool:(S.nbShape||'line');
+  const T=NTOOLS.filter(([k])=>!SH.includes(k)||k==shp).map(([k,n,d])=>SH.includes(k)?[k,'Shapes',d,1]:[k,n,d]);
+  const opts=nTool=="er"?`<span class="seg" role="group" aria-label="Eraser"><button data-n="erpart" aria-pressed="${S.nbEraseMode!="stroke"}">Part</button><button data-n="erwhole" aria-pressed="${S.nbEraseMode=="stroke"}">Whole stroke</button></span>`
+   :nTool=="hl"?`<button class="nbsnap" data-n="hlsnap" aria-pressed="${S.nbHlSnap!==false}" title="Wrap highlights neatly around words (PDFs with real text)">Snap to words</button>`
+   :isSh?`<span class="seg" role="group" aria-label="Shape">${NTOOLS.filter(([k])=>SH.includes(k)).map(([k,n,d])=>`<button data-nt="${k}" aria-pressed="${nTool==k}" aria-label="${n}" title="${n}">${NI(d)}</button>`).join('')}</span>`:'';
+  if(S.nbTopHide)return `<div class="nbr1 nbtopmin"><button class="nbx" data-n="close">‹ Notes</button><span class="nbmintool">${NI((NTOOLS.find(([k])=>k==nTool)||NTOOLS[0])[2])}</span><span style="flex:1"></span><span class="seg"><button data-n="undo" aria-label="Undo" ${nUndo.length?'':'disabled'}>${NI('<path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/>')}</button></span><button data-n="top" class="nbmore" aria-label="Show toolbar">︾ Tools</button></div>`;
+  return `<div class="nbr1"><button class="nbx" data-n="close">‹ Notes</button><button class="nbtitle" data-n="rename" title="Rename">${esc(NBS?NBS.doc.name:'')}</button>
+   <span class="seg"><button data-n="undo" aria-label="Undo" ${nUndo.length?'':'disabled'}>${NI('<path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/>')}</button><button data-n="redo" aria-label="Redo" ${nRedo.length?'':'disabled'}>${NI('<path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/>')}</button></span>
+   <button data-n="more" aria-label="More options" class="nbmore">⋯</button><button data-n="top" class="nbmore" aria-label="Hide toolbar" title="Hide toolbar">︽</button></div>
+  <div class="nbr2"><span class="seg nbtools" role="group" aria-label="Tool">${T.map(([k,n,d,sh])=>`<button data-nt="${k}" aria-pressed="${sh?isSh:nTool==k}" aria-label="${n}" title="${n}">${NI(d)}${sh?'<i class="nbcaret"></i>':''}</button>`).join('')}</span>
+   ${nTool=="er"||nTool=="hand"?'':`<span class="bcols" role="group" aria-label="Colour">${pal.map((c,i)=>`<button data-nc="${i}" aria-pressed="${nCol==i}" aria-label="Colour ${i+1}" style="--c:${c}"></button>`).join('')}</span>`}
+   ${nTool=="hand"?'':`<label class="nsz" title="Size"><i id="nbSzDot" style="--d:${Math.max(3,Math.min(22,szW(nTool)*(nTool=="hl"?.8:nTool=="er"?.5:nTool=="tx"?.6:2.4)))}px"></i><input type="range" id="nbSz" min="1" max="10" step="1" value="${szVal(nTool)}" aria-label="Size, 1 to 10"><b id="nbSzN">${szVal(nTool)}</b></label>`}
+   ${opts?`<span class="nbopts">${opts}</span>`:''}</div>`}
 function nbBot(){const z=NBS?Math.round(NBS.zoom*100):100;
   if(S.nbBotHide)return `<button class="nbshow" data-n="bot" aria-label="Show bottom bar">︿ Grid, zoom, pages</button>`;
   return `<button data-n="grid" aria-pressed="${!!S.nbGrid}" title="Grid with snapping">${NI('<path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>')}<span class="pol">Grid</span></button>
@@ -2042,19 +2169,34 @@ function nbText(i,pt){const p=NBS.pages[i],z=szW('tx'),ta=document.createElement
   Object.assign(ta.style,{left:pt[0]*k+'px',top:pt[1]*k+'px',fontSize:z*k+'px',color:NPEN[nCol]});p.el.appendChild(ta);ta.focus();setTimeout(()=>ta.focus(),0);
   const done=()=>{const t=ta.value.replace(/\s+$/,'');ta.remove();if(t)nbCommit(i,{t:'tx',c:nCol,z,x:Math.round(pt[0]),y:Math.round(pt[1]),text:t.slice(0,2000)})};ta.addEventListener('blur',done,{once:true});ta.addEventListener('keydown',e=>{if(e.key=='Escape'){ta.value='';ta.blur()}})}
 function nbZoom(z){if(!NBS)return;const sc=$('#nbs'),r=sc.scrollTop/(sc.scrollHeight||1);NBS.zoom=Math.max(.5,Math.min(4,z));nbLayout();sc.scrollTop=r*sc.scrollHeight;nbRefreshBar()}
-async function nbEditPages(fn,msg){const d=NBS.doc,keepZ=NBS.zoom,cur=NBS.cur;nbHint(msg);try{const L=await pdflib(),b=await nsGetFile(d),pdoc=await L.PDFDocument.load(new Uint8Array(await b.arrayBuffer()),{ignoreEncryption:true});
-  const anns=[];for(let i=0;i<NBS.pages.length;i++)anns.push(NBS.pages[i].ann||await nsGetAnn(d.id,i));const res=fn(L,pdoc,anns);const blob=new Blob([await pdoc.save()],{type:'application/pdf'});
-  if(blob.size>NBMAX)throw new Error('big');await nsPutFile(d,blob);const n=pdoc.getPageCount();for(let i=0;i<Math.max(n,anns.length);i++){if(i<n)nsSaveAnn(d.id,i,res[i]||[]);else nsDelAnn(d.id,i)}
-  d.pages=n;d.updated=Date.now();nsSaveLib();idel('kv','th:'+d.id);nbClose();await openDoc(d.id);if(NBS){NBS.zoom=keepZ;nbLayout();const t=NBS.pages[Math.min(res.go??cur,n-1)];t&&($('#nbs').scrollTop=t.el.offsetTop-10);nbRefreshBar()}}
- catch(e){nbHint(e.message=='big'?'The file would be over 20 MB.':"Couldn't change the pages.")}}
-function nbMore(){const i=NBS.cur;openSheet(`<div class="row" style="margin:0"><h2 style="font-size:24px">Page ${i+1} of ${NBS.pages.length}</h2><button class="ghost" data-act="close">Close</button></div>
-  <label class="f">Add a blank page after this one<span class="row" style="margin:0">${PAPERS.map(([k,n])=>`<button data-n="addpg" data-k="${k}">${n}</button>`).join('')}</span></label>
+function nbWait(t){let o=$('#nbBusy');if(!t){o&&o.remove();return}if(!o){o=document.createElement('div');o.id='nbBusy';o.className='nbbusy';($('#nb')||document.body).appendChild(o)}o.innerHTML=`<div><i></i><b>${esc(t)}</b></div>`}
+function nbCurNow(){const sc=$('#nbs');if(!sc||!NBS)return NBS?NBS.cur:0;const mid=sc.getBoundingClientRect().top+sc.clientHeight*.4;let best=NBS.cur,bd=1e9;NBS.pages.forEach((p,i)=>{const r=p.el.getBoundingClientRect();const d=r.top<=mid&&r.bottom>=mid?0:Math.min(Math.abs(r.top-mid),Math.abs(r.bottom-mid));if(d<bd){bd=d;best=i}});return best}
+async function nbEditPages(fn,msg){const d=NBS.doc,keepZ=NBS.zoom,cur=NBS.cur;nbWait(msg);try{const L=await pdflib(),b=await nsGetFile(d);let pdoc;
+  try{pdoc=await L.PDFDocument.load(new Uint8Array(await b.arrayBuffer()),{ignoreEncryption:true,updateMetadata:false})}catch(e){throw new Error('load')}
+  const anns=[];for(let i=0;i<NBS.pages.length;i++)anns.push(NBS.pages[i].ann||await nsGetAnn(d.id,i));const res=await fn(L,pdoc,anns);if(!res)throw new Error('cancel');
+  let bytes;try{bytes=await pdoc.save({useObjectStreams:false})}catch(e){throw new Error('save')}const blob=new Blob([bytes],{type:'application/pdf'});
+  if(blob.size>NBMAX)throw new Error('big');
+  await iput('files',d.id,blob);d.size=blob.size;const n=pdoc.getPageCount();for(let i=0;i<Math.max(n,anns.length);i++){if(i<n)nsSaveAnn(d.id,i,res[i]||[]);else nsDelAnn(d.id,i)}
+  d.pages=n;d.updated=Date.now();nsSaveLib();idel('kv','th:'+d.id);
+  if(NS.mode=='cloud'){(async()=>{for(let k=0;k<3;k++){try{const r=await NS.as.upload(blob);if(d.asset&&d.asset!=r.id){try{await NS.as.delete(d.asset)}catch(e){}}d.asset=r.id;d.url=r.url;nsSaveLib();return}catch(e){await new Promise(r=>setTimeout(r,1500*(k+1)))}}nbHint('Saved on this iPad. Syncing to your account will be retried.')})()}
+  nbClose();await openDoc(d.id);if(NBS){NBS.zoom=keepZ;nbLayout();const t=NBS.pages[Math.min(res.go??cur,n-1)];t&&($('#nbs').scrollTop=t.el.offsetTop-10);NBS.cur=Math.min(res.go??cur,n-1);nbRefreshBar()}nbWait()}
+ catch(e){nbWait();if(e.message=='cancel')return;nbHint(e.message=='big'?'The file would be over 20 MB.':e.message=='load'?"This PDF is locked or damaged, so its pages can't be changed.":e.message=='img'?"Couldn't read that picture. Try a JPEG or PNG.":"Couldn't change the pages. Please try again.")}}
+async function nbImgPage(file){const bm=await createImageBitmap(file).catch(()=>null);let w,h,src;if(bm){w=bm.width;h=bm.height;src=bm}else{const u=URL.createObjectURL(file);src=await new Promise((r,j)=>{const im=new Image();im.onload=()=>r(im);im.onerror=j;im.src=u}).catch(()=>null);if(!src)throw new Error('img');w=src.naturalWidth;h=src.naturalHeight}
+ const sc=Math.min(1,2400/Math.max(w,h)),cv=document.createElement('canvas');cv.width=Math.round(w*sc);cv.height=Math.round(h*sc);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(src,0,0,cv.width,cv.height);
+ const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86));if(!jb)throw new Error('img');return{bytes:new Uint8Array(await jb.arrayBuffer()),w:cv.width,h:cv.height}}
+function nbMore(){NBS.cur=nbCurNow();const i=NBS.cur;openSheet(`<div class="row" style="margin:0"><h2 style="font-size:24px">Page ${i+1} of ${NBS.pages.length}</h2><button class="ghost" data-act="close">Close</button></div>
+  <div class="f nbaddp"><b>Add a blank page after this one</b><div class="row" style="margin:0">${PAPERS.map(([k,n])=>`<button data-n="addpg" data-k="${k}">${n}</button>`).join('')}</div></div>
+  <div class="f nbaddp"><b>Add pictures as new pages</b><div class="row" style="margin:0"><button data-n="addimg">🖼️ Choose photos or images…</button></div><span class="note">Each picture becomes its own page after this one. You can pick several.</span></div>
   
   <div class="row"><button data-n="clrpg">Clear writing on this page</button><button class="ghost" data-n="delpg" style="color:var(--tom)" ${NBS.pages.length>1?'':'disabled'}>Delete this page</button></div>
   <div class="row"><button class="pri" data-n="exp">Export annotated PDF</button><button data-n="present">${document.fullscreenElement?'Exit full screen':'Full screen'}</button></div><p class="note" id="ndMsg" aria-live="polite"></p>`)}
 /* --- events --- */
 document.addEventListener('input',e=>{if(e.target.id=='nbSz'){S.nbSz=S.nbSz||{};S.nbSz[szKey(nTool)]=+e.target.value;$('#nbSzN').textContent=e.target.value;const dt=$('#nbSzDot');dt&&dt.style.setProperty('--d',Math.max(3,Math.min(22,szW(nTool)*(nTool=='hl'?.8:nTool=='er'?.5:nTool=='tx'?.6:2.4)))+'px');clearTimeout(szVal.t);szVal.t=setTimeout(save,400);return}if(e.target.id=='exRange'&&expDoc){const s=parseRange(e.target.value,expDoc.pages);if(s.length){expSel=new Set(s);exSync()}return}if(e.target.id=='nbQ'){nbQ=e.target.value;const pos=e.target.selectionStart;render();const q=$('#nbQ');if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(_){}}}});
-document.addEventListener('change',async e=>{const id=e.target.dataset&&e.target.dataset.reimp;if(!id||!e.target.files[0])return;const d=NS.lib.docs.find(x=>x.id==id);if(!d)return;
+document.addEventListener('change',async e=>{if(e.target.id=='nbImgIn'&&NBS){const fs=[...e.target.files];if(!fs.length)return;closeSheet();const i=NBS.cur;
+   nbEditPages(async(Lb,doc,anns)=>{let at=i+1;for(const f of fs){const im=await nbImgPage(f);const jpg=await doc.embedJpg(im.bytes);const land=im.w>im.h,W=land?841.89:595.28,H=land?595.28:841.89,m=24,s=Math.min((W-2*m)/im.w,(H-2*m)/im.h),dw=im.w*s,dh=im.h*s;
+    const pg=doc.insertPage(at,[W,H]);pg.drawImage(jpg,{x:(W-dw)/2,y:(H-dh)/2,width:dw,height:dh});at++}
+    const r=[...anns.slice(0,i+1),...fs.map(()=>[]),...anns.slice(i+1)];r.go=i+1;return r},fs.length>1?`Adding ${fs.length} pictures…`:'Adding the picture…');return}
+  const id=e.target.dataset&&e.target.dataset.reimp;if(!id||!e.target.files[0])return;const d=NS.lib.docs.find(x=>x.id==id);if(!d)return;
   try{const f=e.target.files[0],blob=new Blob([await f.arrayBuffer()],{type:'application/pdf'});await nsPutFile(d,blob);nsSaveLib();openDoc(d.id)}catch(err){alert2("Couldn't re-import that file.")}});
 document.addEventListener('change',e=>{if(e.target.id=='nbFile'&&e.target.files.length){const f=[...e.target.files];e.target.value='';nbImport(f)}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -2069,7 +2211,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   if(d.nsort){nbSort=d.nsort;render();return}
   if(d.nstar){const x=NS.lib.docs.find(y=>y.id==d.nstar);if(x){x.star=!x.star;nsSaveLib();render()}return}
   if(d.nmenu){nbDocMenu(d.nmenu);return}
-  if(d.nt){nTool=d.nt;if(nTool=='hl'&&nCol>=NHL.length)nCol=0;nbRefreshBar();$('#nbs')&&$('#nbs').classList.toggle('fdraw',!pencilOnly()&&nTool!='hand');if(nTool=='hand')nbHint('Hand tool: drag to scroll. Pick a pen to write again.');return}
+  if(d.nt){if(['line','rect','oval'].includes(d.nt))S.nbShape=d.nt;nTool=d.nt;if(nTool=='hl'&&nCol>=NHL.length)nCol=0;nbRefreshBar();$('#nbs')&&$('#nbs').classList.toggle('fdraw',!pencilOnly()&&nTool!='hand');if(nTool=='hand')nbHint('Hand tool: drag to scroll. Pick a pen to write again.');return}
   if(d.nc){nCol=+d.nc;if(nTool=='er'||nTool=='hand')nTool='pen';if(nTool=='hl'&&nCol>=NHL.length)nCol=0;nbRefreshBar();return}
   const A=d.n;if(!A)return;const L=NS.lib;
   if(A=='exall'||A=='exnone'||A=='excur'||A=='exink'){expSel=new Set(A=='exall'?[...Array(expDoc.pages).keys()]:A=='excur'?[+b.dataset.c]:A=='exink'?expInk:[]);exSync();if(A=='exink'&&!expInk.length){const m=$('#ndMsg');m&&(m.textContent='No pages have writing yet.')}return}
@@ -2110,11 +2252,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   if(A=='rename'){openSheet(`<h2 style="font-size:24px;margin-bottom:10px">Rename</h2><input id="nrName" value="${esc(NBS.doc.name)}" style="width:100%"><div class="row" style="margin-top:10px"><button class="pri" data-n="rensave">Save</button><button data-act="close">Cancel</button></div>`);return}
   if(A=='rensave'){NBS.doc.name=$('#nrName').value.trim().slice(0,80)||NBS.doc.name;nsSaveLib();closeSheet();nbRefreshBar();return}
   if(A=='more'){nbMore();return}
+  if(A=='top'){S.nbTopHide=!S.nbTopHide;save();nbRefreshBar();return}
   if(A=='exp'){exportSheet(NBS.doc);return}
   if(A=='present'){closeSheet();try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}setTimeout(()=>NBS&&nbLayout(),300);return}
   if(A=='clrpg'){closeSheet();nbClearPage();return}
-  if(A=='addpg'){const i=NBS.cur,k=b.dataset.k;closeSheet();nbEditPages((Lb,doc,anns)=>{const ref=doc.getPage(i),{width,height}=ref.getSize();drawPaper(Lb,doc.insertPage(i+1,[width,height]),k);const r=[...anns.slice(0,i+1),[],...anns.slice(i+1)];r.go=i+1;return r},'Adding a page…');return}
-  if(A=='delpg'){const i=NBS.cur;closeSheet();confirmSheet(`Delete page ${i+1} and its writing?`,()=>nbEditPages((Lb,doc,anns)=>{doc.removePage(i);const r=anns.filter((_,k)=>k!=i);r.go=Math.max(0,i-1);return r},'Deleting the page…'));return}
+  if(A=='addimg'){let f=$('#nbImgIn');if(!f){f=document.createElement('input');f.type='file';f.id='nbImgIn';f.accept='image/*';f.multiple=true;f.hidden=true;document.body.appendChild(f)}f.value='';f.click();return}
+  if(A=='addpg'){const i=NBS.cur,k=b.dataset.k;closeSheet();nbEditPages((Lb,doc,anns)=>{const ref=doc.getPage(i);let{width,height}=ref.getSize();const rot=((ref.getRotation().angle%360)+360)%360;if(rot==90||rot==270)[width,height]=[height,width];if(width>1400||height>1400||width<200||height<200){width=595.28;height=841.89}drawPaper(Lb,doc.insertPage(i+1,[width,height]),k);const r=[...anns.slice(0,i+1),[],...anns.slice(i+1)];r.go=i+1;return r},'Adding a page…');return}
+  if(A=='delpg'){const i=NBS.cur;if(NBS.pages.length<2){nbHint('A document needs at least one page.');return}closeSheet();confirmSheet(`Delete page ${i+1} and its writing?`,()=>nbEditPages((Lb,doc,anns)=>{doc.removePage(i);const r=anns.filter((_,k)=>k!=i);r.go=Math.max(0,i-1);return r},'Deleting the page…'));return}
 });
 addEventListener('resize',()=>{if(NBS){clearTimeout(nbLayout.t);nbLayout.t=setTimeout(nbLayout,150)}});
 document.addEventListener('keydown',e=>{if(!NBS||e.target.closest('textarea,input'))return;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=='z'){e.preventDefault();const bt=document.querySelector(`[data-n="${e.shiftKey?'redo':'undo'}"]`);bt&&!bt.disabled&&bt.click()}});
@@ -2126,6 +2270,5 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
  if(val&&val.json){S=JSON.parse(val.json);migrate();try{localStorage.setItem('classcrew',val.json)}catch(e){}render()}else{save()}}catch(e){docRef=null}})();
 }
 </script>
-<div id="ja-copyright" style="position:fixed;left:8px;bottom:54px;z-index:2147483647;font:11px/1.2 system-ui,-apple-system,sans-serif;color:#555;background:rgba(255,255,255,.75);padding:2px 6px;border-radius:6px;pointer-events:none;">© 2027 Jasper Ang</div>
 </body>
 </html>
