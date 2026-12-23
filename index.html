@@ -763,6 +763,19 @@ body.hasrail main{padding-right:max(4vw,14px)!important;padding-left:236px!impor
 body.railmin main{padding-top:52px!important}
 @media(max-width:699px){.fs{flex-direction:column!important}.fsbar{flex-direction:row!important;width:auto!important;overflow-x:auto!important;overflow-y:hidden!important;align-items:center!important;border-right:0!important;border-bottom:1px solid var(--line)!important;padding:6px 8px!important}
  .fsbar h2{display:none!important}.fsbar .seg{flex-direction:row!important}.fsbar .seg button{justify-content:center}.fstop [data-act=fsClose]{flex:none;padding:0 12px}}
+/* seating chart: smaller table labels, roomier names */
+.tlab{min-height:16px!important;height:16px;font-size:9.5px!important;padding:0 6px!important;border-radius:6px!important;letter-spacing:.02em}
+.tbl{padding:4px!important;gap:4px!important;border-radius:12px!important}
+.seat{width:108px!important;height:80px!important;min-height:80px!important;gap:0!important;padding:3px 2px!important}
+.seat svg{width:32px!important;height:32px!important}
+.seat b{width:104px!important;height:36px!important;color:#1e2340!important}
+.floor{gap:10px!important}
+.wb{height:40px!important;border-width:5px!important;font-size:14px}
+.tdesk{padding:3px 18px!important;font-size:11px!important}
+.colbtn{min-height:28px!important;font-size:12px!important}
+.seat{height:74px!important;min-height:74px!important}.seat svg{width:28px!important;height:28px!important}.seat b{height:34px!important;font-weight:700!important}
+.seat .pts{min-width:18px!important;height:16px!important;line-height:16px!important;font-size:10px!important}
+.seat .gb{width:14px!important;height:14px!important;font-size:8px!important;line-height:14px!important}
 </style>
 </head>
 <body>
@@ -1035,7 +1048,7 @@ function fitFs(){fitNames(document.getElementById('fs'));const st=$('.fsstage'),
   let hn=st.querySelector('.fshint');if(s<.7&&innerHeight>innerWidth){if(!hn){hn=document.createElement('div');hn.className='fshint';hn.textContent='Turn your phone sideways for bigger seats';st.appendChild(hn)}}else hn&&hn.remove()})}
 addEventListener('resize',()=>fs&&fitFs());
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&bFull){bFull=false;render()}if(!document.fullscreenElement&&fsReal){fsReal=false;fs=false;renderFs()}});
-function fitNames(root){(root||document).querySelectorAll('.seat b.nm').forEach(b=>{let fs=13;b.style.overflowWrap='';b.style.fontSize=fs+'px';
+function fitNames(root){(root||document).querySelectorAll('.seat b.nm').forEach(b=>{let fs=16;b.style.overflowWrap='';b.style.fontSize=fs+'px';
  const bad=()=>b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1;
  while(bad()&&fs>10.5){fs-=.5;b.style.fontSize=fs+'px'}
  if(b.scrollWidth>b.clientWidth+1){b.style.overflowWrap='anywhere';fs=12;b.style.fontSize=fs+'px'}
@@ -1424,7 +1437,7 @@ function vheadDecorate(){const v=$('#view');let rail=$('#vrail');const el=v&&v.f
  else{const h2=el.querySelector(':scope>h2');tt.innerHTML=h2.innerHTML;[...el.children].forEach(c=>{if(c!==h2&&!c.classList.contains('vhtg'))body.appendChild(c)})}
  const side=v.querySelector('.selay>.seside, .cklay>.ckside');if(side){body.insertAdjacentHTML('beforeend',`<div class="vrsec">${side.classList.contains('ckside')?'Checklists':'Seating'}</div>`);const box=document.createElement('div');box.className='vrmerge '+side.className;[...side.children].forEach(c=>box.appendChild(c));body.appendChild(box);side.parentElement.classList.add('merged');side.remove()}
  el.remove();const tg=rail.querySelector('.vrtg');rail.classList.toggle('collapsed',!!S.subHide);document.body.classList.toggle('hasrail',!S.subHide);document.body.classList.toggle('railmin',!!S.subHide);
- tg.innerHTML=S.subHide?chev('M9 6l6 6-6 6')+'<span>Options</span>':chev('M15 6l-6 6 6 6');tg.setAttribute('aria-label',S.subHide?'Show options':'Hide options');tg.title=S.subHide?'Show options':'Hide options'}
+ tg.innerHTML=S.subHide?chev('M9 6l6 6-6 6')+'<span>Options</span>':chev('M15 6l-6 6 6 6');tg.setAttribute('aria-label',S.subHide?'Show options':'Hide options');tg.title=S.subHide?'Show options':'Hide options';if(v.querySelector('.room'))requestAnimationFrame(()=>fitFloor())}
 addEventListener('resize',()=>{const w=innerWidth>=RAIL_MIN;if(w!==railW){railW=w;render()}});
 function render(){queueMicrotask(vheadDecorate);renderClassSel();renderEgg();renderTabs();
  $('#view').innerHTML=tab=='class'?viewClass():tab=='seats'?viewSeats():tab=='hw'?viewHwk():tab=='nt'?viewNotes():tab=='ck'?viewCk():tab=='tools'?viewTools():viewRep();
