@@ -1518,7 +1518,7 @@ const clsNorm=v=>{v=(v||'').trim();const m=v.match(/^([1-6])\s*([A-Za-z]{2})$/);
 const clsLabel=v=>{v=(v||'').trim();const m=v.match(/^([1-6])\s*([A-Za-z]{2})$/);return m&&CLSV[m[2].toUpperCase()]?m[1]+' '+CLSV[m[2].toUpperCase()]:v};
 function splitCls(name){const m=(name||'').match(/^(.*?)[\s,(\-–]+\(?([1-6])\s?(RP|CA|IT|AG|GR|IN|Respect|Care|Integrity|Agility|Gratitude|Innovation)\)?$/i);if(!m||!m[1].trim())return{name,cls:''};
  let code=m[3].toUpperCase();if(code.length>2){code=Object.keys(CLSV).find(k=>CLSV[k].toUpperCase()==code)||code}return{name:m[1].trim(),cls:m[2]+' '+code}}
-let clsMig=false;function migCls(){if(clsMig)return;clsMig=true;let ch=false;(S.classes||[]).forEach(c=>(c.students||[]).forEach(s=>{if(s.cls)return;const r=splitCls(s.name);if(r.cls){s.name=r.name;s.cls=r.cls;ch=true}}));if(ch)try{save()}catch(e){}}
+function migCls(){let ch=false;(S.classes||[]).forEach(c=>(c.students||[]).forEach(s=>{if(s.cls)return;const r=splitCls(s.name);if(r.cls){s.name=r.name;s.cls=r.cls;ch=true}}));if(ch)try{save()}catch(e){}}
 const clsTag=s=>s&&s.cls?`<small class="ncls">${esc(clsLabel(s.cls))}</small>`:'';
 function parseNames(txt){txt=txt.trim();if(!txt)return[];return (txt.includes('\n')?txt.split('\n'):txt.split(/[,;]\s*(?![bgBG]\b)/)).map(l=>l.trim()).filter(Boolean).map(l=>{let g='',cls='';let t=l.trim();const m=t.match(/^(.*?)[\s,;(-]+(b|g|boy|girl|m|f|male|female)\)?$/i);if(m){const k=m[2].toLowerCase()[0];g=k=='b'||k=='m'?'B':'G';t=m[1].trim()}const c2=splitCls(t);if(c2.cls){t=c2.name;cls=c2.cls;const m2=t.match(/^(.*?)[\s,;(-]+(b|g|boy|girl)\)?$/i);if(m2&&!g){const k=m2[2].toLowerCase()[0];g=k=='b'?'B':'G';t=m2[1].trim()}}return{name:t,g,cls}})}
 let setTab='class';
