@@ -931,6 +931,23 @@ main:has(.selbar){padding-bottom:140px!important}
 .gb-prog{min-width:80px!important;flex:1 1 120px!important}
 @media(max-width:1150px){.gb-next,.rb-lead{display:none}.gbt .tn{display:none}.gb-act button{padding:0 10px!important}.rb-h b{font-size:13.5px}}
 @media(max-width:699px){.goalbar,.rowbar{flex-wrap:wrap!important}.rb-rows{flex-wrap:wrap!important}.rb{flex:1 1 90px!important}}
+/* row points tabulation */
+.rowbar{flex-direction:column!important;align-items:stretch!important;gap:6px!important;flex-wrap:nowrap!important}
+.rb-top{display:flex;align-items:center;gap:10px}.rb-top .rb-lead{display:inline!important;margin-left:auto}
+.rb-tg{min-height:26px!important;padding:0 10px!important;font-size:11.5px!important;border-radius:13px!important;background:#ffffffc7!important;border:1px solid #c7ead9!important;color:#047857!important}
+.rb-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.rbc{background:#ffffffd0;border:1px solid #d1e9df;border-radius:12px;padding:5px 7px 6px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rbc-h{display:flex!important;align-items:center;justify-content:space-between;gap:6px;min-height:0!important;padding:0!important;border:0!important;background:transparent!important;width:100%}
+.rbc-h span{font-size:12.5px;font-weight:700;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbc-h b{font:800 17px/1 Fredoka,"Baloo 2",Nunito,sans-serif;color:#047857}
+.rbc .rb-bar{height:6px;border-radius:4px;background:#d1fae5;overflow:hidden;display:block}.rbc .rb-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#34d399,#10b981)}
+.rbc-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.rbc-l li{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;line-height:1.45;padding:0 2px;border-radius:5px}
+.rbc-l li:nth-child(odd){background:#f0fdf4}
+.rbc-l li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#334155;font-weight:600}
+.rbc-l li b{font-weight:800;color:#047857;font-variant-numeric:tabular-nums}.rbc-l li b.z{color:#94a3b8}.rbc-l li b.lo{color:#e11d48}
+.rbc.top{background:linear-gradient(180deg,#fffbeb,#fff);border-color:#f59e0b;box-shadow:0 0 0 2px #fde68a}.rbc.top .rbc-h b{color:#b45309}.rbc.top .rb-bar{background:#fde68a}.rbc.top .rb-bar i{background:linear-gradient(90deg,#fbbf24,#f97316)}.rbc.top .rbc-l li:nth-child(odd){background:#fef9e7}
+@media(max-width:699px){.rb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1321,7 +1338,8 @@ function seatArrange(kind){const c=C(),s=seatsOf(c);let ids=c.students.map(x=>x.
  if(kind=='mix'||kind=='similar'){const sorted=shuffle(ids).sort((a,b)=>ptsOf(c,b)-ptsOf(c,a)),T=Math.max(1,Math.ceil(ids.length/s.size));
   if(kind=='similar')ids=sorted;else{const tb=Array.from({length:T},()=>[]);sorted.forEach((id,i)=>{const r=Math.floor(i/T),k=i%T;tb[r%2?T-1-k:k].push(id)});ids=[];tb.forEach(t=>{while(t.length<s.size)t.push(null);ids.push(...t)})}}
  rebuild(c,ids);if(c.tallBack!==false&&kind!='compact')tallBack(c);save();render();if(kind!='compact'&&!RM)document.body.animate&&setTimeout(()=>document.querySelectorAll('.seat[data-sid]').forEach((el,i)=>el.animate([{transform:'translateY(-30px) scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:380,delay:i*18,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'backwards'})),0)}
-const LSORT=[['no','Register No.'],['cls','Class'],['name','Name A–Z']];
+const showGoal=c=>c.goalBar!=null?c.goalBar:(c.panel!='hide'&&c.panel!='fame'),showFame=c=>c.fame!=null?c.fame:c.panel=='fame';
+const LSORT=[['no','Register No.'],['cls','Class'],['row','Row'],['name','Name A–Z']];
 function clsSorted(c){const st=c.students.slice(),k=c.listSort||'no',num=s=>{const n=parseInt(s.no);return isNaN(n)?1e9:n},nm=(a,b)=>a.name.localeCompare(b.name);
  if(k=='name')st.sort(nm);else if(k=='cls')st.sort((a,b)=>(clsLabel(a.cls)||'~').localeCompare(clsLabel(b.cls)||'~')||num(a)-num(b)||nm(a,b));else st.sort((a,b)=>num(a)-num(b)||nm(a,b));return st}
 function cRow(s,c,abs){const p=ptsOf(c,s.id),on=sel.has(s.id);
@@ -1334,19 +1352,25 @@ function goalBar(c){const w=classPts(c),g=c.eggGoal,e=Math.floor(w/g),r=w%g,ts=c
  <div class="gb-tiers">${ts.map(t=>`<span class="gbt ${cur===t?'on':''} ${e>=t.from?'got':''}" title="${esc(t.name)} rewards from egg ${t.from}">${med[(t.name||'').toLowerCase()]||'🎁'}<span class="tn"> ${esc(t.name)}</span> <small>${t.from}</small></span>`).join('')}<span class="gb-next">${nx?`${nx.from-e} egg${nx.from-e==1?'':'s'} to ${esc(nx.name)}`:'Top tier!'}</span></div>
  <div class="gb-act">${pend?`<button class="pri gb-spin" data-act="reward">🎡 Spin${pend>1?' ×'+pend:''}</button>`:`<button data-act="reward" title="Rewards won">🎁 ${c.rw.spins.length}</button>`}<button class="pri" data-act="classPts">+ Class points</button></div></section>`}
 const RPER=[['today','Today'],['week','Week'],['all','All']];
-function rowBar(c){const S2=seatsOf(c);if(!S2||!S2.cols||!c.students.length)return '';const p=c.rowPer||'week',T=seatTab(c,p),v=T.colT,mx=Math.max(0,...v),lead=v.filter(x=>x==mx).length;
- const order=v.map((x,k)=>({k,x}));
- return `<section class="rowbar" aria-label="Row points"><div class="rb-h"><span class="rb-ic" aria-hidden="true">🏁</span><div><b>Row points</b><span class="seg rb-per" role="group" aria-label="Period">${RPER.map(([k,t])=>`<button data-rper="${k}" aria-pressed="${p==k}">${t}</button>`).join('')}</span></div></div>
- <div class="rb-rows">${order.map(({k,x})=>{const top=mx>0&&x==mx;return `<button class="rb ${top?'top':''}" data-rowgive="${k}" title="Give a card to everyone in ${esc(colName(c,k))}"><span class="rb-n">${top?'👑 ':''}${esc(colName(c,k))}</span><span class="rb-bar"><i style="width:${mx>0?Math.max(0,x)/mx*100:0}%"></i></span><b class="rb-v">${x}</b></button>`}).join('')}</div>
- ${mx>0?`<span class="rb-lead">${lead>1?'Tie for the lead!':esc(colName(c,v.indexOf(mx)))+' leads'}</span>`:'<span class="rb-lead">No points yet</span>'}</section>`}
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rper],[data-rowgive]');if(!t)return;e.stopPropagation();const c=C();
+function rowBar(c){const S2=seatsOf(c);if(!S2||!S2.cols||!c.students.length)return '';const p=c.rowPer||'week',R=seatRows(c);if(!R.length)return '';
+ const nm=id=>c.students.find(s=>s.id==id),rows=R.map(r=>{const st=r.ids.map(id=>({s:nm(id),p:ptsP(c,id,p).p})).filter(x=>x.s).sort((a,b)=>b.p-a.p||a.s.name.localeCompare(b.s.name));return{...r,st,tot:st.reduce((t,x)=>t+x.p,0)}});
+ const mx=Math.max(0,...rows.map(r=>r.tot)),lead=rows.filter(r=>r.tot==mx).length,open=c.rowOpen!==false,cols=rows.length;
+ return `<section class="rowbar${open?' open':''}" aria-label="Row points"><div class="rb-top"><div class="rb-h"><span class="rb-ic" aria-hidden="true">🏁</span><div><b>Row points</b><span class="seg rb-per" role="group" aria-label="Period">${RPER.map(([k,t])=>`<button data-rper="${k}" aria-pressed="${p==k}">${t}</button>`).join('')}</span></div></div>
+ <span class="rb-lead">${mx>0?(lead>1?'Tie for the lead!':'👑 '+esc(rows.find(r=>r.tot==mx).label)+' leads'):'No points yet'}</span><button class="rb-tg" data-act="rowOpen" aria-expanded="${open}">${open?'▴ Hide names':'▾ Show names'}</button></div>
+ <div class="rb-grid" style="--n:${cols}">${rows.map(r=>{const top=mx>0&&r.tot==mx;return `<div class="rbc ${top?'top':''}"><button class="rbc-h" data-rowgive="${r.k}" title="Give a card to everyone in ${esc(r.label)}"><span>${top?'👑 ':''}${esc(r.label)}</span><b>${r.tot}</b></button><span class="rb-bar"><i style="width:${mx>0?Math.max(0,r.tot)/mx*100:0}%"></i></span>
+ ${open?`<ol class="rbc-l">${r.st.map(x=>`<li><span>${esc(x.s.name)}</span><b class="${x.p<0?'lo':x.p==0?'z':''}">${x.p}</b></li>`).join('')}</ol>`:''}</div>`}).join('')}</div></section>`}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rper],[data-rowgive],[data-act=rowOpen]');if(!t)return;e.stopPropagation();const c=C();
+ if(t.dataset.act=='rowOpen'){c.rowOpen=c.rowOpen===false;save();render();return}
  if(t.dataset.rper){c.rowPer=t.dataset.rper;save();render();return}
  const k=+t.dataset.rowgive,r=seatRows(c).find(x=>x.k==k),a=c.att[today()]||{};if(r){const ids=r.ids.filter(id=>a[id]!='A');if(ids.length)giveSheet(ids)}},true);
 function viewClass(){const c=C(),a=c.att[today()]||{};multi=false;
  if(!c.students.length)return `<div class="empty"><h2>No students yet</h2><p>Add your class list in Settings.</p><button class="pri" data-act="settings">Add students</button></div>`;
  const nono=!c.students.some(s=>s.no)?' nono':'',st=clsSorted(c),ids=new Set(c.students.map(s=>s.id));[...sel].forEach(x=>ids.has(x)||sel.delete(x));
  let body;
- if((c.listSort||'no')=='cls'){const g=[];st.forEach(s=>{const k=clsLabel(s.cls)||'No class';let G=g.find(x=>x.k==k);if(!G)g.push(G={k,s:[]});G.s.push(s)});
+ if((c.listSort||'no')=='row'){const R=seatRows(c),seen=new Set(),num=s=>{const n=parseInt(s.no);return isNaN(n)?1e9:n},G=R.map(r=>({k:r.k,label:r.label,s:r.ids.map(id=>{seen.add(id);return c.students.find(x=>x.id==id)}).filter(Boolean)}));
+  const un=c.students.filter(s=>!seen.has(s.id)).sort((a,b)=>num(a)-num(b)||a.name.localeCompare(b.name));if(un.length)G.push({k:-1,label:'Not seated',s:un});
+  body=G.map(g=>{const all=g.s.every(s=>sel.has(s.id)),tot=g.s.reduce((t,s)=>t+ptsOf(c,s.id),0);return `<div class="cgrp"><h4><button class="cgck" data-cselr="${g.k}" aria-pressed="${all}">${all?'✓ ':''}${esc(g.label)}</button><span>${g.s.length} students · ${tot} pts</span></h4><div class="clist${nono}">${g.s.map(s=>cRow(s,c,a[s.id]=='A')).join('')}</div></div>`}).join('')}
+ else if((c.listSort||'no')=='cls'){const g=[];st.forEach(s=>{const k=clsLabel(s.cls)||'No class';let G=g.find(x=>x.k==k);if(!G)g.push(G={k,s:[]});G.s.push(s)});
   body=g.map(G=>{const all=G.s.every(s=>sel.has(s.id));return `<div class="cgrp"><h4><button class="cgck" data-cselg="${esc(G.k)}" aria-pressed="${all}">${all?'✓ ':''}${esc(G.k)}</button><span>${G.s.length}</span></h4><div class="clist${nono}">${G.s.map(s=>cRow(s,c,a[s.id]=='A')).join('')}</div></div>`}).join('')}
  else body=`<div class="clist${nono}">${st.map(s=>cRow(s,c,a[s.id]=='A')).join('')}</div>`;
  const rec=c.log.filter(l=>!l.memo).slice(-10).reverse();
@@ -1356,14 +1380,15 @@ function viewClass(){const c=C(),a=c.att[today()]||{};multi=false;
  <h4 class="vrlab">Sort by</h4><div class="seg" role="group" aria-label="Sort by">${LSORT.map(([k,t])=>`<button data-lsort="${k}" aria-pressed="${(c.listSort||'no')==k}">${t}</button>`).join('')}</div>
  <h4 class="vrlab">Give points</h4><button data-act="selAll">${n&&n>=pres?'Clear selection':'Select all present'}</button>
  <button data-act="giveAll">Card for everyone</button><button class="pri" data-act="classPts">Class points</button>
- <h4 class="vrlab">Show</h4><label class="dopt"><input type="checkbox" id="cRowBar" ${c.rowBar!==false?'checked':''}> Row points bar</label><div class="seg" role="group" aria-label="Show">${[['goal','Class goal'],['fame','Hall of fame'],['hide','Neither']].map(([k,t])=>`<button data-panel="${k}" aria-pressed="${c.panel==k}">${t}</button>`).join('')}</div></div>
- ${c.panel=='goal'||!c.panel?goalBar(c):''}${c.rowBar!==false?rowBar(c):''}${recent}<p class="note chelp">Tap a name to give one student a card. Tick the boxes to give several students the same card.</p>
- <div class="cv ${c.panel=='fame'?'has':''}"><div>${body}</div>${c.panel=='fame'?sidePanel(c):''}</div>
+ <h4 class="vrlab">Show</h4><label class="dopt"><input type="checkbox" id="cGoalBar" ${showGoal(c)?'checked':''}> Golden eggs bar</label><label class="dopt"><input type="checkbox" id="cRowBar" ${c.rowBar!==false?'checked':''}> Row points</label><label class="dopt"><input type="checkbox" id="cFame" ${showFame(c)?'checked':''}> Hall of fame</label></div>
+ ${showGoal(c)?goalBar(c):''}${c.rowBar!==false?rowBar(c):''}${recent}<p class="note chelp">Tap a name to give one student a card. Tick the boxes to give several students the same card.</p>
+ <div class="cv ${showFame(c)?'has':''}"><div>${body}</div>${showFame(c)?sidePanel({...c,panel:'fame'}):''}</div>
  ${n?`<div class="selbar" role="region" aria-label="Selected students"><b>${n} selected</b><button class="pri" data-act="giveSel">Give card to ${n}</button><button data-act="selClear">Clear</button></div>`:''}
  ${c.sample?'<p class="note">Sample class with made-up names. Edit or replace it in Settings.</p>':''}`}
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-csel],[data-cselg],[data-lsort],[data-act=selAll],[data-act=selClear]');if(!t)return;e.stopPropagation();const c=C(),a=c.att[today()]||{};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-csel],[data-cselg],[data-cselr],[data-lsort],[data-act=selAll],[data-act=selClear]');if(!t)return;e.stopPropagation();const c=C(),a=c.att[today()]||{};
  if(t.dataset.csel){const id=t.dataset.csel;sel.has(id)?sel.delete(id):sel.add(id)}
  else if(t.dataset.cselg){const g=c.students.filter(s=>(clsLabel(s.cls)||'No class')==t.dataset.cselg),all=g.every(s=>sel.has(s.id));g.forEach(s=>all?sel.delete(s.id):sel.add(s.id))}
+ else if(t.dataset.cselr!=null){const k=+t.dataset.cselr,R=seatRows(c),seated=new Set(R.flatMap(r=>r.ids)),g=k<0?c.students.filter(s=>!seated.has(s.id)):((R.find(r=>r.k==k)||{ids:[]}).ids.map(id=>c.students.find(s=>s.id==id)).filter(Boolean)),all=g.every(s=>sel.has(s.id));g.forEach(s=>all?sel.delete(s.id):sel.add(s.id))}
  else if(t.dataset.lsort){c.listSort=t.dataset.lsort;save()}
  else if(t.dataset.act=='selClear')sel.clear();
  else{const pres=c.students.filter(s=>a[s.id]!='A');if(sel.size>=pres.length)sel.clear();else pres.forEach(s=>sel.add(s.id))}
@@ -2070,7 +2095,7 @@ async function bExport(){const B=bd(),cv=document.createElement('canvas');cv.wid
 $('#clsSel').addEventListener('change',e=>{if(e.target.value=='new'){const c=newClass('New class',[]);S.classes.push(c);S.cur=S.classes.length-1;save();render();settingsSheet('class');const n=$('#sName');if(n){n.focus();n.select()}}else{S.cur=+e.target.value;sel.clear();save();render()}});
 $('#setBtn').onclick=settingsSheet;
 document.addEventListener('toggle',e=>{if(e.target.id=='layBox'){layOpen=e.target.open;requestAnimationFrame(railFit)}},true);
-document.addEventListener('change',e=>{if(e.target.id=='bBg'){bd().bg=e.target.value;bSave();render()}if(e.target.id=='bkFile'&&e.target.files[0]){bkLoad(e.target.files[0]);e.target.value=''}if(e.target.id=='cRowBar'){C().rowBar=e.target.checked;save();render()}if(e.target.id=='sTallTag'){C().tallTag=e.target.checked;save();render()}if(e.target.id=='sTall'){const c=C();c.tallBack=e.target.checked;if(c.tallBack)tallBack(c);save();render()}if(e.target.id=='bFinger'){S.bFinger=e.target.checked;save();render()}if(e.target.id=='tMin'||e.target.id=='tSec'){const m=Math.max(0,Math.min(180,parseInt($('#tMin').value)||0)),s=Math.max(0,Math.min(59,parseInt($('#tSec').value)||0)),tot=m*60+s;$('#tSec').value=String(s).padStart(2,'0');$('#tMin').value=m;if(tot>0){tLeft=tTotal=tot;S.tLast=tot;save();const v=$('#tVal');v&&(v.style.strokeDashoffset=0);document.querySelectorAll('.tpre [data-tset]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.tset==tot))}}if(e.target.id=='hwDue'){hwForm.due=e.target.value;document.querySelectorAll('[data-hwdue]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.hwdue==e.target.value))}if(e.target.id=='ckSubj'){const c=C(),k=c.checks.find(x=>x.id==c.ckSel);if(k){k.subj=e.target.value.trim().slice(0,30);save();render()}}if(e.target.id=='stuPhoto'&&e.target.files[0]){readPhoto(e.target.files[0]);e.target.value=''}if(e.target.id=='sFit'){S.seatFit=e.target.checked;save();render()}if(e.target.id=='ckDue'){const c=C(),k=c.checks.find(x=>x.id==c.ckSel);if(k){k.due=e.target.value;save();render()}}if(e.target.id=='sShowG'){S.showG=e.target.checked;save();render()}if(e.target.id=='alarmSel'){S.alarm=e.target.value;save();cuteAlarm(true)}if(e.target.id=='s3d'){seatsOf(C()).d3=e.target.checked;save();render()}if(e.target.id=='attDate'){attDate=e.target.value||today();render()}if(e.target.id=='noRepeat'){S.noRepeat=e.target.checked;drawData(C()).drawn=[];save();render()}if(e.target.id=='wRemove'){S.wRemove=e.target.checked;wHi=-1;save();render()}if(e.target.id=='wListSel'){S.wList=e.target.value;wHi=-1;wheelLast='';wLastIds=[];wAng=0;save();render()}});
+document.addEventListener('change',e=>{if(e.target.id=='bBg'){bd().bg=e.target.value;bSave();render()}if(e.target.id=='bkFile'&&e.target.files[0]){bkLoad(e.target.files[0]);e.target.value=''}if(e.target.id=='cGoalBar'){C().goalBar=e.target.checked;save();render()}if(e.target.id=='cFame'){C().fame=e.target.checked;save();render()}if(e.target.id=='cRowBar'){C().rowBar=e.target.checked;save();render()}if(e.target.id=='sTallTag'){C().tallTag=e.target.checked;save();render()}if(e.target.id=='sTall'){const c=C();c.tallBack=e.target.checked;if(c.tallBack)tallBack(c);save();render()}if(e.target.id=='bFinger'){S.bFinger=e.target.checked;save();render()}if(e.target.id=='tMin'||e.target.id=='tSec'){const m=Math.max(0,Math.min(180,parseInt($('#tMin').value)||0)),s=Math.max(0,Math.min(59,parseInt($('#tSec').value)||0)),tot=m*60+s;$('#tSec').value=String(s).padStart(2,'0');$('#tMin').value=m;if(tot>0){tLeft=tTotal=tot;S.tLast=tot;save();const v=$('#tVal');v&&(v.style.strokeDashoffset=0);document.querySelectorAll('.tpre [data-tset]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.tset==tot))}}if(e.target.id=='hwDue'){hwForm.due=e.target.value;document.querySelectorAll('[data-hwdue]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.hwdue==e.target.value))}if(e.target.id=='ckSubj'){const c=C(),k=c.checks.find(x=>x.id==c.ckSel);if(k){k.subj=e.target.value.trim().slice(0,30);save();render()}}if(e.target.id=='stuPhoto'&&e.target.files[0]){readPhoto(e.target.files[0]);e.target.value=''}if(e.target.id=='sFit'){S.seatFit=e.target.checked;save();render()}if(e.target.id=='ckDue'){const c=C(),k=c.checks.find(x=>x.id==c.ckSel);if(k){k.due=e.target.value;save();render()}}if(e.target.id=='sShowG'){S.showG=e.target.checked;save();render()}if(e.target.id=='alarmSel'){S.alarm=e.target.value;save();cuteAlarm(true)}if(e.target.id=='s3d'){seatsOf(C()).d3=e.target.checked;save();render()}if(e.target.id=='attDate'){attDate=e.target.value||today();render()}if(e.target.id=='noRepeat'){S.noRepeat=e.target.checked;drawData(C()).drawn=[];save();render()}if(e.target.id=='wRemove'){S.wRemove=e.target.checked;wHi=-1;save();render()}if(e.target.id=='wListSel'){S.wList=e.target.value;wHi=-1;wheelLast='';wLastIds=[];wAng=0;save();render()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=C();
  if(d.act=='bkSave'){bkSave();return}
  if(d.act=='fsTg'){S.fsHide=!S.fsHide;save();renderFs();return}
