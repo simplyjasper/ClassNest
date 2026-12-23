@@ -706,6 +706,21 @@ body.railmin main{max-width:none!important;padding-right:max(4vw,14px)}
 @media(min-width:1500px){body.hasrail main{padding-right:206px!important}}
 .vrbody>*{flex:none!important}
 #vrail{bottom:auto!important;max-height:calc(100vh - 190px - env(safe-area-inset-bottom))}body.tabhide #vrail{max-height:calc(100vh - 140px - env(safe-area-inset-bottom))}
+/* full-screen seating: options in a left panel */
+.fs{flex-direction:row!important;background:#eef1f8!important}
+.fsbar{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:8px!important;width:178px;flex:none!important;overflow-y:auto!important;overflow-x:hidden!important;padding:10px 10px calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))!important;background:#fff!important;color:var(--ink)!important;border:0!important;border-right:1px solid var(--line)!important;box-shadow:2px 0 10px #0f172a0d}
+.fstop{display:flex;gap:6px}.fstop [data-act=fsClose]{flex:1;background:#f1f3f9!important;color:var(--ink)!important;box-shadow:none!important;border:0!important;font-size:13px!important;min-height:36px!important}
+.fstg{width:36px;min-height:36px!important;padding:0!important;display:grid;place-items:center;background:#fff!important;border:1px solid var(--line)!important;color:var(--mute)!important}.fstg svg{width:16px;height:16px}
+.fsbar h2{display:block!important;font-size:15px!important;max-width:none!important;white-space:normal!important;margin:2px 2px 0;color:var(--ink)}
+.fsbar .seg{display:flex!important;flex-direction:column;background:#f1f3f9!important;padding:3px;gap:2px;border-radius:10px}
+.fsbar .seg button{color:#334155!important;background:transparent!important;min-height:34px!important;font-size:12.5px!important;justify-content:flex-start;text-align:left;padding:0 10px!important;border:0!important}
+.fsbar .seg button[aria-pressed=true]{background:var(--acc)!important;color:#fff!important}
+.fsbar label{color:#334155;font-size:13px;padding:4px 4px}
+.fs.fsmin .fsbar{width:auto;padding:8px!important;background:transparent!important;border:0!important;box-shadow:none;position:absolute;left:0;top:0;z-index:3}
+.fs.fsmin .fsbar>*:not(.fstop){display:none!important}.fs.fsmin .fstop [data-act=fsClose]{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 4px 14px #0f172a1f!important;flex:none;padding:0 12px}
+.fs.fsmin .fstg{box-shadow:0 4px 14px #0f172a1f}
+.fshint{background:var(--acc)!important}
+.fsbar h2{flex:none!important}.fsbar>*{flex:none!important}
 </style>
 </head>
 <body>
@@ -950,7 +965,7 @@ function viewSeats(){const c=C();if(!c.students.length)return '<div class="empty
 let fs=false,fsReal=false;
 function renderFs(){const el=$('#fs');if(!fs){el.hidden=true;el.innerHTML='';document.body.style.overflow='';return}
  const c=C(),S2=seatsOf(c),arr=seatMode=='arrange';el.hidden=false;document.body.style.overflow='hidden';
- el.innerHTML=`<div class="fsbar"><button data-act="fsClose">Exit</button><h2>${esc(c.name)}</h2>
+ el.classList.toggle('fsmin',!!S.fsHide);el.innerHTML=`<div class="fsbar"><div class="fstop"><button data-act="fsClose">✕ Exit</button><button class="fstg" data-act="fsTg" aria-label="${S.fsHide?'Show options':'Hide options'}" title="${S.fsHide?'Show options':'Hide options'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${S.fsHide?'M9 6l6 6-6 6':'M15 6l-6 6 6 6'}"/></svg></button></div><h2>${esc(c.name)}</h2>
   <div class="seg" role="group" aria-label="Point of view"><button data-sview="student" aria-pressed="${S2.view!='teacher'}">Students' view</button><button data-sview="teacher" aria-pressed="${S2.view=='teacher'}">Teacher's view</button></div>
   <div class="seg" role="group" aria-label="Mode"><button data-smode="award" aria-pressed="${!arr}">Award</button><button data-smode="arrange" aria-pressed="${arr}">Arrange</button></div>
   <label><input type="checkbox" id="s3d" ${S2.d3?'checked':''} style="min-height:auto;width:20px;height:20px"> 3D</label>
@@ -1673,6 +1688,7 @@ document.addEventListener('toggle',e=>{if(e.target.id=='layBox')layOpen=e.target
 document.addEventListener('change',e=>{if(e.target.id=='bBg'){bd().bg=e.target.value;bSave();render()}if(e.target.id=='bkFile'&&e.target.files[0]){bkLoad(e.target.files[0]);e.target.value=''}if(e.target.id=='sTall'){const c=C();c.tallBack=e.target.checked;if(c.tallBack)tallBack(c);save();render()}if(e.target.id=='bFinger'){S.bFinger=e.target.checked;save();render()}if(e.target.id=='tMin'||e.target.id=='tSec'){const m=Math.max(0,Math.min(180,parseInt($('#tMin').value)||0)),s=Math.max(0,Math.min(59,parseInt($('#tSec').value)||0)),tot=m*60+s;$('#tSec').value=String(s).padStart(2,'0');$('#tMin').value=m;if(tot>0){tLeft=tTotal=tot;S.tLast=tot;save();const v=$('#tVal');v&&(v.style.strokeDashoffset=0);document.querySelectorAll('.tpre [data-tset]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.tset==tot))}}if(e.target.id=='hwDue'){hwForm.due=e.target.value;document.querySelectorAll('[data-hwdue]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.hwdue==e.target.value))}if(e.target.id=='ckSubj'){const c=C(),k=c.checks.find(x=>x.id==c.ckSel);if(k){k.subj=e.target.value.trim().slice(0,30);save();render()}}if(e.target.id=='stuPhoto'&&e.target.files[0]){readPhoto(e.target.files[0]);e.target.value=''}if(e.target.id=='sFit'){S.seatFit=e.target.checked;save();render()}if(e.target.id=='ckDue'){const c=C(),k=c.checks.find(x=>x.id==c.ckSel);if(k){k.due=e.target.value;save();render()}}if(e.target.id=='sShowG'){S.showG=e.target.checked;save();render()}if(e.target.id=='alarmSel'){S.alarm=e.target.value;save();cuteAlarm(true)}if(e.target.id=='s3d'){seatsOf(C()).d3=e.target.checked;save();render()}if(e.target.id=='attDate'){attDate=e.target.value||today();render()}if(e.target.id=='noRepeat'){S.noRepeat=e.target.checked;drawData(C()).drawn=[];save();render()}if(e.target.id=='wRemove'){S.wRemove=e.target.checked;wHi=-1;save();render()}if(e.target.id=='wListSel'){S.wList=e.target.value;wHi=-1;wheelLast='';wLastIds=[];wAng=0;save();render()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=C();
  if(d.act=='bkSave'){bkSave();return}
+ if(d.act=='fsTg'){S.fsHide=!S.fsHide;save();renderFs();return}
  if(d.act=='tabTg'){S.tabHide=!S.tabHide;save();document.body.classList.toggle('tabhide',S.tabHide);return}
  if(d.act=='vhTg'){S.subHide=!S.subHide;save();render();return}
  if(d.stab){setTab=d.stab;document.querySelectorAll('.stp').forEach(x=>x.hidden=x.dataset.p!=setTab);document.querySelectorAll('[data-stab]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.stab==setTab));$('#sheet>div').scrollTop=0;return}
