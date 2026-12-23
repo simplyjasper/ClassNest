@@ -685,6 +685,27 @@ body.tabhide .tabs{transform:translateY(110%)}body.tabhide{padding-bottom:12px!i
 #tabShow{display:none;position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;min-height:38px;padding:0 12px;border-radius:999px;background:#fff;color:var(--acc);border:1px solid var(--line);box-shadow:0 4px 14px #0f172a26;align-items:center;gap:6px;font-weight:700;font-size:13px}#tabShow svg{width:18px;height:18px}
 body.tabhide #tabShow{display:inline-flex}body.tabhide .fab{bottom:calc(14px + env(safe-area-inset-bottom))!important}
 body.tabhide #ja-copyright{bottom:6px!important}
+/* right-hand options rail */
+#vrail{position:fixed;right:10px;top:50px;bottom:calc(128px + env(safe-area-inset-bottom));width:172px;z-index:4;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px #0f172a14;display:flex;flex-direction:column;overflow:hidden}
+#vrail[hidden]{display:none}
+body.tabhide #vrail{bottom:calc(84px + env(safe-area-inset-bottom))}
+.vrhead{display:flex;align-items:center;gap:6px;padding:7px 7px 7px 12px;border-bottom:1px solid var(--line);flex:none}
+.vrt{flex:1;min-width:0;font-weight:700;font-size:13.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vrt .cnt,.vrt small,.vrt span{font-size:11.5px;color:var(--mute);font-weight:600;margin-left:4px}
+.vrtg{min-height:30px!important;padding:0 6px!important;display:inline-flex;align-items:center;gap:4px;font-size:12.5px!important;color:var(--mute)!important;background:#fff!important;border:1px solid var(--line)!important;flex:none}.vrtg svg{width:16px;height:16px}
+.vrbody{overflow:auto;padding:8px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vrbody>*{width:100%;margin:0!important;max-width:none!important}
+.vrbody .seg,.vrbody .vrtools{display:flex!important;flex-direction:column;align-items:stretch;padding:3px;gap:2px;background:#f1f3f9;border-radius:10px;box-shadow:none!important}
+.vrbody button,.vrbody label.pri,.vrbody label.btn{justify-content:flex-start!important;text-align:left;width:100%;min-height:34px!important;font-size:12.5px!important;white-space:normal;line-height:1.2;padding:6px 10px!important;display:flex;align-items:center;gap:6px}
+.vrbody .vrtools button{border:0!important;background:transparent;color:#334155}.vrbody .vrtools button[aria-pressed=true]{background:var(--acc)!important;color:#fff!important}
+.vrbody .seg button[aria-pressed=true]{background:#fff!important;color:var(--acc)!important;box-shadow:0 1px 3px #0f172a1f!important}
+.vrbody input{width:100%;min-height:34px}.vrbody .cnt{font-size:11.5px;color:var(--mute)}
+.vrbody svg{flex:none}
+#vrail.collapsed{width:auto;bottom:auto}#vrail.collapsed .vrbody,#vrail.collapsed .vrt{display:none}#vrail.collapsed .vrhead{border:0;padding:5px}
+body.hasrail main{padding-right:198px!important;max-width:none!important}
+body.railmin main{max-width:none!important;padding-right:max(4vw,14px)}
+@media(min-width:1500px){body.hasrail main{padding-right:206px!important}}
+.vrbody>*{flex:none!important}
+#vrail{bottom:auto!important;max-height:calc(100vh - 190px - env(safe-area-inset-bottom))}body.tabhide #vrail{max-height:calc(100vh - 140px - env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -1318,10 +1339,21 @@ function openReport(sid){const c=C(),s=c.students.find(x=>x.id==sid);if(!s)retur
  </div>
  <div class="row" style="margin-top:12px"><button class="pri" data-stu="${s.id}">Give a card</button><button data-act="copyRep">Copy summary for a parent</button><button data-hist="${s.id}">Full history</button></div><p class="note" id="repMsg" aria-live="polite"></p>`)}
 let repTxt='';
-function vheadDecorate(){const v=$('#view');if(!v)return;const el=v.firstElementChild;if(!el)return;const ok=(el.classList.contains('row')&&el.querySelector(':scope>h2'))||el.classList.contains('tools');if(!ok)return;
- el.classList.add('vhead');el.classList.toggle('vhide',!!S.subHide);let t=el.querySelector(':scope>.vhtg');if(!t){el.insertAdjacentHTML('beforeend','<button class="vhtg" data-act="vhTg"></button>');t=el.querySelector(':scope>.vhtg')}
- t.innerHTML=S.subHide?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>Options</span>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';t.setAttribute('aria-label',S.subHide?'Show options':'Hide options');t.title=S.subHide?'Show options':'Hide options'}
-function render(){setTimeout(vheadDecorate,0);renderClassSel();renderEgg();renderTabs();
+const RAIL_MIN=700;let railW=innerWidth>=RAIL_MIN;
+const chev=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+function vheadDecorate(){const v=$('#view');let rail=$('#vrail');const el=v&&v.firstElementChild;
+ const ok=el&&((el.classList.contains('row')&&el.querySelector(':scope>h2'))||el.classList.contains('tools'));
+ if(!ok||!railW){rail&&(rail.hidden=true);document.body.classList.remove('hasrail');
+  if(ok){el.classList.add('vhead');el.classList.toggle('vhide',!!S.subHide);let t=el.querySelector(':scope>.vhtg');if(!t){el.insertAdjacentHTML('beforeend','<button class="vhtg" data-act="vhTg"></button>');t=el.querySelector(':scope>.vhtg')}
+   t.innerHTML=S.subHide?chev('M15 6l-6 6 6 6')+'<span>Options</span>':chev('M9 6l6 6-6 6');t.setAttribute('aria-label',S.subHide?'Show options':'Hide options')}return}
+ if(!rail){document.body.insertAdjacentHTML('beforeend','<aside id="vrail" aria-label="Page options"><div class="vrhead"><b class="vrt"></b><button class="vrtg" data-act="vhTg"></button></div><div class="vrbody"></div></aside>');rail=$('#vrail')}
+ rail.hidden=false;const body=rail.querySelector('.vrbody'),tt=rail.querySelector('.vrt');body.innerHTML='';
+ if(el.classList.contains('tools')){tt.textContent='Tools';const w=document.createElement('div');w.className='vrtools';[...el.children].forEach(c=>w.appendChild(c));body.appendChild(w)}
+ else{const h2=el.querySelector(':scope>h2');tt.innerHTML=h2.innerHTML;[...el.children].forEach(c=>{if(c!==h2&&!c.classList.contains('vhtg'))body.appendChild(c)})}
+ el.remove();const tg=rail.querySelector('.vrtg');rail.classList.toggle('collapsed',!!S.subHide);document.body.classList.toggle('hasrail',!S.subHide);document.body.classList.toggle('railmin',!!S.subHide);
+ tg.innerHTML=S.subHide?chev('M15 6l-6 6 6 6')+'<span>Options</span>':chev('M9 6l6 6-6 6');tg.setAttribute('aria-label',S.subHide?'Show options':'Hide options');tg.title=S.subHide?'Show options':'Hide options'}
+addEventListener('resize',()=>{const w=innerWidth>=RAIL_MIN;if(w!==railW){railW=w;render()}});
+function render(){queueMicrotask(vheadDecorate);renderClassSel();renderEgg();renderTabs();
  $('#view').innerHTML=tab=='class'?viewClass():tab=='seats'?viewSeats():tab=='hw'?viewHwk():tab=='nt'?viewNotes():tab=='ck'?viewCk():tab=='tools'?viewTools():viewRep();
  fitFloor();renderFs();if(tab=='nt'&&NS.lib)fillThumbs();if(tab=='tools'&&tool=='wheel')drawWheel();if(tab=='tools'&&tool=='board')requestAnimationFrame(initBoard)}
 
@@ -1642,7 +1674,7 @@ document.addEventListener('change',e=>{if(e.target.id=='bBg'){bd().bg=e.target.v
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=C();
  if(d.act=='bkSave'){bkSave();return}
  if(d.act=='tabTg'){S.tabHide=!S.tabHide;save();document.body.classList.toggle('tabhide',S.tabHide);return}
- if(d.act=='vhTg'){S.subHide=!S.subHide;save();vheadDecorate();return}
+ if(d.act=='vhTg'){S.subHide=!S.subHide;save();render();return}
  if(d.stab){setTab=d.stab;document.querySelectorAll('.stp').forEach(x=>x.hidden=x.dataset.p!=setTab);document.querySelectorAll('[data-stab]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.stab==setTab));$('#sheet>div').scrollTop=0;return}
  if(d.tab&&bFull){bFull=false}
  if(d.tab){tab=d.tab;render();scrollTo(0,0);return}
