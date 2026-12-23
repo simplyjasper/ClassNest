@@ -776,6 +776,9 @@ body.railmin main{padding-top:52px!important}
 .seat{height:74px!important;min-height:74px!important}.seat svg{width:28px!important;height:28px!important}.seat b{height:34px!important;font-weight:700!important}
 .seat .pts{min-width:18px!important;height:16px!important;line-height:16px!important;font-size:10px!important}
 .seat .gb{width:14px!important;height:14px!important;font-size:8px!important;line-height:14px!important}
+/* one-line names */
+.seat{width:136px!important;height:64px!important;min-height:64px!important}
+.seat b,.seat b.nm{width:130px!important;height:22px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;display:block!important;line-height:22px!important;text-align:center}
 </style>
 </head>
 <body>
@@ -1048,11 +1051,7 @@ function fitFs(){fitNames(document.getElementById('fs'));const st=$('.fsstage'),
   let hn=st.querySelector('.fshint');if(s<.7&&innerHeight>innerWidth){if(!hn){hn=document.createElement('div');hn.className='fshint';hn.textContent='Turn your phone sideways for bigger seats';st.appendChild(hn)}}else hn&&hn.remove()})}
 addEventListener('resize',()=>fs&&fitFs());
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&bFull){bFull=false;render()}if(!document.fullscreenElement&&fsReal){fsReal=false;fs=false;renderFs()}});
-function fitNames(root){(root||document).querySelectorAll('.seat b.nm').forEach(b=>{let fs=16;b.style.overflowWrap='';b.style.fontSize=fs+'px';
- const bad=()=>b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1;
- while(bad()&&fs>10.5){fs-=.5;b.style.fontSize=fs+'px'}
- if(b.scrollWidth>b.clientWidth+1){b.style.overflowWrap='anywhere';fs=12;b.style.fontSize=fs+'px'}
- while(bad()&&fs>8){fs-=.5;b.style.fontSize=fs+'px'}})}
+function fitNames(root){(root||document).querySelectorAll('.seat b.nm').forEach(b=>{let fs=16;b.style.overflowWrap='';b.style.fontSize=fs+'px';while(b.scrollWidth>b.clientWidth+1&&fs>10){fs-=.5;b.style.fontSize=fs+'px'}})}
 function fitFloor(){fitNames(document.getElementById('view'));document.querySelectorAll('#view .room').forEach(room=>{const z=room.querySelector('.zoomer'),f=room.querySelector('.floor');if(!z||!f)return;
  z.style.zoom=1;f.style.marginBottom='0';if(room.classList.contains('d3')){const r=f.getBoundingClientRect().height,o=f.offsetHeight;f.style.marginBottom=(-(o-r))+'px'}
  const cs=getComputedStyle(room),aw=room.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),w=z.offsetWidth,hh=z.offsetHeight;
