@@ -779,6 +779,13 @@ body.railmin main{padding-top:52px!important}
 /* one-line names */
 .seat{width:136px!important;height:64px!important;min-height:64px!important}
 .seat b,.seat b.nm{width:130px!important;height:22px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;display:block!important;line-height:22px!important;text-align:center}
+/* name + optional form class */
+.ncls{display:block;font-size:9.5px;line-height:11px;font-weight:600;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;letter-spacing:.01em}
+.seat{height:72px!important;min-height:72px!important}.seat b,.seat b.nm{height:24px!important;line-height:24px!important}.seat .ncls{width:130px;text-align:center;margin-top:-2px}
+.room.d3 .seat .ncls{transform:rotateX(-9deg);transform-origin:50% 100%}
+.stu b{font-size:14px!important}.stu .ncls{margin-top:-1px}
+.cks .ncls{font-size:8px;line-height:9px}
+.sli .scls{width:120px;flex:none}
 </style>
 </head>
 <body>
@@ -969,7 +976,7 @@ function renderTabs(){$('#tabs').innerHTML=[['class','Class'],['seats','Seats'],
 
 let bumped=new Set();
 const gb=s=>s&&s.g?`<span class="gb ${s.g}" aria-label="${s.g=='B'?'Boy':'Girl'}">${s.g}</span>`:'';
-function stuBtn(s,c,abs){const p=ptsOf(c,s.id),i=c.students.indexOf(s);return `<button class="stu ${sel.has(s.id)?'sel':''} ${abs?'abs':''}" data-stu="${s.id}" style="--i:${i}">${S.showG!==false?gb(s):''}${av(s.av,0,s.g)}<b>${esc(s.name)}</b><span class="pts ${p<0?'lo':''} ${bumped.has(s.id)?'bump':''}">${p}</span></button>`}
+function stuBtn(s,c,abs){const p=ptsOf(c,s.id),i=c.students.indexOf(s);return `<button class="stu ${sel.has(s.id)?'sel':''} ${abs?'abs':''}" data-stu="${s.id}" style="--i:${i}">${S.showG!==false?gb(s):''}${av(s.av,0,s.g)}<b>${esc(s.name)}</b>${clsTag(s)}<span class="pts ${p<0?'lo':''} ${bumped.has(s.id)?'bump':''}">${p}</span></button>`}
 const eggSvg=(on)=>`<svg viewBox="0 0 34 40" aria-hidden="true"><ellipse cx="17" cy="22" rx="14" ry="17" fill="${on?'#ffc93c':'#ffffff22'}"/>${on?'<ellipse cx="12" cy="15" rx="4" ry="6" fill="#fff6"/>':''}</svg>`;
 function sidePanel(c){if(c.panel=='hide')return '';
  if(c.panel=='fame'){const r=c.students.map(s=>({s,...wn(c,s.id)})).sort((a,b)=>b.p-a.p);const t=r.slice(0,3);if(!t.length)return '';
@@ -997,7 +1004,7 @@ function seatedOrder(c){const s=seatsOf(c);return s.map.filter(Boolean).concat(s
 let seatMode='arrange',picked=null,layOpen=false;
 function seatBtn(c,sid,slot,award,a){if(!sid)return `<button class="seat empty" data-slot="${slot}" aria-label="Empty seat">${award?'':'Empty'}</button>`;
  const s=c.students.find(x=>x.id==sid),p=ptsOf(c,sid);
- return `<button class="seat ${a[sid]=='A'?'abs':''} ${picked==sid?'picked':''} ${bumped.has(sid)?'bump':''}" data-slot="${slot}" ${award?`data-stu="${sid}"`:`data-sid="${sid}"`}>${S.showG!==false?gb(s):''}${s.tall&&!award?'<span class="tallb" title="Tall">↑ Tall</span>':''}${av(s.av,0,s.g)}<b class="nm">${esc(s.name)}</b><span class="pts ${p<0?'lo':''}">${p}</span></button>`}
+ return `<button class="seat ${a[sid]=='A'?'abs':''} ${picked==sid?'picked':''} ${bumped.has(sid)?'bump':''}" data-slot="${slot}" ${award?`data-stu="${sid}"`:`data-sid="${sid}"`}>${S.showG!==false?gb(s):''}${s.tall&&!award?'<span class="tallb" title="Tall">↑ Tall</span>':''}${av(s.av,0,s.g)}<b class="nm">${esc(s.name)}</b>${clsTag(s)}<span class="pts ${p<0?'lo':''}">${p}</span></button>`}
 function seatRoom(c,arrange,noTray){const S2=seatsOf(c),a=c.att[today()]||{},ac=ACROSS[S2.size]||S2.size,teacher=S2.view=='teacher';
  const tables=[];for(let t=0;t<S2.tables;t++)tables.push(t);
  const rows=[];for(let i=0;i<tables.length;i+=S2.cols){const r=tables.slice(i,i+S2.cols);while(r.length<S2.cols)r.push(-1);rows.push(r)}
@@ -1051,7 +1058,7 @@ function fitFs(){fitNames(document.getElementById('fs'));const st=$('.fsstage'),
   let hn=st.querySelector('.fshint');if(s<.7&&innerHeight>innerWidth){if(!hn){hn=document.createElement('div');hn.className='fshint';hn.textContent='Turn your phone sideways for bigger seats';st.appendChild(hn)}}else hn&&hn.remove()})}
 addEventListener('resize',()=>fs&&fitFs());
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&bFull){bFull=false;render()}if(!document.fullscreenElement&&fsReal){fsReal=false;fs=false;renderFs()}});
-function fitNames(root){(root||document).querySelectorAll('.seat b.nm').forEach(b=>{let fs=16;b.style.overflowWrap='';b.style.fontSize=fs+'px';while(b.scrollWidth>b.clientWidth+1&&fs>10){fs-=.5;b.style.fontSize=fs+'px'}})}
+function fitNames(root){(root||document).querySelectorAll('.seat b.nm').forEach(b=>{let fs=19;b.style.overflowWrap='';b.style.fontSize=fs+'px';while(b.scrollWidth>b.clientWidth+1&&fs>10){fs-=.5;b.style.fontSize=fs+'px'}})}
 function fitFloor(){fitNames(document.getElementById('view'));document.querySelectorAll('#view .room').forEach(room=>{const z=room.querySelector('.zoomer'),f=room.querySelector('.floor');if(!z||!f)return;
  z.style.zoom=1;f.style.marginBottom='0';if(room.classList.contains('d3')){const r=f.getBoundingClientRect().height,o=f.offsetHeight;f.style.marginBottom=(-(o-r))+'px'}
  const cs=getComputedStyle(room),aw=room.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),w=z.offsetWidth,hh=z.offsetHeight;
@@ -1260,7 +1267,7 @@ function viewCk(){const c=C();c.checks=c.checks||[];
  <div class="ckbar"><i style="width:${n.S/T*100}%;background:#2fa36b"></i><i style="width:${n.L/T*100}%;background:#ffc93c"></i><i style="width:${n.E/T*100}%;background:#7d8cff"></i></div>
  <div class="row" style="margin:0"><button data-act="ckAll">Mark all submitted</button><button data-act="ckWow">Give card…</button><button data-act="ckCopy" ${n.M?'':'disabled'}>Copy missing names</button><button data-act="ckArch" class="${!k.arch&&n.M==0?'pri':''}">${k.arch?'Unarchive':'Archive'}</button><button data-act="ckRename">Rename</button><button data-act="ckReset">Clear ticks</button><button class="ghost" data-act="ckDel" style="color:var(--tom)">Delete</button></div><p class="note" id="ckMsg" aria-live="polite" style="margin:6px 0 0"></p></div>
  <div class="row" style="margin:14px 0 10px"><span class="seg" role="group" aria-label="Show">${[['all','Everyone'],['in','Handed in'],['S','On time'],['L','Late'],['E','Excused'],['miss','Missing']].map(([a,b])=>`<button data-ckf="${a}" aria-pressed="${ckFilter==a}">${b}${a=='all'?'':` <small>${a=='in'?n.S+n.L:a=='miss'?n.M:n[a]}</small>`}</button>`).join('')}</span><span class="seg" role="group" aria-label="Order">${[['col','By row'],['az','A–Z'],['seat','Seat order']].map(([a,b])=>`<button data-cks="${a}" aria-pressed="${ckSort==a}">${b}</button>`).join('')}</span><span class="note">Tap: missing → submitted → late → excused</span></div>
- ${(()=>{const tileF=s=>{const v=k.st[s.id]||'M';return `<button class="cks ${v}" data-ckt="${s.id}">${S.showG!==false?gb(s):''}${v=='S'&&ckJust==s.id?`<span class="stamp">${tick}</span>`:v=='S'?`<span class="stamp" style="animation:none">${tick}</span>`:''}${av(s.av,0,s.g)}<b>${esc(s.name)}</b><span class="st">${v=='S'?'On time':CKS[v]}</span></button>`};
+ ${(()=>{const tileF=s=>{const v=k.st[s.id]||'M';return `<button class="cks ${v}" data-ckt="${s.id}">${S.showG!==false?gb(s):''}${v=='S'&&ckJust==s.id?`<span class="stamp">${tick}</span>`:v=='S'?`<span class="stamp" style="animation:none">${tick}</span>`:''}${av(s.av,0,s.g)}<b>${esc(s.name)}</b>${clsTag(s)}<span class="st">${v=='S'?'On time':CKS[v]}</span></button>`};
   if(!list.length)return `<div class="empty">${ckFilter=='miss'?'Nobody is missing. Well done, class!':ckFilter=='L'?'Nobody is late.':ckFilter=='E'?'Nobody is excused.':'No students here.'}</div>`;
   if(ckSort!='col')return `<div class="ckgrid">${list.map(tileF).join('')}</div>`;
   const S2=seatsOf(c),colOf=id=>{const i=S2.map.indexOf(id);return i<0?-1:Math.floor(i/S2.size)%S2.cols},groups={};list.forEach(s=>{const g=colOf(s.id);(groups[g]=groups[g]||[]).push(s)});
@@ -1438,7 +1445,7 @@ function vheadDecorate(){const v=$('#view');let rail=$('#vrail');const el=v&&v.f
  el.remove();const tg=rail.querySelector('.vrtg');rail.classList.toggle('collapsed',!!S.subHide);document.body.classList.toggle('hasrail',!S.subHide);document.body.classList.toggle('railmin',!!S.subHide);
  tg.innerHTML=S.subHide?chev('M9 6l6 6-6 6')+'<span>Options</span>':chev('M15 6l-6 6 6 6');tg.setAttribute('aria-label',S.subHide?'Show options':'Hide options');tg.title=S.subHide?'Show options':'Hide options';if(v.querySelector('.room'))requestAnimationFrame(()=>fitFloor())}
 addEventListener('resize',()=>{const w=innerWidth>=RAIL_MIN;if(w!==railW){railW=w;render()}});
-function render(){queueMicrotask(vheadDecorate);renderClassSel();renderEgg();renderTabs();
+function render(){migCls();queueMicrotask(vheadDecorate);renderClassSel();renderEgg();renderTabs();
  $('#view').innerHTML=tab=='class'?viewClass():tab=='seats'?viewSeats():tab=='hw'?viewHwk():tab=='nt'?viewNotes():tab=='ck'?viewCk():tab=='tools'?viewTools():viewRep();
  fitFloor();renderFs();if(tab=='nt'&&NS.lib)fillThumbs();if(tab=='tools'&&tool=='wheel')drawWheel();if(tab=='tools'&&tool=='board')requestAnimationFrame(initBoard)}
 
@@ -1505,8 +1512,15 @@ async function readPhoto(file){const m=$('#photoMsg');const say=t=>{m&&(m.textCo
   arr.forEach(x=>$('#stuList').insertAdjacentHTML('beforeend',stuRow({id:uid(),name:String(x.name).trim().slice(0,60),g:x.gender=='B'||x.gender=='G'?x.gender:'',av:Math.floor(Math.random()*1e6)})));
   say(`Added ${arr.length} name${arr.length==1?'':'s'} to the list below. Check spelling and gender, then press Save.`);const sc=$('#stuCount');sc&&(sc.textContent=document.querySelectorAll('#stuList .sli').length)}
  catch(e){say(e&&e.code=='not_granted'?'Photo reading was not allowed. Paste the names instead.':e&&e.code=='rate_limited'?'Too many requests just now. Try again in a minute.':"Couldn't read that photo. Try again or paste the names.")}}
-function stuRow(s){return `<div class="sli li" data-sid="${s.id}" data-av="${s.av}"><button class="ghost" data-reav aria-label="New avatar" style="padding:0;width:44px">${av(s.av,tmpAvt,s.g)}</button><input value="${esc(s.name)}" aria-label="Student name" placeholder="Name"><span class="seg" role="group" aria-label="Gender">${[['B','Boy'],['G','Girl'],['','Not set']].map(([k,n])=>`<button data-g="${k}" aria-pressed="${(s.g||'')==k}">${n}</button>`).join('')}</span><button class="ghost" data-delstu aria-label="Remove student">✕</button></div>`}
-function parseNames(txt){txt=txt.trim();if(!txt)return[];return (txt.includes('\n')?txt.split('\n'):txt.split(/[,;]\s*(?![bgBG]\b)/)).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.trim().match(/^(.*?)[\s,;(-]+(b|g|boy|girl|m|f|male|female)\)?$/i);if(!m)return{name:l,g:''};const k=m[2].toLowerCase()[0];return{name:m[1].trim(),g:k=='b'||k=='m'?'B':'G'}})}
+function stuRow(s){return `<div class="sli li" data-sid="${s.id}" data-av="${s.av}"><button class="ghost" data-reav aria-label="New avatar" style="padding:0;width:44px">${av(s.av,tmpAvt,s.g)}</button><input value="${esc(s.name)}" aria-label="Student name" placeholder="Name"><input class="scls" value="${esc(s.cls||'')}" aria-label="Class (optional)" placeholder="Class, e.g. 5 RP" title="Optional. RP Respect, CA Care, IT Integrity, AG Agility, GR Gratitude, IN Innovation"><span class="seg" role="group" aria-label="Gender">${[['B','Boy'],['G','Girl'],['','Not set']].map(([k,n])=>`<button data-g="${k}" aria-pressed="${(s.g||'')==k}">${n}</button>`).join('')}</span><button class="ghost" data-delstu aria-label="Remove student">✕</button></div>`}
+const CLSV={RP:'Respect',CA:'Care',IT:'Integrity',AG:'Agility',GR:'Gratitude',IN:'Innovation'};
+const clsNorm=v=>{v=(v||'').trim();const m=v.match(/^([1-6])\s*([A-Za-z]{2})$/);return m&&CLSV[m[2].toUpperCase()]?m[1]+' '+m[2].toUpperCase():v};
+const clsLabel=v=>{v=(v||'').trim();const m=v.match(/^([1-6])\s*([A-Za-z]{2})$/);return m&&CLSV[m[2].toUpperCase()]?m[1]+' '+CLSV[m[2].toUpperCase()]:v};
+function splitCls(name){const m=(name||'').match(/^(.*?)[\s,(\-–]+\(?([1-6])\s?(RP|CA|IT|AG|GR|IN|Respect|Care|Integrity|Agility|Gratitude|Innovation)\)?$/i);if(!m||!m[1].trim())return{name,cls:''};
+ let code=m[3].toUpperCase();if(code.length>2){code=Object.keys(CLSV).find(k=>CLSV[k].toUpperCase()==code)||code}return{name:m[1].trim(),cls:m[2]+' '+code}}
+let clsMig=false;function migCls(){if(clsMig)return;clsMig=true;let ch=false;(S.classes||[]).forEach(c=>(c.students||[]).forEach(s=>{if(s.cls)return;const r=splitCls(s.name);if(r.cls){s.name=r.name;s.cls=r.cls;ch=true}}));if(ch)try{save()}catch(e){}}
+const clsTag=s=>s&&s.cls?`<small class="ncls">${esc(clsLabel(s.cls))}</small>`:'';
+function parseNames(txt){txt=txt.trim();if(!txt)return[];return (txt.includes('\n')?txt.split('\n'):txt.split(/[,;]\s*(?![bgBG]\b)/)).map(l=>l.trim()).filter(Boolean).map(l=>{let g='',cls='';let t=l.trim();const m=t.match(/^(.*?)[\s,;(-]+(b|g|boy|girl|m|f|male|female)\)?$/i);if(m){const k=m[2].toLowerCase()[0];g=k=='b'||k=='m'?'B':'G';t=m[1].trim()}const c2=splitCls(t);if(c2.cls){t=c2.name;cls=c2.cls;const m2=t.match(/^(.*?)[\s,;(-]+(b|g|boy|girl)\)?$/i);if(m2&&!g){const k=m2[2].toLowerCase()[0];g=k=='b'?'B':'G';t=m2[1].trim()}}return{name:t,g,cls}})}
 let setTab='class';
 function settingsSheet(tabk){if(typeof tabk=='string')setTab=tabk;tmpAvt=C().avType||'animal';const c=C();openSheet(`<div class="row" style="margin:0"><h2 style="font-size:26px">Settings · ${esc(c.name)}</h2><button class="ghost" data-act="close">Close</button></div>
  <div class="stabs seg" role="tablist" aria-label="Settings sections">${[['class','Class'],['stu','Students'],['cards','Student cards'],['egg','Class points & eggs'],['data','Backup']].map(([k,n])=>`<button role="tab" data-stab="${k}" aria-pressed="${setTab==k}">${n}</button>`).join('')}</div>
@@ -1843,7 +1857,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(A=='colSave'){const s=seatsOf(c);s.colNames=s.colNames||[];document.querySelectorAll('.cn').forEach(i=>s.colNames[+i.dataset.k]=i.value.trim().slice(0,24));closeSheet();save();render()}
  if(A=='colNames')colSheet();
  if(A=='addStu'){$('#stuList').insertAdjacentHTML('beforeend',stuRow({id:uid(),name:'',g:'',av:Math.floor(Math.random()*1e6)}));$('#stuList').lastElementChild.querySelector('input').focus()}
- if(A=='pasteAdd'){const L=parseNames($('#pasteStu').value);L.forEach(x=>$('#stuList').insertAdjacentHTML('beforeend',stuRow({id:uid(),name:x.name,g:x.g,av:Math.floor(Math.random()*1e6)})));$('#pasteStu').value='';const sc=$('#stuCount');sc&&(sc.textContent=document.querySelectorAll('#stuList .sli').length);const pm=$('#photoMsg');if(L.length){$('#stuList').lastElementChild.scrollIntoView({block:'nearest'})}}
+ if(A=='pasteAdd'){const L=parseNames($('#pasteStu').value);L.forEach(x=>$('#stuList').insertAdjacentHTML('beforeend',stuRow({id:uid(),name:x.name,g:x.g,cls:x.cls,av:Math.floor(Math.random()*1e6)})));$('#pasteStu').value='';const sc=$('#stuCount');sc&&(sc.textContent=document.querySelectorAll('#stuList .sli').length);const pm=$('#photoMsg');if(L.length){$('#stuList').lastElementChild.scrollIntoView({block:'nearest'})}}
  if(A=='reward')openReward();
  if(A=='rwSpin')rewardSpin();
  if(A=='tsetMS'){const m=Math.max(0,Math.min(180,parseInt($('#tMin').value)||0)),s=Math.max(0,Math.min(59,parseInt($('#tSec').value)||0)),tot=m*60+s;if(tot>0){tLeft=tTotal=tot;tRun=false;clearInterval(tInt);S.tLast=tot;save();render()}}
@@ -1935,7 +1949,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(A=='classUndo'){c.clog&&c.clog.pop();save();render();classSheet()}
  if(A=='saveSet'){c.name=$('#sName').value.trim()||'My class';c.eggGoal=Math.max(1,+$('#sGoal').value||10);c.grade=$('#sGrade').value.trim();c.mySubj=[...document.querySelectorAll('[data-msubj][aria-pressed=true]')].map(x=>x.dataset.msubj);c.avType=tmpAvt;
   const old=c.students.slice();
-  c.students=[...document.querySelectorAll('#stuList .sli')].map(r=>{const name=r.querySelector('input').value.trim();if(!name)return null;const g=r.querySelector('[data-g][aria-pressed=true]').dataset.g;const o=old.find(s=>s.id==r.dataset.sid);return{...(o||{id:r.dataset.sid}),name,g,av:+r.dataset.av}}).filter(Boolean);
+  c.students=[...document.querySelectorAll('#stuList .sli')].map(r=>{const name=r.querySelector('input').value.trim();if(!name)return null;const g=r.querySelector('[data-g][aria-pressed=true]').dataset.g;const o=old.find(s=>s.id==r.dataset.sid);const cl=r.querySelector('.scls');const sp=splitCls(name);return{...(o||{id:r.dataset.sid}),name:sp.cls&&!(cl&&cl.value.trim())?sp.name:name,g,av:+r.dataset.av,cls:clsNorm(cl&&cl.value.trim()?cl.value:sp.cls)}}).filter(Boolean);
   c.rw.tiers=[...document.querySelectorAll('#tierList .tierEd')].map((r,i)=>({name:r.querySelector('.tn').value.trim()||('Tier '+(i+1)),from:Math.max(1,+r.querySelector('.tf').value||1),items:r.querySelector('textarea').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)})).filter(t=>t.items.length).sort((a,b)=>a.from-b.from);if(!c.rw.tiers.length)c.rw.tiers=JSON.parse(JSON.stringify(DEFAULT_TIERS));
   const rd=sel=>[...document.querySelectorAll(sel+' .li')].map(r=>{const[a,p]=r.querySelectorAll('input');return{id:r.dataset.cid,name:a.value.trim()||'Card',pts:Math.round(+p.value)||1,ic:r.querySelector('select').value}});c.cards=rd('#cardList');c.ccards=rd('#ccardList');
   c.sample=false;closeSheet();save();render()}
