@@ -961,6 +961,17 @@ body.tabhide #vrail.collapsed{bottom:calc(16px + env(safe-area-inset-bottom))!im
 #vrail.collapsed .vrtg{min-height:40px!important;padding:0 16px 0 12px!important;border-radius:20px!important;background:linear-gradient(135deg,#4f46e5,#7c3aed)!important;color:#fff!important;border:0!important;box-shadow:0 6px 18px #4f46e555!important;font-size:13.5px!important;font-weight:700!important;gap:6px}
 #vrail.collapsed .vrtg svg{width:16px;height:16px}
 #vrail.collapsed .vrtg:active{transform:scale(.96)}
+/* contrast fixes */
+.dopt{color:#1e293b!important}
+:root{--ok:#059669!important}
+.ckitem em{background:#eef0ff!important;color:#4338ca!important}
+.ckitem[aria-pressed=true] em{background:#ffffff33!important;color:#fff!important}
+.cks .ckgood{color:#8a94a6!important}.cks.gw .ckgood{color:#b45309!important;text-shadow:none!important}
+.cks.gw .st{background:linear-gradient(90deg,#d97706,#c2410c)!important}
+.gbt small{color:#64748b!important}
+.rb-per button[aria-pressed=true]{background:#059669!important}
+.rbc-l li b.z{color:#7c8799!important}
+#vrail .vrsec{color:#64748b!important}
 </style>
 </head>
 <body>
@@ -1580,7 +1591,8 @@ function subjSelect(c,id,cur){const mine=(c.mySubj||[]).filter(Boolean),rest=[..
  return `<select id="${id}" style="min-width:150px">${mine.length?`<optgroup label="Your subjects">${mine.map(opt).join('')}</optgroup><optgroup label="Other subjects">${rest.map(opt).join('')}</optgroup>`:rest.map(opt).join('')}</select>`}
 /* homework page */
 const SCOL={English:'#4f8ef7',Maths:'#ff7a2f','Mother Tongue':'#e75480',Science:'#2fa36b','Social Studies':'#9b6bd9',Art:'#e0a800',Music:'#00a3b4',PE:'#e5533d',General:'#7a8a85',Chinese:'#d63a3a',Malay:'#2f9e8f',Tamil:'#c2410c'};
-const scol=sj=>SCOL[sj]||COLS[[...String(sj)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%10];
+const scol0=sj=>SCOL[sj]||COLS[[...String(sj)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%10];
+const scol=sj=>{const c=scol0(sj),n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)},L=.2126*f(r)+.7152*f(g)+.0722*f(b);if(L<.3)return c;const k=L>.5?.55:.7,h2=v=>Math.round(v*k).toString(16).padStart(2,'0');return '#'+h2(r)+h2(g)+h2(b)};
 const isoAdd=(iso,n)=>{const d=new Date(iso+'T12:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const wkday=iso=>new Date(iso+'T12:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
 const monday=iso=>{const d=new Date(iso+'T12:00');return isoAdd(iso,-((d.getDay()+6)%7))};
