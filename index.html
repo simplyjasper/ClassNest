@@ -1164,6 +1164,61 @@ header.top svg.logo{border-radius:10px;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(
 .ngrp .ngt i{display:none}
 .ngrp .ngt b{color:#12344A}
 .ngrp .ngo{background:rgba(255,255,255,.8)!important;border-radius:999px!important;color:#4338ca!important}
+/* ---- Reports redesign ---- */
+.rphead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,#CCFBF1,#E0F2FE);border-radius:16px;padding:10px 14px;margin:0 0 12px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.rphead .rpt-t{flex:1;min-width:200px;display:flex;flex-direction:column;line-height:1.15}
+.rphead .rpt-t b{font:800 24px/1.1 "Baloo 2",Inter,sans-serif;color:#12344A}
+.rphead .rpt-t span{font-size:14px;font-weight:700;color:#0f5e66}
+.rphead .rpper{background:rgba(255,255,255,.7)}
+.rphead .rpper button{min-height:40px;padding:0 14px;font-size:15px}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:640px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi span small{font-weight:600;color:#64748b;font-size:11.5px}
+.kpi .dl{display:block;font-style:normal;font-size:12px;font-weight:700;margin-top:3px;color:#475569}
+.kpi .dl.up{color:#15803d}.kpi .dl.down{color:#c2410c}
+.rpsec{font-size:17px;margin:16px 0 6px;color:#12344A;display:flex;gap:8px;align-items:baseline}
+.rpsec .cnt{font-size:13px}
+.rgrid.r3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+@media(max-width:900px){.rgrid.r3{grid-template-columns:1fr}}
+.card.act{border-top:4px solid #19D3C5}
+.rgrid .card h3 .cnt{font-size:13px}
+.mini .drop{color:#c2410c;font-weight:800}
+.trend.t10{grid-template-columns:repeat(10,minmax(0,1fr));height:120px}
+.trend span{line-height:1.15;font-weight:700}
+.rrow.lead{background:#FEF3C7}
+.rptool{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.flagbtn{min-height:40px;border-radius:999px;padding:0 14px;font-weight:700;background:#fff;border:1.5px solid #CBD5E1;color:#12344A}
+.flagbtn[aria-pressed=true]{background:#7C3AED;border-color:#7C3AED;color:#fff}
+.flagbtn b{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:#FEE2E2;color:#b91c1c;margin-left:4px}
+.flagbtn[aria-pressed=true] b{background:#fff;color:#7C3AED}
+.tab.rpt th,.tab.rpt td{padding:5px 10px;vertical-align:middle}
+.tab.rpt tbody tr:nth-child(even) td{background:#F6FBFC}
+.tab.rpt tbody tr.nd td{color:#64748b}
+@media(min-width:900px){.scroll.rpscroll{overflow:visible}.tab.rpt thead th{position:sticky;top:0;z-index:3}}
+.rpn{display:inline-flex;align-items:center;gap:8px;background:none!important;border:0!important;box-shadow:none!important;padding:2px 4px 2px 0!important;min-height:36px;font-weight:700;color:#12344A;text-decoration:none;text-align:left}
+.rpn svg,.rpn img{width:30px;height:30px;flex:none}
+.rpn:hover span{color:#4338ca}
+.rpn.plain span{color:#3730a3}
+.rpn .memo{font-style:normal;font-size:12px;font-weight:700;color:#475569;background:#F1F5F9;border-radius:999px;padding:1px 6px}
+.bigp{font-size:17px}
+.wn{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.wn b.g{color:#15803d;min-width:2ch;text-align:right}.wn b.r{color:#b91c1c;min-width:2ch}
+.wn small{color:#475569;font-weight:700;min-width:3.5ch}
+.wnb{display:inline-block;width:90px;height:9px;border-radius:9px;background:#FECACA;overflow:hidden}
+.wnb i{display:block;height:100%;background:#22C55E}
+.pill{display:inline-block;min-width:24px;text-align:center;padding:1px 8px;border-radius:999px;font-weight:800;font-size:13px}
+.pill.r{background:#FEE2E2;color:#b91c1c}.pill.a{background:#FEF3C7;color:#92400e}.pill.g{background:#E2E8F0;color:#334155;font-size:11.5px;font-weight:700}
+.wn b.pill.r{min-width:24px}
+.ok0{color:#94a3b8}
+.tab.rpt td .rpn{display:flex;width:max-content}
+.tab.rpt td .pill,.tab.rpt td .wn{vertical-align:middle}
+.wnb.e{background:#E2E8F0}
+@media(min-width:900px){.tab.rpt{overflow:visible}.tab.rpt thead th{top:var(--rphd,0px)}.tab.rpt thead th:first-child{border-top-left-radius:14px}.tab.rpt thead th:last-child{border-top-right-radius:14px}}
+.ok0{color:#64748b!important}
+.ckitem[aria-pressed=true] .od,.ckitem[aria-current=true] .od,.ckitem.on .od,.ckitem.sel .od{color:#FFE4E6!important}
+@media(max-width:1000px){.rgrid.r3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.rgrid.r3{grid-template-columns:1fr}}
+.rphead .rpt-t small{font-size:12px;font-weight:600;color:#335c67}
 </style>
 </head>
 <body>
@@ -1774,7 +1829,7 @@ function viewTools(){const T=[['draw','Lucky draw'],['wheel','Wheel picker'],['m
  <div class="bstage" id="bstage"><div class="bpaper bg-${B.bg}" id="bpaper"><canvas id="board"></canvas></div></div>
  <div class="bfoot"><label class="dopt" style="color:var(--mute)"><input type="checkbox" id="bFinger" ${S.bFinger!==false?'checked':''}> Draw with finger too</label><span class="note" id="bMsg" style="margin:0">${bPenSeen?'Apple Pencil detected: only the Pencil draws, so your palm can rest on the screen.':'With an Apple Pencil, palm rejection turns on by itself.'}</span></div></div>`}
  return `<div class="tools">${T.map(([k,n])=>`<button data-tool="${k}" aria-pressed="${tool==k}">${n}</button>`).join('')}</div>${inner}`}
-const CKS={M:'Missing',S:'Submitted',L:'Late',E:'Excused'},CKN={M:'S',S:'L',L:'E',E:'M'};
+const CKS={M:'Missing',S:'Submitted',L:'Late',E:'Excused',P:'Not due yet'},CKN={M:'S',S:'L',L:'E',E:'M'};
 let ckFilter='all',ckView='one',ckSort='col',ckGroup='subj',ckShow='open';
 const SUBJ=['English','Maths','Science','Mother Tongue','Social Studies','Art','Music','PE','General'];
 const subjOf=k=>k.subj||'General';
@@ -1879,95 +1934,131 @@ function viewTab(c){const p=S.period||'all',T=seatTab(c,p),mx=Math.max(...T.colT
  <div class="scroll"><table class="tab nw"><thead><tr><th>#</th><th>Student</th><th>Gender</th><th>Seat</th><th class="n">Wows</th><th class="n">No-nos</th><th class="n">Points</th></tr></thead><tbody>
  ${per.map((x,i)=>{const s=nm(x.sid);return `<tr><td>${i+1}</td><td><b>${esc(s.name)}</b></td><td>${s.g=='B'?'Boy':s.g=='G'?'Girl':''}</td><td>${x.col<0?'Unseated':`${esc(colName(c,x.col))} · C${x.row+1} · T${x.t+1}`}</td><td class="n">${x.w}</td><td class="n">${x.n}</td><td class="n"><b>${x.p}</b></td></tr>`}).join('')}</tbody></table></div><p class="note">Seat: row · C = column · T = table.</p>`}
 let stuSort='pts',hwSubj='all',hwSort='miss';
-const CKC={S:'#2fa36b',L:'#e0a010',E:'#7d8cff',M:'#e5533d'};
+const CKC={S:'#2fa36b',L:'#e0a010',E:'#7d8cff',M:'#e5533d',P:'#64748b'};
 function hwChecks(c,p,subj){return c.checks.filter(k=>(p=='all'||!k.due||inPer(new Date(k.due+'T12:00').getTime(),p))&&(subj=='all'||subjOf(k)==subj)).sort((a,b)=>(b.due||'').localeCompare(a.due||''))}
-function hwStu(c,ks,sid){const o={S:0,L:0,E:0,M:0,miss:[]};ks.forEach(k=>{const v=k.st[sid]||'M';o[v]++;if(v=='M')o.miss.push(k)});const due=ks.length-o.E;o.rate=due?Math.round((o.S+o.L)/due*100):null;o.ontime=due?Math.round(o.S/due*100):null;return o}
+function hwStu(c,ks,sid){const o={S:0,L:0,E:0,M:0,P:0,miss:[]};ks.forEach(k=>{const v=k.st[sid]||(isDue(k)?'M':'P');o[v]++;if(v=='M')o.miss.push(k)});const due=ks.length-o.E-o.P;o.rate=due?Math.round((o.S+o.L)/due*100):null;o.ontime=due?Math.round(o.S/due*100):null;return o}
 function viewHw(c,p){const subs=[...new Set(c.checks.map(subjOf))].sort();if(hwSubj!='all'&&!subs.includes(hwSubj))hwSubj='all';
  const ks=hwChecks(c,p,hwSubj),N=c.students.length;
- const filt=`<div class="row" style="margin:0 0 8px"><span class="cnt">Subject</span><span class="seg" role="group" aria-label="Subject" style="overflow-x:auto;max-width:100%">${[['all','All subjects'],...subs.map(s=>[s,s])].map(([k,n])=>`<button data-hws="${esc(k)}" aria-pressed="${hwSubj==k}">${esc(n)}</button>`).join('')}</span></div>`;
+ const filt=`<div class="rptool"><span class="cnt">Subject</span><span class="seg" role="group" aria-label="Subject" style="overflow-x:auto;max-width:100%">${[['all','All subjects'],...subs.map(s=>[s,s])].map(([k,n])=>`<button data-hws="${esc(k)}" aria-pressed="${hwSubj==k}">${esc(n)}</button>`).join('')}</span></div>`;
  if(!ks.length)return filt+`<div class="empty"><h2>No homework here</h2><p>No checklists ${p=='all'?'':'due '+PER[p].toLowerCase()} for ${hwSubj=='all'?'any subject':esc(hwSubj)}. Try another period, or create one in the Checklist tab.</p><button data-tab="ck">Open checklists</button></div>`;
- const tot={S:0,L:0,E:0,M:0};ks.forEach(k=>{const n=ckCount(c,k);for(const x in tot)tot[x]+=n[x]});const due=tot.S+tot.L+tot.M;
+ const dk=ks.filter(isDue),pend=ks.length-dk.length;
+ const tot={S:0,L:0,E:0,M:0};dk.forEach(k=>{const n=ckCount(c,k);for(const x in tot)tot[x]+=n[x]});const due=tot.S+tot.L+tot.M;
  const st=c.students.map(s=>({s,...hwStu(c,ks,s.id)}));
  const cmp={miss:(a,b)=>b.M-a.M||b.L-a.L,late:(a,b)=>b.L-a.L,rate:(a,b)=>(a.rate??101)-(b.rate??101),name:(a,b)=>a.s.name.localeCompare(b.s.name)}[hwSort];
  const pct=v=>due?Math.round(v/due*100)+'%':'–';
- return filt+`<div class="kpis"><div class="kpi"><b>${ks.length}</b><span>Assignments</span></div><div class="kpi"><b style="color:${CKC.S}">${pct(tot.S)}</b><span>On time (${tot.S})</span></div><div class="kpi"><b style="color:${CKC.L}">${pct(tot.L)}</b><span>Late (${tot.L})</span></div><div class="kpi"><b style="color:${CKC.M}">${pct(tot.M)}</b><span>Missing (${tot.M})</span></div><div class="kpi"><b style="color:${CKC.E}">${tot.E}</b><span>Excused</span></div></div>
- <h3 style="font-size:22px;margin:16px 0 8px">By assignment</h3>
- <div class="scroll"><table class="tab nw"><thead><tr><th>Assignment</th><th>Subject</th><th>Due</th><th class="n">On time</th><th class="n">Late</th><th class="n">Missing</th><th class="n">Excused</th><th style="min-width:140px">Handed in</th></tr></thead><tbody>
- ${ks.map(k=>{const n=ckCount(c,k),d=N-n.E||1;return `<tr><td><button class="ghost lnk" data-hwopen="${k.id}">${esc(k.name)}</button></td><td>${esc(subjOf(k))}</td><td>${k.due?esc(dt(k.due)):'–'}</td><td class="n">${n.S}</td><td class="n">${n.L}</td><td class="n" ${n.M?`style="color:${CKC.M};font-weight:800"`:''}>${n.M}</td><td class="n">${n.E}</td><td><span class="rbar" style="display:flex;min-width:120px"><i style="width:${n.S/d*100}%;background:${CKC.S}"></i><i style="width:${n.L/d*100}%;background:${CKC.L}"></i></span></td></tr>`}).join('')}</tbody></table></div>
- <div class="row" style="margin:18px 0 8px"><h3 style="font-size:22px;flex:1">By student</h3><span class="seg" role="group" aria-label="Sort">${[['miss','Most missing'],['late','Most late'],['rate','Lowest rate'],['name','Name']].map(([k,n])=>`<button data-hwsort="${k}" aria-pressed="${hwSort==k}">${n}</button>`).join('')}</span></div>
- <div class="scroll"><table class="tab nw"><thead><tr><th>Student</th><th class="n">On time</th><th class="n">Late</th><th class="n">Missing</th><th class="n">Excused</th><th class="n">Handed in</th><th>Still missing</th></tr></thead><tbody>
- ${st.sort(cmp).map(r=>`<tr><td><button class="ghost lnk" data-rpt="${r.s.id}">${esc(r.s.name)}</button></td><td class="n">${r.S}</td><td class="n" ${r.L?`style="color:#b07800;font-weight:800"`:''}>${r.L}</td><td class="n" ${r.M?`style="color:${CKC.M};font-weight:800"`:''}>${r.M}</td><td class="n">${r.E}</td><td class="n"><b>${r.rate==null?'–':r.rate+'%'}</b></td><td style="white-space:normal;min-width:180px">${r.miss.length?r.miss.slice(0,4).map(k=>esc(k.name)).join(', ')+(r.miss.length>4?' +'+(r.miss.length-4):''):'<span class="note">None</span>'}</td></tr>`).join('')}</tbody></table></div>
- <div class="row" style="margin-top:12px"><button data-act="hwCopy">Copy list of missing work</button><button data-exp="ck">Download as spreadsheet</button></div><p class="note" id="hwMsg" aria-live="polite"></p>`}
+ const withM=st.filter(r=>r.M).length,rows=(hwAll?st:st.filter(r=>r.M)).sort(cmp);
+ return filt+`<div class="kpis k4"><div class="kpi"><b>${ks.length}</b><span>Assignments</span><em class="dl same">${dk.length} due${pend?` · ${pend} not due yet`:''}</em></div><div class="kpi"><b style="color:#15803d">${pct(tot.S)}</b><span>On time</span><em class="dl same">${tot.S} pieces</em></div><div class="kpi"><b style="color:#b45309">${pct(tot.L)}</b><span>Late</span><em class="dl same">${tot.L} pieces</em></div><div class="kpi"><b style="color:#c2410c">${pct(tot.M)}</b><span>Overdue</span><em class="dl same">${tot.M} pieces${tot.E?` · ${tot.E} excused`:''}</em></div></div>
+ <h3 class="rpsec">By assignment</h3>
+ <div class="scroll rpscroll"><table class="tab nw rpt"><thead><tr><th>Assignment</th><th>Subject</th><th>Due</th><th class="n">On time</th><th class="n">Late</th><th class="n">Overdue</th><th class="n">Excused</th><th style="min-width:140px">Handed in</th></tr></thead><tbody>
+ ${ks.map(k=>{const n=ckCount(c,k),d=N-n.E||1,du=isDue(k);return `<tr${du?'':' class="nd"'}><td><button class="rpn plain" data-hwopen="${k.id}"><span>${esc(k.name)}</span></button></td><td>${esc(subjOf(k))}</td><td>${k.due?esc(dt(k.due)):'–'}${du?'':' <span class="pill g">not due yet</span>'}</td><td class="n">${n.S}</td><td class="n">${n.L}</td><td class="n">${du?(n.M?`<span class="pill r">${n.M}</span>`:'<span class="ok0">0</span>'):'–'}</td><td class="n">${n.E}</td><td><span class="rbar" style="display:flex;min-width:120px"><i style="width:${n.S/d*100}%;background:${CKC.S}"></i><i style="width:${n.L/d*100}%;background:${CKC.L}"></i></span></td></tr>`}).join('')}</tbody></table></div>
+ <div class="rptool" style="margin-top:16px"><h3 class="rpsec" style="margin:0;flex:1">By student <span class="cnt">${hwAll?N+' students':withM+' with overdue work'}</span></h3><span class="seg" role="group" aria-label="Sort">${[['miss','Most overdue'],['late','Most late'],['rate','Lowest rate'],['name','Name']].map(([k,n])=>`<button data-hwsort="${k}" aria-pressed="${hwSort==k}">${n}</button>`).join('')}</span><button class="flagbtn" data-hwall="1" aria-pressed="${hwAll}">Show everyone</button></div>
+ <div class="scroll rpscroll"><table class="tab nw rpt"><thead><tr><th>Student</th><th class="n">On time</th><th class="n">Late</th><th class="n">Overdue</th><th class="n">Excused</th><th class="n">Handed in</th><th>Still to hand in</th></tr></thead><tbody>
+ ${rows.map(r=>`<tr><td>${rpn(r.s)}</td><td class="n">${r.S}</td><td class="n">${r.L?`<span class="pill a">${r.L}</span>`:0}</td><td class="n">${r.M?`<span class="pill r">${r.M}</span>`:'<span class="ok0">0</span>'}</td><td class="n">${r.E}</td><td class="n"><b>${r.rate==null?'–':r.rate+'%'}</b></td><td style="white-space:normal;min-width:180px">${r.miss.length?r.miss.slice(0,4).map(k=>esc(k.name)).join(', ')+(r.miss.length>4?' +'+(r.miss.length-4):''):'<span class="note">None</span>'}</td></tr>`).join('')||`<tr><td colspan="7" class="note">Everyone has handed in the work that is due. 🎉</td></tr>`}</tbody></table></div>
+ <div class="row" style="margin-top:12px"><button data-act="hwCopy">Copy reminder list</button><button data-exp="ck">Download as spreadsheet</button></div><p class="note" id="hwMsg" aria-live="polite"></p>`}
+const isDue=k=>!k.due||k.due<=today();
+function perRange(p,back){const n=new Date();n.setHours(0,0,0,0);let a,b;
+ if(p=='today'){a=new Date(n);a.setDate(a.getDate()-back);b=new Date(a);b.setDate(b.getDate()+1)}
+ else if(p=='week'){a=new Date(n);a.setDate(a.getDate()-((a.getDay()+6)%7)-7*back);b=new Date(a);b.setDate(b.getDate()+7)}
+ else if(p=='month'){a=new Date(n.getFullYear(),n.getMonth()-back,1);b=new Date(n.getFullYear(),n.getMonth()-back+1,1)}
+ else return null;return [a.getTime(),b.getTime()]}
+function prevSpan(p){const r=perRange(p,0);if(!r)return null;let pr=perRange(p,1);
+ if(p=='today'){const d=new Date(r[0]);do{d.setDate(d.getDate()-1)}while(d.getDay()==0||d.getDay()==6);pr=[d.getTime(),d.getTime()+864e5];return pr}
+ return [pr[0],Math.min(pr[1],pr[0]+(Date.now()-r[0]))]}
+const PREV={today:'last school day',week:'last week',month:'last month'},PREVL={today:'the last school day',week:'the same days last week',month:'the same days last month'};
+const fdm=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+function perLbl(c,p){const r=perRange(p,0);if(p=='today')return new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+ if(p=='week'){const e=Math.min(Date.now(),r[1]-1);return fdm(r[0])+' – '+fdm(e)}
+ if(p=='month')return new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ const f=c.log.reduce((a,l)=>Math.min(a,l.t),Infinity);return f<Infinity?'Since '+fdm(f):'Everything recorded'}
+function schoolDays(n){const o=[],d=new Date();d.setHours(0,0,0,0);while(o.length<n){if(d.getDay()%6)o.unshift(new Date(d));d.setDate(d.getDate()-1)}return o}
+function dayBars(c,sid,n){return schoolDays(n).map(d=>{const a=d.getTime(),e=a+864e5,dl=c.log.filter(l=>!l.memo&&l.t>=a&&l.t<e&&(!sid||l.sid==sid));return{d,w:dl.filter(l=>l.pts>0).length,n:dl.filter(l=>l.pts<0).length}})}
+function trendHTML(days){const dm=Math.max(1,...days.map(x=>Math.max(x.w,x.n)));return `<div class="trend t${days.length}">${days.map(x=>`<div title="${x.d.toDateString()}: ${x.w} Wows, ${x.n} No-nos"><em><i style="height:${x.w/dm*100}%;background:var(--ok)"></i><i style="height:${x.n/dm*100}%;background:var(--tom)"></i></em><span>${'SMTWTFS'[x.d.getDay()]}<br>${x.d.getDate()}</span></div>`).join('')}</div>`}
+const rpn=(s,extra='')=>`<button class="rpn" data-rpt="${s.id}">${av(s.av,0,s.g)}<span>${esc(s.name)}</span>${extra}</button>`;
+function delta(cur,prev,goodUp,unit,p){if(prev==null||cur==null||!PREV[p])return '';const d=cur-prev;if(!d)return `<em class="dl same">same as ${PREV[p]}</em>`;
+ const good=goodUp?d>0:d<0;return `<em class="dl ${good?'up':'down'}">${d>0?'▲':'▼'} ${Math.abs(d)}${unit} vs ${PREV[p]}</em>`}
 function repData(c,p){const per=x=>inPer(x.t,p),L=c.log.filter(l=>!l.memo&&per(l));
- const open=c.checks.filter(k=>p=='all'||!k.due||inPer(new Date(k.due+'T12:00').getTime(),p));
+ const open=c.checks.filter(k=>p=='all'||!k.due||inPer(new Date(k.due+'T12:00').getTime(),p)),od=open.filter(isDue);
+ const ps=prevSpan(p);let PL=ps?c.log.filter(l=>!l.memo&&l.t>=ps[0]&&l.t<ps[1]):null;if(PL&&!PL.length)PL=null;
  const st=c.students.map(s=>{const my=L.filter(l=>l.sid==s.id),w=my.filter(l=>l.pts>0).length,n=my.filter(l=>l.pts<0).length,pts=my.reduce((a,l)=>a+l.pts,0);
   const lastW=c.log.filter(l=>l.sid==s.id&&l.pts>0&&!l.memo).reduce((a,l)=>Math.max(a,l.t),0);
-  const miss=open.filter(k=>!k.st[s.id]),late=open.filter(k=>k.st[s.id]=='L').length;
-  return{s,w,n,pts,ratio:w+n?Math.round(w/(w+n)*100):null,lastW,miss,late,memos:c.log.filter(l=>l.sid==s.id&&l.memo&&per(l)).length}});
- return{L,open,st}}
+  const miss=od.filter(k=>!k.st[s.id]),late=open.filter(k=>k.st[s.id]=='L').length;
+  let pr=null;if(PL){const q=PL.filter(l=>l.sid==s.id),pw=q.filter(l=>l.pts>0).length,pn=q.length-pw;pr=pw+pn>=3?Math.round(pw/(pw+pn)*100):null}
+  return{s,w,n,pts,ratio:w+n?Math.round(w/(w+n)*100):null,pr,lastW,miss,late,memos:c.log.filter(l=>l.sid==s.id&&l.memo&&per(l)).length}});
+ return{L,open,od,st,PL}}
 const ago=t=>{if(!t)return 'never';const d=Math.floor((Date.now()-t)/864e5);return d<=0?'today':d==1?'yesterday':d+' days ago'};
+const stale=x=>!x.lastW||Date.now()-x.lastW>7*864e5;
+const flagged=x=>x.n>=3||x.miss.length>0||stale(x);
+let stuFlag=false,hwAll=false;const _hdset=()=>{const e=document.querySelector('header');e&&document.documentElement.style.setProperty('--rphd',e.offsetHeight+'px')};addEventListener('resize',_hdset);setTimeout(_hdset,400);setTimeout(_hdset,2000);
 function viewRep(){const c=C();if(!c.students.length)return '<div class="empty">No students yet.</div>';
  const p=S.period||'week';
  const nav=`<div class="row"><h2>Reports</h2><div class="seg" role="group" aria-label="Report">${[['ana','Overview'],['stu','Students'],['hw','Homework'],['seat','Points table'],['exp','Export']].map(([k,n])=>`<button data-rep="${k}" aria-pressed="${repView==k}">${n}</button>`).join('')}</div>${repView=='exp'?'':`<span class="seg" role="group" aria-label="Period">${Object.entries(PER).map(([k,n])=>`<button data-per="${k}" aria-pressed="${p==k}">${n}</button>`).join('')}</span>`}</div>`;
- if(repView=='seat')return nav+viewTab(c);
- if(repView=='hw')return nav+viewHw(c,p);
- if(repView=='exp')return nav+`<div class="card" style="display:grid;gap:10px;max-width:560px"><p style="margin:0">Download a spreadsheet you can open in Excel or Google Sheets.</p>
+ const RT={ana:'Overview',stu:'Students',hw:'Homework',seat:'Points table',exp:'Export'};
+ const head=`<div class="rphead"><div class="rpt-t"><b>${RT[repView]}</b>${repView=='exp'?'':`<span>${PER[p]} · ${esc(perLbl(c,p))}</span>${repView=='ana'&&PREVL[p]?`<small>▲▼ compared with ${PREVL[p]}</small>`:''}`}</div>${repView=='exp'?'':`<span class="seg rpper" role="group" aria-label="Period">${Object.entries(PER).map(([k,n])=>`<button data-per="${k}" aria-pressed="${p==k}">${n}</button>`).join('')}</span>`}</div>`;
+ if(repView=='seat')return nav+head+viewTab(c);
+ if(repView=='hw')return nav+head+viewHw(c,p);
+ if(repView=='exp')return nav+head+`<div class="card" style="display:grid;gap:10px;max-width:560px"><p style="margin:0">Download a spreadsheet you can open in Excel or Google Sheets.</p>
   <button class="pri" data-exp="log">Behaviour records and memos (.csv)</button><button data-exp="ck">Checklists (.csv)</button><button data-exp="seat">Points table by seat (.csv)</button><p class="note" id="expStatus" aria-live="polite" style="margin:0">${c.log.length} records · ${c.checks.length} checklists</p></div>`;
  const D=repData(c,p),N=c.students.length;
  if(repView=='stu'){const cmp={pts:(a,b)=>b.pts-a.pts,name:(a,b)=>a.s.name.localeCompare(b.s.name),nn:(a,b)=>b.n-a.n,miss:(a,b)=>b.miss.length-a.miss.length,last:(a,b)=>a.lastW-b.lastW}[stuSort];
-  const rows=D.st.slice().sort(cmp);
-  return nav+`<div class="row" style="margin:0 0 8px"><span class="cnt">Sort by</span><span class="seg" role="group" aria-label="Sort">${[['pts','Points'],['nn','Most No-nos'],['miss','Missing work'],['last','Longest without a Wow'],['name','Name']].map(([k,n])=>`<button data-ssort="${k}" aria-pressed="${stuSort==k}">${n}</button>`).join('')}</span></div>
-  <div class="scroll"><table class="tab nw"><thead><tr><th>Student</th><th class="n">Points</th><th class="n">Wows</th><th class="n">No-nos</th><th class="n">Positive</th><th class="n">Missing work</th><th>Last Wow</th><th class="n">Memos</th></tr></thead><tbody>
-  ${rows.map(r=>`<tr><td><button class="ghost lnk" data-rpt="${r.s.id}">${esc(r.s.name)}</button></td><td class="n"><b>${r.pts}</b></td><td class="n">${r.w}</td><td class="n" ${r.n>=3?'style="color:var(--tom);font-weight:800"':''}>${r.n}</td><td class="n">${r.ratio==null?'–':r.ratio+'%'}</td><td class="n" ${r.miss.length?'style="color:var(--tom);font-weight:800"':''}>${r.miss.length}</td><td ${!r.lastW||Date.now()-r.lastW>7*864e5?'style="color:var(--tom)"':''}>${ago(r.lastW)}</td><td class="n">${r.memos}</td></tr>`).join('')}</tbody></table></div>
-  <p class="note">Tap a name for that student's report. Red marks: 3 or more No-nos, missing work, or no Wow for over a week.</p>`}
+  const all=D.st.slice().sort(cmp),nf=all.filter(flagged).length,rows=stuFlag?all.filter(flagged):all;
+  return nav+head+`<div class="rptool"><span class="cnt">Sort</span><span class="seg" role="group" aria-label="Sort">${[['pts','Points'],['nn','Most No-nos'],['miss','Overdue work'],['last','Longest without a Wow'],['name','Name']].map(([k,n])=>`<button data-ssort="${k}" aria-pressed="${stuSort==k}">${n}</button>`).join('')}</span><button class="flagbtn" data-sflag="1" aria-pressed="${stuFlag}">⚑ Flagged only <b>${nf}</b></button></div>
+  <div class="scroll rpscroll"><table class="tab nw rpt"><thead><tr><th>Student</th><th class="n">Points</th><th>Wows · No-nos</th><th class="n">Overdue</th><th>Last Wow</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td>${rpn(r.s,r.memos?`<i class="memo" title="${r.memos} memo${r.memos==1?'':'s'}">📝${r.memos}</i>`:'')}</td><td class="n"><b class="bigp">${r.pts}</b></td>
+   <td><span class="wn"><b class="g">${r.w}</b><span class="wnb${r.w+r.n?'':' e'}">${r.w+r.n?`<i style="width:${r.w/(r.w+r.n)*100}%"></i>`:''}</span><b class="${r.n>=3?'pill r':'r'}">${r.n}</b><small>${r.ratio==null?'–':r.ratio+'%'}</small></span></td>
+   <td class="n">${r.miss.length?`<span class="pill r">${r.miss.length}</span>`:'<span class="ok0">0</span>'}</td>
+   <td>${stale(r)?`<span class="pill a">${ago(r.lastW)}</span>`:ago(r.lastW)}</td></tr>`).join('')||`<tr><td colspan="5" class="note">No flagged students. Lovely!</td></tr>`}</tbody></table></div>
+  <p class="note">Tap a name for that student's report. Flagged: 3 or more No-nos, overdue work, or no Wow for over a week. 📝 = memos.</p>`}
  // overview
- const W=D.L.filter(l=>l.pts>0).length,NN=D.L.filter(l=>l.pts<0).length,ratio=W+NN?Math.round(W/(W+NN)*100):0,rec=D.st.filter(x=>x.w>0).length;
- const due=D.open,tot=due.length*N,inn=due.reduce((a,k)=>a+c.students.filter(s=>k.st[s.id]).length,0),hw=tot?Math.round(inn/tot*100):null;
- const attn=D.st.filter(x=>x.n>0).sort((a,b)=>b.n-a.n||a.w-b.w).slice(0,6);
+ const W=D.L.filter(l=>l.pts>0).length,NN=D.L.filter(l=>l.pts<0).length,ratio=W+NN?Math.round(W/(W+NN)*100):null,rec=D.st.filter(x=>x.w>0).length;
+ const PW=D.PL?D.PL.filter(l=>l.pts>0).length:null,PN=D.PL?D.PL.length-PW:null,PR=D.PL&&PW+PN?Math.round(PW/(PW+PN)*100):null;
+ let inn=0,exp=0;D.od.forEach(k=>c.students.forEach(s=>{const v=k.st[s.id];if(v=='E')return;exp++;if(v)inn++}));const hw=exp?Math.round(inn/exp*100):null,pend=D.open.length-D.od.length;
+ const attn=D.st.filter(x=>x.n>=2&&(x.ratio<75||(x.pr!=null&&x.pr-x.ratio>=20))).sort((a,b)=>a.ratio-b.ratio||b.n-a.n).slice(0,6);
  const unseen=D.st.filter(x=>x.w==0).sort((a,b)=>a.lastW-b.lastW);
- const missAll=D.st.filter(x=>x.miss.length).sort((a,b)=>b.miss.length-a.miss.length),missers=missAll.slice(0,8);
- const cnt=f=>{const o={};D.L.filter(f).forEach(l=>o[l.name]=(o[l.name]||0)+1);return Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5)};
+ const missAll=D.st.filter(x=>x.miss.length).sort((a,b)=>b.miss.length-a.miss.length),missers=missAll.slice(0,6);
+ const cnt=f=>{const o={};D.L.filter(f).forEach(l=>o[l.name]=(o[l.name]||0)+1);return Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,4)};
  const good=cnt(l=>l.pts>0),bad=cnt(l=>l.pts<0);
- const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-13+i);const e=d.getTime()+864e5,dl=c.log.filter(l=>!l.memo&&l.t>=d.getTime()&&l.t<e);return{d,w:dl.filter(l=>l.pts>0).length,n:dl.filter(l=>l.pts<0).length}});
- const dm=Math.max(1,...days.map(x=>Math.max(x.w,x.n)));
- const T=seatTab(c,p),cm=Math.max(1,...T.colT.map(Math.abs));
+ const T=seatTab(c,p),ravg=T.colT.map((v,k)=>{const q=T.per.filter(x=>x.col==k);return{k,n:q.length,a:q.length?v/q.length:0}}),am=Math.max(.1,...ravg.map(x=>x.a)),best=ravg.reduce((a,x)=>x.a>a.a?x:a,ravg[0]||{a:0});
  const avg=g=>{const a=D.st.filter(x=>x.s.g==g);return a.length?(a.reduce((s,x)=>s+x.pts,0)/a.length).toFixed(1):'–'};
- const mini=x=>`<button class="mini" data-rpt="${x.s.id}">${av(x.s.av,0,x.s.g)}<span><b>${esc(x.s.name)}</b>`;
- return nav+`<div class="kpis">
-  <div class="kpi"><b style="color:var(--ok)">${W}</b><span>Wows given</span></div>
-  <div class="kpi"><b style="color:var(--tom)">${NN}</b><span>No-nos given</span></div>
-  <div class="kpi"><b>${W+NN?ratio+'%':'–'}</b><span>Positive (aim for 80%+)</span></div>
-  <div class="kpi"><b>${rec}/${N}</b><span>Students recognised</span></div>
-  <div class="kpi"><b>${hw==null?'–':hw+'%'}</b><span>Work handed in</span></div>
-  <div class="kpi"><b>${Math.floor(classPts(c)/c.eggGoal)}</b><span>Golden eggs (${classPts(c)%c.eggGoal}/${c.eggGoal})</span></div></div>
- <div class="rgrid">
-  <div class="card"><h3>Not recognised yet <span class="cnt">${unseen.length}</span></h3><p class="note">No Wow ${PER[p].toLowerCase()}. Tap to give one.</p>${unseen.length?`<div class="minis">${unseen.slice(0,8).map(x=>`<button class="mini" data-stu="${x.s.id}">${av(x.s.av,0,x.s.g)}<span><b>${esc(x.s.name)}</b><small>Last Wow ${ago(x.lastW)}</small></span></button>`).join('')}</div>${unseen.length>8?`<button class="ghost" data-rep="stu" style="margin-top:4px">+ ${unseen.length-8} more</button>`:''}`:'<p>Everyone has had a Wow. Lovely!</p>'}</div>
-  <div class="card"><h3>Needs attention <span class="cnt">${attn.length}</span></h3><p class="note">Most No-nos ${PER[p].toLowerCase()}. Tap for their report.</p>${attn.length?`<div class="minis">${attn.map(x=>mini(x)+`<small>${x.n} No-no${x.n==1?'':'s'} · ${x.w} Wow${x.w==1?'':'s'}</small></span></button>`).join('')}</div>`:'<p>No No-nos. Great behaviour!</p>'}</div>
-  <div class="card"><h3>Missing work <span class="cnt">${missAll.length}</span></h3><p class="note">${due.length} checklist${due.length==1?'':'s'} ${p=='all'?'in total':'due '+PER[p].toLowerCase()}.</p>${missers.length?`<div class="minis">${missers.map(x=>mini(x)+`<small>${x.miss.slice(0,3).map(k=>esc(k.name)).join(', ')}${x.miss.length>3?' +'+(x.miss.length-3):''}</small></span></button>`).join('')}</div>${missAll.length>8?`<button class="ghost" data-rep="hw" style="margin-top:4px">+ ${missAll.length-8} more</button>`:''}<button data-tab="ck" style="margin-top:6px">Open checklists</button>`:'<p>All work is in.</p>'}</div>
-  <div class="card"><h3>Last 14 days</h3><div class="trend">${days.map(x=>`<div title="${x.d.toDateString()}: ${x.w} Wows, ${x.n} No-nos"><em><i style="height:${x.w/dm*100}%;background:var(--ok)"></i><i style="height:${x.n/dm*100}%;background:var(--tom)"></i></em><span>${x.d.getDate()}</span></div>`).join('')}</div><p class="note" style="margin:6px 0 0"><span style="color:var(--ok);font-weight:800">Green</span> Wows · <span style="color:var(--tom);font-weight:800">red</span> No-nos per day</p></div>
+ const mini=(x,sub,attr='data-rpt')=>`<button class="mini" ${attr}="${x.s.id}">${av(x.s.av,0,x.s.g)}<span><b>${esc(x.s.name)}</b><small>${sub}</small></span></button>`;
+ const kpi=(v,lbl,col,dl,hint='')=>`<div class="kpi"><b${col?` style="color:${col}"`:''}>${v}</b><span>${lbl}${hint?` <small>${hint}</small>`:''}</span>${dl}</div>`;
+ return nav+head+`<div class="kpis k4">
+  ${kpi(W,'Wows given','var(--ok)',delta(W,PW,true,'',p))}
+  ${kpi(NN,'No-nos given','var(--tom)',delta(NN,PN,false,'',p))}
+  ${kpi(ratio==null?'–':ratio+'%','Positive',ratio!=null&&ratio<80?'#b45309':'',delta(ratio,PR,true,' pts',p),'aim for 80%+')}
+  ${kpi(hw==null?'–':hw+'%','Work handed in','',`<em class="dl same">${D.od.length} due${pend?` · ${pend} not due yet`:''}</em>`)}</div>
+ <h3 class="rpsec">Act on this</h3>
+ <div class="rgrid r3">
+  <div class="card act"><h3>Not recognised yet <span class="cnt">${unseen.length}</span></h3><p class="note">${rec}/${N} have had a Wow ${PER[p].toLowerCase()}. Tap a name to give one.</p>${unseen.length?`<div class="minis">${unseen.slice(0,6).map(x=>mini(x,'Last Wow '+ago(x.lastW),'data-stu')).join('')}</div>${unseen.length>6?`<button class="ghost" data-rep="stu" style="margin-top:4px">+ ${unseen.length-6} more</button>`:''}`:'<p>Everyone has had a Wow. Lovely!</p>'}</div>
+  <div class="card act"><h3>Needs attention <span class="cnt">${attn.length}</span></h3><p class="note">Under 75% positive${D.PL?', or dropping fast':''}. Tap for their report.</p>${attn.length?`<div class="minis">${attn.map(x=>mini(x,`${x.ratio}% positive · ${x.n} No-no${x.n==1?'':'s'}${x.pr!=null&&x.pr-x.ratio>=20?`<span class="drop"> ▼ was ${x.pr}%</span>`:''}`)).join('')}</div>`:'<p>No one stands out. Great behaviour!</p>'}</div>
+  <div class="card act"><h3>Overdue work <span class="cnt">${missAll.length}</span></h3><p class="note">${D.od.length} checklist${D.od.length==1?'':'s'} due${p=='all'?'':' '+PER[p].toLowerCase()}${pend?`; ${pend} not due yet (not counted)`:''}.</p>${missers.length?`<div class="minis">${missers.map(x=>mini(x,x.miss.slice(0,3).map(k=>esc(k.name)).join(', ')+(x.miss.length>3?' +'+(x.miss.length-3):''))).join('')}</div>${missAll.length>6?`<button class="ghost" data-rep="hw" style="margin-top:4px">+ ${missAll.length-6} more</button>`:''}<div class="row" style="margin-top:6px;gap:6px"><button data-act="hwCopy">Copy reminder list</button><button data-tab="ck">Open checklists</button></div><p class="note" id="hwMsg" aria-live="polite"></p>`:'<p>All work that is due is in.</p>'}</div>
+ </div>
+ <h3 class="rpsec">How it's going</h3>
+ <div class="rgrid r3">
+  <div class="card"><h3>Last 10 school days</h3>${trendHTML(dayBars(c,null,10))}<p class="note" style="margin:6px 0 0"><span style="color:var(--ok);font-weight:800">Green</span> Wows · <span style="color:var(--tom);font-weight:800">red</span> No-nos per day</p></div>
   <div class="card"><h3>What's going well</h3>${good.length?good.map(([k,v])=>`<div class="rrow"><span>${esc(k)}</span><span class="rbar"><i style="width:${v/good[0][1]*100}%;background:var(--ok)"></i></span><span class="num">${v}</span></div>`).join(''):'<p class="note">No Wows yet.</p>'}
-   <h3 style="margin-top:14px">What to work on</h3>${bad.length?bad.map(([k,v])=>`<div class="rrow"><span>${esc(k)}</span><span class="rbar"><i style="width:${v/bad[0][1]*100}%;background:var(--tom)"></i></span><span class="num">${v}</span></div>`).join(''):'<p class="note">Nothing to work on. Brilliant.</p>'}</div>
-  <div class="card"><h3>Rows</h3>${T.colT.map((v,k)=>`<div class="rrow"><span>${esc(colName(c,k))}</span><span class="rbar"><i style="width:${Math.max(0,v)/cm*100}%;background:var(--yel)"></i></span><span class="num">${v}</span></div>`).join('')}
-   <p class="note" style="margin:10px 0 0">Average points per student: <b style="color:#2b7de9">boys ${avg('B')}</b> · <b style="color:#d6457a">girls ${avg('G')}</b></p><button data-rep="seat" style="margin-top:8px">Full points table</button></div>
+   <h3 style="margin-top:12px">What to work on</h3>${bad.length?bad.map(([k,v])=>`<div class="rrow"><span>${esc(k)}</span><span class="rbar"><i style="width:${v/bad[0][1]*100}%;background:var(--tom)"></i></span><span class="num">${v}</span></div>`).join(''):'<p class="note">Nothing to work on. Brilliant.</p>'}</div>
+  <div class="card"><h3>Rows <span class="cnt">average points per student</span></h3>${ravg.map(x=>`<div class="rrow${x===best&&x.a>0?' lead':''}"><span>${esc(colName(c,x.k))}${x===best&&x.a>0?' 🏆':''}</span><span class="rbar"><i style="width:${Math.max(0,x.a)/am*100}%;background:var(--yel)"></i></span><span class="num">${x.a.toFixed(1)}</span></div>`).join('')}
+   <p class="note" style="margin:10px 0 0">Fair for rows of different sizes. Boys <b style="color:#1d4ed8">${avg('B')}</b> · girls <b style="color:#be185d">${avg('G')}</b> on average.</p><button data-rep="seat" style="margin-top:8px">Full points table</button></div>
  </div>`}
 function openReport(sid){const c=C(),s=c.students.find(x=>x.id==sid);if(!s)return;const p=S.period||'week',D=repData(c,p),r=D.st.find(x=>x.s.id==sid);const ks=hwChecks(c,p,'all'),hw=hwStu(c,ks,sid);
  const cnt=f=>{const o={};D.L.filter(l=>l.sid==sid&&f(l)).forEach(l=>o[l.name]=(o[l.name]||0)+1);return Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,4)};
  const good=cnt(l=>l.pts>0),bad=cnt(l=>l.pts<0),memos=c.log.filter(l=>l.sid==sid&&l.memo).slice(-4).reverse();
- const seatI=seatsOf(c).map.indexOf(sid),S2=seatsOf(c),seatTxt=seatI<0?'Not seated':`${colName(c,Math.floor(seatI/S2.size)%S2.cols)}, table ${Math.floor(seatI/S2.size)+1}`;
- const txt=`${s.name} — ${PER[p]}\nWows: ${r.w}  No-nos: ${r.n}  Points: ${r.pts}${r.ratio!=null?`  (${r.ratio}% positive)`:''}\n${good.length?'Going well: '+good.map(([k,v])=>`${k} (${v})`).join(', ')+'\n':''}${bad.length?'To work on: '+bad.map(([k,v])=>`${k} (${v})`).join(', ')+'\n':''}Homework: ${ks.length?`${hw.S} on time, ${hw.L} late, ${hw.M} missing${hw.E?', '+hw.E+' excused':''} of ${ks.length}`:'none set'}${hw.miss.length?'\nStill missing: '+hw.miss.map(k=>k.name+(k.due?' (due '+dt(k.due)+')':'')).join(', '):''}${ks.filter(k=>k.st[sid]=='L').length?'\nHanded in late: '+ks.filter(k=>k.st[sid]=='L').map(k=>k.name).join(', '):''}${memos.length?'\nNotes: '+memos.map(m=>m.memo).join(' / '):''}`;
+ const seatI=seatsOf(c).map.indexOf(sid),S2=seatsOf(c),seatTxt=seatI<0?'Not seated':`Sits in ${colName(c,Math.floor(seatI/S2.size)%S2.cols)} · table ${Math.floor(seatI/S2.size)+1}`;
+ const txt=`${s.name} — ${PER[p]}\nWows: ${r.w}  No-nos: ${r.n}  Points: ${r.pts}${r.ratio!=null?`  (${r.ratio}% positive)`:''}\n${good.length?'Going well: '+good.map(([k,v])=>`${k} (${v})`).join(', ')+'\n':''}${bad.length?'To work on: '+bad.map(([k,v])=>`${k} (${v})`).join(', ')+'\n':''}Homework: ${ks.length?`${hw.S} on time, ${hw.L} late, ${hw.M} overdue${hw.E?', '+hw.E+' excused':''}${hw.P?', '+hw.P+' not due yet':''} of ${ks.length}`:'none set'}${hw.miss.length?'\nStill missing: '+hw.miss.map(k=>k.name+(k.due?' (due '+dt(k.due)+')':'')).join(', '):''}${ks.filter(k=>k.st[sid]=='L').length?'\nHanded in late: '+ks.filter(k=>k.st[sid]=='L').map(k=>k.name).join(', '):''}${memos.length?'\nNotes: '+memos.map(m=>m.memo).join(' / '):''}`;
  repTxt=txt;
  openSheet(`<div class="row" style="margin:0">${av(s.av,0,s.g).replace('<svg','<svg width="64" height="64"')}<div style="flex:1"><h2 style="font-size:26px">${esc(s.name)}</h2><span class="note">${esc(seatTxt)}</span></div><button class="ghost" data-act="close">Close</button></div>
  <div class="seg" role="group" aria-label="Period" style="margin-top:8px">${Object.entries(PER).map(([k,n])=>`<button data-rper="${k}" data-rsid="${sid}" aria-pressed="${p==k}">${n}</button>`).join('')}</div>
- <div class="kpis" style="margin-top:10px"><div class="kpi"><b>${r.pts}</b><span>Points</span></div><div class="kpi"><b style="color:var(--ok)">${r.w}</b><span>Wows</span></div><div class="kpi"><b style="color:var(--tom)">${r.n}</b><span>No-nos</span></div><div class="kpi"><b>${r.ratio==null?'–':r.ratio+'%'}</b><span>Positive</span></div></div>
+ <div class="kpis k4" style="margin-top:10px"><div class="kpi"><b>${r.pts}</b><span>Points</span></div><div class="kpi"><b style="color:var(--ok)">${r.w}</b><span>Wows</span></div><div class="kpi"><b style="color:var(--tom)">${r.n}</b><span>No-nos</span></div><div class="kpi"><b>${r.ratio==null?'–':r.ratio+'%'}</b><span>Positive</span></div></div>
  <div class="rgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+  <div class="card" style="grid-column:1/-1"><h3>Last 10 school days <span class="cnt">${r.w+r.n?'':'no cards yet'}</span></h3>${trendHTML(dayBars(c,sid,10))}</div>
   <div class="card"><h3>Going well</h3>${good.length?good.map(([k,v])=>`<div class="hist"><div><span>${esc(k)}</span><b>${v}</b></div></div>`).join(''):'<p class="note">No Wows in this period.</p>'}</div>
   <div class="card"><h3>To work on</h3>${bad.length?bad.map(([k,v])=>`<div class="hist"><div><span>${esc(k)}</span><b>${v}</b></div></div>`).join(''):'<p class="note">No No-nos in this period.</p>'}</div>
   <div class="card" style="grid-column:1/-1"><h3>Homework and checklists <span class="cnt">${ks.length} ${PER[p].toLowerCase()}</span></h3>
-   ${ks.length?`<div class="stats"><span style="color:${CKC.S}">${hw.S} on time</span><span style="color:#b07800">${hw.L} late</span><span style="color:${CKC.M}">${hw.M} missing</span><span style="color:${CKC.E}">${hw.E} excused</span><span>${hw.rate==null?'':hw.rate+'% handed in'}</span></div>
-   <div class="hwlist">${ks.map(k=>{const v=k.st[sid]||'M';return `<div><span><b>${esc(k.name)}</b><small>${esc(subjOf(k))}${k.due?' · due '+esc(dt(k.due)):''}</small></span><em style="background:${CKC[v]}">${CKS[v]}${k.good&&k.good[sid]?' ★':''}</em></div>`}).join('')}</div>`:'<p class="note">No checklists in this period.</p>'}</div>
+   ${ks.length?`<div class="stats"><span style="color:${CKC.S}">${hw.S} on time</span><span style="color:#b07800">${hw.L} late</span><span style="color:${CKC.M}">${hw.M} overdue</span>${hw.P?`<span style="color:#475569">${hw.P} not due yet</span>`:''}<span style="color:${CKC.E}">${hw.E} excused</span><span>${hw.rate==null?'':hw.rate+'% handed in'}</span></div>
+   <div class="hwlist">${ks.map(k=>{const v=k.st[sid]||(isDue(k)?'M':'P');return `<div><span><b>${esc(k.name)}</b><small>${esc(subjOf(k))}${k.due?' · due '+esc(dt(k.due)):''}</small></span><em style="background:${CKC[v]}">${CKS[v]}${k.good&&k.good[sid]?' ★':''}</em></div>`}).join('')}</div>`:'<p class="note">No checklists in this period.</p>'}</div>
   <div class="card"><h3>Memos</h3>${memos.length?memos.map(m=>`<div class="hist"><div><span>${esc(m.memo)}</span><span class="note">${dt(m.t)}</span></div></div>`).join(''):'<p class="note">No memos.</p>'}</div>
  </div>
- <div class="row" style="margin-top:12px"><button class="pri" data-stu="${s.id}">Give a card</button><button data-act="copyRep">Copy summary for a parent</button><button data-hist="${s.id}">Full history</button></div><p class="note" id="repMsg" aria-live="polite"></p>`)}
+ <div class="row" style="margin-top:12px"><button class="pri" data-stu="${s.id}">Give a card</button><button data-act="shareRep">Share with parent</button><button data-act="copyRep">Copy summary</button><button data-hist="${s.id}">Full history</button></div><p class="note" id="repMsg" aria-live="polite"></p>`)}
 let repTxt='';
 const RAIL_MIN=700;let railW=innerWidth>=RAIL_MIN;
 const chev=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
@@ -2505,6 +2596,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.pick){pickSet.has(d.pick)?pickSet.delete(d.pick):pickSet.add(d.pick);pickSheet();return}
  if(d.panel){c.panel=d.panel;save();render();return}
  if(d.rep){repView=d.rep;render();return}
+ if(d.sflag){stuFlag=!stuFlag;render();return}
+ if(d.hwall){hwAll=!hwAll;render();return}
  if(d.avt){tmpAvt=d.avt;document.querySelectorAll('[data-avt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.avt==tmpAvt));return}
  if(d.exp){exportCsv(d.exp);return}
  if(b.hasAttribute('data-delcard')){b.parentElement.remove();return}
@@ -2519,7 +2612,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(A=='hwSave')hwSaveForm();
  if(A=='hwBoard')renderHwBoard(true);
  if(A=='hwBoardClose'){renderHwBoard(false);if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}}
- if(A=='hwCopy'){const ks=hwChecks(c,S.period||'week',hwSubj),t=c.students.map(s=>{const o=hwStu(c,ks,s.id);return o.miss.length?`${s.name}: ${o.miss.map(k=>k.name).join(', ')}`:''}).filter(Boolean).join('\n')||'No missing work.';const m=$('#hwMsg');navigator.clipboard.writeText(t).then(()=>{m&&(m.textContent='Copied the missing-work list.')}).catch(()=>{m&&(m.textContent=t)})}
+ if(A=='hwCopy'){const ks=hwChecks(c,S.period||'week',repView=='ana'?'all':hwSubj).filter(isDue),t=c.students.map(s=>{const o=hwStu(c,ks,s.id);return o.miss.length?`${s.name}: ${o.miss.map(k=>k.name).join(', ')}`:''}).filter(Boolean).join('\n')||'No overdue work.';const m=$('#hwMsg');navigator.clipboard.writeText(t).then(()=>{m&&(m.textContent='Copied the reminder list. Paste it into a message or the class chat.')}).catch(()=>{m&&(m.textContent=t)})}
+ if(A=='shareRep'){const m=$('#repMsg');if(navigator.share){navigator.share({text:repTxt}).catch(()=>{})}else{navigator.clipboard.writeText(repTxt).then(()=>{m&&(m.textContent='Copied. Paste it into a message to the parent.')}).catch(()=>{m&&(m.textContent=repTxt)})}}
  if(A=='copyRep'){const m=$('#repMsg');navigator.clipboard.writeText(repTxt).then(()=>{m&&(m.textContent='Copied. Paste it into a message or note.')}).catch(()=>{m&&(m.textContent=repTxt)})}
  if(A=='colSave'){const s=seatsOf(c);s.colNames=s.colNames||[];document.querySelectorAll('.cn').forEach(i=>s.colNames[+i.dataset.k]=i.value.trim().slice(0,24));closeSheet();save();render()}
  if(A=='colNames')colSheet();
