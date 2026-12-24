@@ -1133,6 +1133,11 @@ header.top #eggTxt{color:#12344A!important;font-weight:700}
 #vrail .nfold.vrfold>button[aria-pressed=true]{background:rgba(255,255,255,.92)!important;color:#6D28D9!important;box-shadow:0 1px 3px rgba(18,52,74,.12)!important}
 #vrail .nfold.vrfold>button i{width:10px!important;height:10px!important;margin:0 6px 0 3px}
 #vrail .nsrt .seg{flex-direction:column!important}
+/* seat names: same size across the chart, using the full width */
+.seat b.nm{width:calc(100% - 4px)!important;text-overflow:clip!important;overflow:visible!important;display:flex!important;justify-content:center;align-items:center;padding:0 3px;box-sizing:border-box}
+.seat b.nm .nmi{display:inline-block;white-space:nowrap;transform-origin:center;letter-spacing:.01em}
+.seat b.nm .nmi{flex:none!important;max-width:none!important}
+.seat{height:86px!important;min-height:86px!important}.seat b.nm{height:27px!important;line-height:27px!important}
 </style>
 </head>
 <body>
@@ -1489,7 +1494,14 @@ function fitFs(){fitNames(document.getElementById('fs'));const st=$('.fsstage'),
   let hn=st.querySelector('.fshint');if(s<.7&&innerHeight>innerWidth){if(!hn){hn=document.createElement('div');hn.className='fshint';hn.textContent='Turn your phone sideways for bigger seats';st.appendChild(hn)}}else hn&&hn.remove()})}
 addEventListener('resize',()=>fs&&fitFs());
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&bFull){bFull=false;render()}if(!document.fullscreenElement&&fsReal){fsReal=false;fs=false;renderFs()}});
-function fitNames(root){(root||document).querySelectorAll('.seat b.nm').forEach(b=>{let fs=19;b.style.overflowWrap='';b.style.fontSize=fs+'px';while(b.scrollWidth>b.clientWidth+1&&fs>10){fs-=.5;b.style.fontSize=fs+'px'}})}
+function fitNames(root){const L=[...(root||document).querySelectorAll('.seat b.nm')];if(!L.length)return;
+ /* one size for every name on the chart; long names are narrowed sideways instead of shrunk */
+ const cv=fitNames.cv||(fitNames.cv=document.createElement('canvas')),x=cv.getContext('2d'),MAX=24,MIN=12;
+ L.forEach(b=>{if(!b.firstElementChild||!b.firstElementChild.classList.contains('nmi')){const t=b.textContent;b.textContent='';const s=document.createElement('span');s.className='nmi';s.textContent=t;b.appendChild(s)}b.style.fontSize=MAX+'px'});
+ L.forEach(b=>{b.firstElementChild.style.transform=''});
+ const fit=L.map(b=>{const w=b.firstElementChild.offsetWidth/MAX,av=Math.max(20,b.clientWidth-6);return w?av/w:MAX});
+ const srt=fit.slice().sort((a,b)=>a-b),S=Math.max(MIN,Math.min(MAX,srt[Math.floor(srt.length*.2)]||MAX));
+ L.forEach((b,i)=>{let fs=S,k=fit[i]/S;if(k<.72){fs=Math.max(MIN,fit[i]/.72);k=Math.min(1,fit[i]/fs)}b.style.fontSize=fs.toFixed(1)+'px';const sp=b.firstElementChild;sp.style.transform=k<1?`scaleX(${k.toFixed(3)})`:''})}
 function fitFloor(){fitNames(document.getElementById('view'));document.querySelectorAll('#view .room').forEach(room=>{const z=room.querySelector('.zoomer'),f=room.querySelector('.floor');if(!z||!f)return;
  z.style.zoom=1;f.style.marginBottom='0';if(room.classList.contains('d3')){const r=f.getBoundingClientRect().height,o=f.offsetHeight;f.style.marginBottom=(-(o-r))+'px'}
  const cs=getComputedStyle(room),aw=room.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),w=z.offsetWidth,hh=z.offsetHeight;
