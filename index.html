@@ -1052,6 +1052,48 @@ header.top #eggTxt{color:#12344A!important;font-weight:700}
 #vrail .nsrt{display:flex;flex-direction:column;gap:4px}
 #vrail .nsrt #nbQ{flex:none!important;height:36px!important;min-height:36px!important;max-width:none!important;width:100%!important}
 #vrail .nsrt .seg{display:flex!important;flex-direction:row!important;gap:2px}#vrail .nsrt .seg button{flex:1 1 0!important}
+/* ===== stopwatch scene ===== */
+.swwrap .tz{background:#cdeeff}.swwrap .tzbot{background:#cdeeff}
+.swstage{background:#e9fbff;overflow:hidden}
+.swsvg{position:absolute;inset:0;width:100%;height:100%}
+.swcard{top:auto!important;bottom:20%;font-variant-numeric:tabular-nums}
+.swcard .wms{font-size:.5em;opacity:.7}
+.swrun{position:absolute;bottom:4%;width:12%;max-width:72px;transition:left .1s linear}
+.swrun svg{width:100%;display:block}
+.sw.run .swrun svg{animation:swhop .38s ease-in-out infinite alternate}
+.sw.run .swlegs{animation:swleg .19s linear infinite alternate;transform-origin:30px 40px}
+@keyframes swhop{from{transform:translateY(0)}to{transform:translateY(-14%)}}
+@keyframes swleg{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.swlapb:disabled{opacity:.45}
+.swlaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;width:100%;max-width:760px;max-height:190px;overflow:auto;padding:2px}
+.swlap{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:8px;background:#fffbea;border:3px solid #1e2340;border-radius:14px;padding:4px 12px;font:800 14px Nunito,system-ui,sans-serif;color:#1e2340;box-shadow:0 3px 0 #1e2340}
+.swlap span{text-align:right;font-variant-numeric:tabular-nums;font-size:16px}.swlap span .wms{font-size:.75em;opacity:.7}
+.swlap small{grid-column:1/3;font-weight:700;font-size:11px;opacity:.6;font-variant-numeric:tabular-nums}.swlap small .wms{font-size:1em}
+.swlap.best{background:#c9f7d8}.swlap.worst{background:#ffe0cc}
+.swwrap.big .swlaps{max-height:24vh}
+/* ===== random matchup ===== */
+.mtwrap .tz.mt{background:#fff4d6;padding:14px;gap:12px;align-content:start}
+.mttop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.mttitle{display:flex;align-items:center;gap:10px}.mtbig{font-size:34px;line-height:1}
+.mttitle b{display:block;font:900 22px/1.1 "Baloo 2",Fredoka,Nunito,sans-serif;color:#1e2340}.mttitle small{font:700 13px Nunito,sans-serif;color:#5b6478}
+.mtgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mtcard{background:var(--bg);border:3px solid #1e2340;border-radius:20px;box-shadow:0 4px 0 #1e2340;padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;animation:mtpop .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes mtpop{from{opacity:0;transform:scale(.7) rotate(-4deg)}to{opacity:1;transform:none}}
+.mthead{display:flex;align-items:center;gap:8px}.mtemo{font-size:26px;line-height:1;filter:drop-shadow(0 2px 0 #1e234033)}
+.mthead b{flex:1;font:900 17px/1.1 "Baloo 2",Fredoka,Nunito,sans-serif;color:#1e2340}
+.mthead small{background:#fff;border:2px solid #1e2340;border-radius:999px;padding:0 8px;font:800 12px/20px Nunito,sans-serif;color:#1e2340}
+.mtmem{display:flex;flex-direction:column;gap:4px;flex:1}
+.mtchip{display:flex;align-items:center;gap:8px;background:#ffffffd9;border-radius:12px;padding:3px 8px 3px 4px}
+.mtchip svg{width:30px!important;height:30px!important;flex:none}
+.mtchip span{font:800 14px/1.2 "Baloo 2",Nunito,sans-serif;color:#1e2340;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtaward{align-self:stretch;min-height:36px!important;border-radius:999px!important;background:#fffbea!important;color:#1e2340!important;border:2.5px solid #1e2340!important;box-shadow:0 3px 0 #1e2340!important;font:800 14px Nunito,sans-serif!important}
+.mtaward:active{transform:translateY(2px);box-shadow:0 1px 0 #1e2340!important}
+.mtempty{text-align:center;padding:30px 10px;color:#1e2340;font:700 16px/1.5 Nunito,sans-serif}.mtdice{font-size:64px;animation:mtwob 2.4s ease-in-out infinite}
+@keyframes mtwob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-6px)}}
+.swstage{background:linear-gradient(180deg,#bfefff 0%,#e9fbff 84%,#7fd08a 84%,#7fd08a 85.5%,#9fe3a0 85.5%)!important}
+.swstage:after{content:'';position:absolute;left:0;right:0;bottom:7.5%;height:3px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 24px);opacity:.95}
+.swcard{bottom:3%!important;z-index:2}
+.swrun{bottom:6%;z-index:1}
 </style>
 </head>
 <body>
@@ -1576,8 +1618,8 @@ function nzLoop(now){if(!NZ.on)return;if(tab!='tools'||tool!='noise'){nzStop();r
 document.addEventListener('input',e=>{if(e.target.id=='nzLimR'){const z=nzS();z.lim=+e.target.value;const m=$('#nzLim');m&&(m.style.left=z.lim+'%');const n=$('#nzLimN');n&&(n.textContent=z.lim);save()}});
 document.addEventListener('change',e=>{if(e.target.id=='nzChirp'){nzS().chirp=e.target.checked;save()}});
 let tool='draw',drawOut='',matchSize=2,matchOut='',wheelRot=0;
-function viewTools(){const T=[['draw','Lucky draw'],['wheel','Wheel picker'],['match','Random matchup'],['timer','Timer'],['watch','Stopwatch'],['noise','Noise meter'],['board','Board']];
- let inner='';const names=C().students.map(s=>s.name);
+function viewTools(){const T=[['draw','Lucky draw'],['wheel','Wheel picker'],['match','Random matchup'],['timer','Timer'],['watch','Stopwatch'],['noise','Noise meter']];
+ if(tool=='board')tool='timer';let inner='';const names=C().students.map(s=>s.name);
  if(tool=='draw'){const c=C(),D=drawData(c),N=c.students.length,left=c.students.filter(s=>!D.drawn.includes(s.id));
   const stu=id=>c.students.find(s=>s.id==id);
   inner=`<div class="stage spot dstage">${drawRows?`<div class="drows" style="--n:${Math.min(drawRows.length,6)}">${drawRows.map((r,i)=>{const s=stu(r.sid);return `<div class="drow"><small>${esc(r.label)}</small><div class="drav" id="drAv${i}">${s?av(s.av,0,s.g):av(424242)}</div><b id="drN${i}">${s?esc(s.name):'…'}</b>${s?`<div class="drgv"><button data-act="drGive" data-ids="${s.id}" aria-label="Award ${esc(s.name)}">★ ${esc(s.name.split(' ')[0])}</button><button data-act="drGive" data-ids="${(seatRows(c).find(x=>x.label==r.label)||{ids:[]}).ids.join(',')}" aria-label="Award all of ${esc(r.label)}">★ Row</button></div>`:''}</div>`}).join('')}</div>${drawRows.every(r=>r.sid)?`<button class="drall" data-act="drGive" data-ids="${drawRows.map(r=>r.sid).join(',')}">★ Award all ${drawRows.length} picked</button>`:''}`
@@ -1597,7 +1639,7 @@ function viewTools(){const T=[['draw','Lucky draw'],['wheel','Wheel picker'],['m
  <button class="pri" data-act="spin" id="spinBtn" style="min-width:170px;min-height:50px;font-size:19px;border-radius:14px" ${ents.length?'':'disabled'}>${ents.length?'Spin':'All picked'}</button>
  <div class="wopts tset"><span class="seg" role="group" aria-label="Spin speed">${[['slow','Slow'],['normal','Normal'],['fast','Fast']].map(([k,n])=>`<button data-wspeed="${k}" aria-pressed="${sp==k}">${n}</button>`).join('')}</span>
  <label class="dopt"><input type="checkbox" id="wRemove" ${S.wRemove?'checked':''}> Remove after picked</label>${S.wRemove&&picked.length?`<button class="tghost" data-act="wReset">Put all back (${picked.length})</button>`:''}</div></div>`}
- if(tool=='match')inner=`<div class="stage"><div class="tset tsetrow"><span class="tslab">Group size</span><div class="seg">${[2,3,4,5].map(n=>`<button data-msize="${n}" aria-pressed="${matchSize==n}">${n}</button>`).join('')}</div></div><button class="pri" data-act="match" style="min-width:170px;min-height:50px;font-size:19px;border-radius:14px">Make groups</button><div class="pairs-out">${matchOut}</div></div>`;
+ if(tool=='match')inner=mtView();
  if(tool=='timer'){const mm=Math.floor(tLeft/60),ss=tLeft%60,th=tTh(),p=tTotal?1-tLeft/tTotal:0;
  const edit=`<div class="tedit"><input id="tMin" class="tin" type="number" min="0" max="180" inputmode="numeric" value="${String(mm).padStart(2,'0')}" aria-label="Minutes"><span>:</span><input id="tSec" class="tin" type="number" min="0" max="59" inputmode="numeric" value="${String(ss).padStart(2,'0')}" aria-label="Seconds"></div>`;
  const pick=`<div class="seg tthm tset" role="group" aria-label="Timer style">${[['pop','🍿 Popcorn'],['gum','🫧 Bubblegum'],['egg','🥚 Hatching egg'],['ring','⭕ Classic']].map(([k,n])=>`<button data-tth="${k}" aria-pressed="${th==k}">${n}</button>`).join('')}</div>`;
@@ -1613,7 +1655,7 @@ function viewTools(){const T=[['draw','Lucky draw'],['wheel','Wheel picker'],['m
     <button class="tzgo" data-act="tgo">${tRun?'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg> Pause':'<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg> '+(tEnded?'Again':tLeft<tTotal?'Resume':'Start')}</button>
     <button class="tzr" data-act="tBig" aria-label="${tBig?'Exit big screen':'Big screen'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="${tBig?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/></svg></button></div>
    ${tBig?'':`<div class="tzopts">${pre}${alarm}</div>`}</div></div></div>`}}
- if(tool=='watch')inner=`<div class="stage"><div class="big wdisp" id="wDisp">${wFmt(wNow())}</div><div class="row" style="justify-content:center;margin:0"><button class="pri" data-act="wgo">${wStart?'Pause':'Start'}</button><button data-act="wreset">Reset</button></div></div>`;
+ if(tool=='watch')inner=swView();
  if(tool=='noise')inner=nzView();
  if(tool=='board'){const B=bd(),pg=B.pages[B.cur],dark=B.bg=='chalk';
  inner=`<div class="bwrap ${bFull?'full':''}" id="bwrap"><div class="btool">
@@ -2022,7 +2064,54 @@ let tTotal=S.tLast||300,tLeft=S.tLast||300,tRun=false,tInt=null,wStart=0,wAcc=0,
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const wNow=()=>wAcc+(wStart?performance.now()-wStart:0);
 const wFmt=ms=>{ms=Math.floor(ms);const s=Math.floor(ms/1000),h2=Math.floor(s/3600),m=Math.floor(s/60)%60;return `${h2?h2+':'+String(m).padStart(2,'0'):m}:${String(s%60).padStart(2,'0')}<span class="wms">.${String(ms%1000).padStart(3,'0')}</span>`};
-function wLoop(){const el=$('#wDisp');if(!wStart)return;el&&(el.innerHTML=wFmt(wNow()));wInt=requestAnimationFrame(wLoop)}
+function wLoop(){const el=$('#wDisp');if(!wStart)return;const t=wNow();el&&(el.innerHTML=wFmt(t));swPose(t);wInt=requestAnimationFrame(wLoop)}
+
+/* ===== stopwatch scene (kawaii, matches the timer) ===== */
+let wLaps=[],wBig=false;
+function swPose(t){const s=t/1000,hd=document.getElementById('swHand'),rn=document.getElementById('swRun'),mh=document.getElementById('swMin');
+ hd&&hd.setAttribute('transform',`rotate(${(s%60)*6} 180 150)`);mh&&mh.setAttribute('transform',`rotate(${(s/60%60)*6} 180 150)`);rn&&(rn.style.left=(4+((s%60)/60)*84).toFixed(2)+'%')}
+function swView(){const t=wNow(),run=!!wStart,L=wLaps,splits=L.map((v,i)=>v-(i?L[i-1]:0)),best=splits.length>1?Math.min(...splits):-1,worst=splits.length>1?Math.max(...splits):-1;
+ const ticks=[...Array(60)].map((_,i)=>{const a=i*6*Math.PI/180,r1=i%5?76:70,r2=82;return `<line x1="${(180+Math.sin(a)*r1).toFixed(1)}" y1="${(150-Math.cos(a)*r1).toFixed(1)}" x2="${(180+Math.sin(a)*r2).toFixed(1)}" y2="${(150-Math.cos(a)*r2).toFixed(1)}" stroke="#1e2340" stroke-width="${i%5?1.5:3}" stroke-linecap="round"/>`}).join('');
+ const sv=`<svg class="swsvg" viewBox="0 0 360 290" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs><linearGradient id="swSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfefff"/><stop offset="1" stop-color="#e9fbff"/></linearGradient></defs>
+  
+  <g fill="#fff" opacity=".9"><ellipse cx="52" cy="54" rx="30" ry="12"/><ellipse cx="74" cy="46" rx="20" ry="12"/><ellipse cx="300" cy="74" rx="34" ry="12"/><ellipse cx="322" cy="64" rx="18" ry="11"/></g>
+  
+  <g><rect x="166" y="44" width="28" height="16" rx="5" fill="#ff8fab" stroke="#1e2340" stroke-width="3.5"/><rect x="174" y="34" width="12" height="12" rx="3" fill="#ffd166" stroke="#1e2340" stroke-width="3.5"/>
+   <path d="M108 86l-10-10M252 86l10-10" stroke="#1e2340" stroke-width="7" stroke-linecap="round"/><path d="M108 86l-10-10M252 86l10-10" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+   <circle cx="180" cy="150" r="96" fill="#ff8fab" stroke="#1e2340" stroke-width="4"/><circle cx="180" cy="150" r="86" fill="#fffbea" stroke="#1e2340" stroke-width="3.5"/>${ticks}
+   <circle cx="150" cy="180" r="4.5" fill="#1e2340"/><circle cx="210" cy="180" r="4.5" fill="#1e2340"/><circle cx="151.5" cy="178.5" r="1.5" fill="#fff"/><circle cx="211.5" cy="178.5" r="1.5" fill="#fff"/>
+   <ellipse cx="138" cy="192" rx="8" ry="5" fill="#ff9fb4" opacity=".75"/><ellipse cx="222" cy="192" rx="8" ry="5" fill="#ff9fb4" opacity=".75"/><path d="M172 192q8 8 16 0" fill="none" stroke="#1e2340" stroke-width="3" stroke-linecap="round"/>
+   <g id="swMin" transform="rotate(${(t/60000%60)*6} 180 150)"><path d="M180 150V102" stroke="#1e2340" stroke-width="6" stroke-linecap="round"/></g>
+   <g id="swHand" transform="rotate(${(t/1000%60)*6} 180 150)"><path d="M180 162V78" stroke="#ff5d47" stroke-width="3.5" stroke-linecap="round"/><circle cx="180" cy="82" r="5" fill="#ff5d47" stroke="#1e2340" stroke-width="2"/></g>
+   <circle cx="180" cy="150" r="7" fill="#1e2340"/><circle cx="180" cy="150" r="3" fill="#ffd166"/></g></svg>`;
+ const runner=`<div class="swrun" id="swRun" style="left:${(4+((t/1000%60)/60)*84).toFixed(2)}%"><svg viewBox="0 0 60 50" aria-hidden="true"><g class="swlegs"><path d="M22 40l-6 8M36 40l7 7" stroke="#1e2340" stroke-width="4" stroke-linecap="round"/></g><ellipse cx="30" cy="31" rx="17" ry="13" fill="#fff" stroke="#1e2340" stroke-width="3"/><path d="M22 20c-3-12 0-18 4-17s3 9 2 16M34 19c1-11 5-16 8-14s0 9-3 16" fill="#fff" stroke="#1e2340" stroke-width="3" stroke-linejoin="round"/><path d="M25 8c0 5 1 8 1.5 10M38 8c-1 4-2 7-3 10" stroke="#ffb3c6" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="29" r="2.4" fill="#1e2340"/><circle cx="26" cy="29" r="2.4" fill="#1e2340"/><ellipse cx="22" cy="34" rx="3" ry="2" fill="#ff9fb4"/><ellipse cx="40" cy="34" rx="3" ry="2" fill="#ff9fb4"/><circle cx="12" cy="31" r="4" fill="#fff" stroke="#1e2340" stroke-width="2.5"/></svg></div>`;
+ const laps=L.length?`<div class="swlaps" aria-label="Laps">${splits.map((v,i)=>({v,i})).reverse().map(({v,i})=>`<div class="swlap ${v==best?'best':v==worst?'worst':''}"><b>Lap ${i+1}</b><span>${wFmt(v)}</span><small>${wFmt(L[i])}</small></div>`).join('')}</div>`:'';
+ const st=run?'Running… tap Lap to save a time':t>0?'Paused':'Ready, set…';
+ return `<div class="tzwrap swwrap ${wBig?'big':''}"><div class="tz sw ${run?'run':''}"><div class="tzstage swstage">${sv}${runner}<div class="tzcard swcard"><span id="wDisp">${wFmt(t)}</span></div></div>
+  <div class="tzbot"><div class="tzpill">${st}</div>
+   <div class="tzctl"><button class="tzr" data-act="wreset" aria-label="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button>
+    <button class="tzgo" data-act="wgo">${run?'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg> Pause':'<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg> '+(t>0?'Resume':'Start')}</button>
+    <button class="tzr swlapb" data-act="wlap" aria-label="Lap" ${t>0?'':'disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></button>
+    <button class="tzr" data-act="wBig" aria-label="${wBig?'Exit big screen':'Big screen'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="${wBig?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/></svg></button></div>${laps}</div></div></div>`}
+/* ===== random matchup (kawaii team cards) ===== */
+let mtG=null,mtSeed=0;
+const MTEAM=[['Pandas','🐼','#d9f2ff'],['Foxes','🦊','#ffe1cc'],['Bunnies','🐰','#ffe0ee'],['Frogs','🐸','#ddf7d0'],['Tigers','🐯','#fff0bf'],['Koalas','🐨','#e7e3ff'],['Penguins','🐧','#dff4f7'],['Owls','🦉','#f3e6d6'],['Lions','🦁','#ffe9b8'],['Piglets','🐷','#ffd9e0'],['Monkeys','🐵','#f1e2d3'],['Puppies','🐶','#e3efff'],['Kittens','🐱','#fdeede'],['Bears','🐻','#efe0cf'],['Mice','🐭','#eceff4'],['Hamsters','🐹','#fff1d9'],['Chicks','🐥','#fff6bf'],['Whales','🐳','#d6f0ff'],['Turtles','🐢','#dcf5e4'],['Unicorns','🦄','#f6e1ff']];
+function mtMake(){const c=C(),a=c.att[today()]||{},pres=c.students.filter(s=>a[s.id]!='A'),n=pres.length;if(!n){mtG=[];return}
+ const k=Math.max(1,Math.floor(n/matchSize)),G=[...Array(k)].map(()=>[]);
+ const order=S.mBal?[...shuffle(pres.filter(s=>s.g=='B')),...shuffle(pres.filter(s=>s.g!='B'))]:shuffle(pres);
+ order.forEach((s,i)=>{const r=Math.floor(i/k),col=r%2?k-1-(i%k):i%k;G[col].push(s.id)});
+ mtSeed=Math.floor(Math.random()*MTEAM.length);mtG=G.map(x=>shuffle(x));try{sfx&&sfx('tick')}catch(_){}}
+function mtView(){const c=C(),stu=id=>c.students.find(s=>s.id==id),G=(mtG||[]).map(g=>g.filter(stu)).filter(g=>g.length),a=c.att[today()]||{},pres=c.students.filter(s=>a[s.id]!='A').length;
+ const opts=`<div class="tset tsetrow"><span class="tslab">Group size</span><div class="seg">${[2,3,4,5,6].map(n=>`<button data-msize="${n}" aria-pressed="${matchSize==n}">${n}</button>`).join('')}</div></div>
+  <label class="dopt tset"><input type="checkbox" id="mBal" ${S.mBal?'checked':''}> Mix boys and girls evenly</label>`;
+ const cards=G.map((g,i)=>{const T=MTEAM[(mtSeed+i)%MTEAM.length];return `<div class="mtcard" style="--bg:${T[2]};animation-delay:${(i*.06).toFixed(2)}s"><div class="mthead"><span class="mtemo">${T[1]}</span><b>Team ${T[0]}</b><small>${g.length}</small></div>
+  <div class="mtmem">${g.map(id=>{const s=stu(id);return `<span class="mtchip">${av(s.av,0,s.g)}<span>${esc(s.name)}</span></span>`}).join('')}</div>
+  <button class="mtaward" data-act="drGive" data-ids="${g.join(',')}">★ Award team</button></div>`}).join('');
+ return `<div class="tzwrap mtwrap"><div class="tz mt"><div class="mttop"><div class="mttitle"><span class="mtbig">🎲</span><div><b>Random matchup</b><small>${pres} students present · groups of ${matchSize}${S.mBal?' · boys and girls mixed':''}</small></div></div>
+  <button class="tzgo" data-act="match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg> ${G.length?'Shuffle again':'Make groups'}</button></div>
+  ${G.length?`<div class="mtgrid">${cards}</div>`:`<div class="mtempty"><div class="mtdice">🎲</div><p>Pick a group size, then tap <b>Make groups</b>.<br>Absent students are left out.</p></div>`}${opts}</div></div>`}
+document.addEventListener('change',e=>{if(e.target.id=='mBal'){S.mBal=e.target.checked;save();if(mtG&&mtG.length)mtMake();render()}});
 /* ===== themed timer scenes (kawaii) ===== */
 let tEnded=false,tBig=false;
 const tTh=()=>S.tTheme||'pop',OL='#1e2340';
@@ -2236,7 +2325,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.slot&&(tab=='seats'||fs)&&seatMode=='arrange'&&!d.sid){if(picked){const p=picked;picked=null;seatMove(p,d.slot)}return}
  if(d.att){const a=c.att[attDate]=c.att[attDate]||{};const v=a[d.att]||'P';a[d.att]=ORDER[(ORDER.indexOf(v)+1)%4];save();render();return}
  if(d.tool){tool=d.tool;render();return}
- if(d.msize){matchSize=+d.msize;render();return}
+ if(d.msize){matchSize=+d.msize;if(mtG&&mtG.length)mtMake();render();return}
  if(d.wsrc){S.wSrc=d.wsrc;wHi=-1;wheelLast='';wLastIds=[];wAng=0;save();render();return}
  if(d.wspeed){S.wheelSpeed=d.wspeed;save();document.querySelectorAll('[data-wspeed]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
  if(d.tth){S.tTheme=d.tth;save();render();requestAnimationFrame(()=>tSceneUpd());return}
@@ -2333,14 +2422,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(A=='wListNew')listSheet(null);
  if(A=='wListSave'){const name=$('#wlName').value.trim().slice(0,40)||'My list',items=$('#wlItems').value.split(/\r?\n/).map(x=>x.trim().slice(0,40)).filter(Boolean);if(!items.length){$('#wlItems').focus();return}const L=wLists(c);let l=b.dataset.id&&L.find(x=>x.id==b.dataset.id);if(l){l.name=name;l.items=items}else{l={id:uid(),name,items};L.push(l)}S.wList=l.id;S.wSrc='list';c.wPicked&&(c.wPicked['list:'+l.id]=[]);wHi=-1;wheelLast='';closeSheet();save();render()}
  if(A=='wListDel'){const id=b.dataset.id;confirmSheet('Delete this list?',()=>{c.wLists=wLists(c).filter(x=>x.id!=id);S.wList=(c.wLists[0]||{}).id;wHi=-1;wheelLast='';save();render()})}
- if(A=='match'){const p=shuffle(c.students.filter(s=>(c.att[today()]||{})[s.id]!='A').map(s=>s.name)),g=[];for(let i=0;i<p.length;i+=matchSize)g.push(p.slice(i,i+matchSize));
-  if(g.length>1&&g[g.length-1].length==1)g[g.length-2].push(g.pop()[0]);matchOut=g.map((x,i)=>`<div style="animation-delay:${i*.09}s">Group ${i+1}<br><span style="font-weight:600">${x.map(esc).join(', ')}</span></div>`).join('');render()}
+ if(A=='match'){mtMake();render()}
  if(A=='tgo'&&!tRun&&$('#tMin')){const m=Math.max(0,Math.min(180,parseInt($('#tMin').value)||0)),s=Math.max(0,Math.min(59,parseInt($('#tSec').value)||0)),tot=m*60+s;if(tot>0&&tot!=tLeft){tLeft=tTotal=tot;S.tLast=tot;save()}}
  if(A=='tBig'){tBig=!tBig;render();return}
  if(A=='tgo'){if(!tRun&&tLeft<=0)tLeft=tTotal;tEnded=false;if(tRun){tRun=false;clearInterval(tInt)}else if(tLeft>0){tRun=true;clearInterval(tInt);tInt=setInterval(tick,1000);beep(true)}render()}
  if(A=='treset'){tEnded=false;tRun=false;clearInterval(tInt);tLeft=tTotal;render()}
  if(A=='wgo'){if(wStart){wAcc+=performance.now()-wStart;wStart=0;cancelAnimationFrame(wInt)}else{wStart=performance.now();cancelAnimationFrame(wInt)}render();if(wStart)wInt=requestAnimationFrame(wLoop)}
- if(A=='wreset'){wStart=0;wAcc=0;cancelAnimationFrame(wInt);render()}
+ if(A=='wreset'){wStart=0;wAcc=0;wLaps=[];cancelAnimationFrame(wInt);render()}
+  if(A=='wlap'){if(wStart||wAcc){wLaps.push(wNow());render()}}
+  if(A=='wBig'){wBig=!wBig;render();return}
  if(A=='bUndo'){const B=bd(),s=B.pages[B.cur].strokes.pop();if(s){bRedo.push(s);bSave();render()}}
  if(A=='bRedo'){const B=bd(),s=bRedo.pop();if(s){B.pages[B.cur].strokes.push(s);bSave();render()}}
  if(A=='bClear')confirmSheet('Clear this page?',()=>{const B=bd();bRedo=B.pages[B.cur].strokes.slice().reverse();B.pages[B.cur].strokes=[];bSave();render()});
