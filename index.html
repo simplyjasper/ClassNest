@@ -1365,6 +1365,7 @@ body.present #view{padding-top:12px}
 .vt-sub .tslab{font-size:13px!important;font-weight:800!important;color:#475569!important;text-transform:none}
 .vt-sub .tset{flex-wrap:nowrap!important}
 @media(max-width:1000px){.vtop .vt-sub{order:10!important;flex:1 1 100%!important;border-left:0!important;border-top:1.5px solid #E2E8F0;padding:6px 0 0!important;margin:0!important}.vtop .vt-right{margin-left:auto!important}}
+body.fsopen .vtop,body:has(#fs:not([hidden])) .vtop,body.fsopen #presx{display:none!important}
 </style>
 </head>
 <body>
@@ -1732,7 +1733,7 @@ function viewSeats(){const c=C();if(!c.students.length)return '<div class="empty
  </aside><div class="semain">${seatRoom(c,arr)}</div></div>`}
 /* full screen */
 let fs=false,fsReal=false;
-function renderFs(){const el=$('#fs');if(!fs){el.hidden=true;el.innerHTML='';document.body.style.overflow='';return}
+function renderFs(){const el=$('#fs');document.body.classList.toggle('fsopen',!!fs);if(!fs){el.hidden=true;el.innerHTML='';document.body.style.overflow='';return}
  const c=C(),S2=seatsOf(c),arr=seatMode=='arrange';el.hidden=false;document.body.style.overflow='hidden';
  el.classList.toggle('fsmin',!!S.fsHide);el.innerHTML=`<div class="fsbar"><div class="fstop"><button data-act="fsClose">✕ Exit</button><button class="fstg" data-act="fsTg" aria-label="${S.fsHide?'Show options':'Hide options'}" title="${S.fsHide?'Show options':'Hide options'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${S.fsHide?'M9 6l6 6-6 6':'M15 6l-6 6 6 6'}"/></svg></button></div><h2>${esc(c.name)}</h2>
   <div class="seg" role="group" aria-label="Point of view"><button data-sview="student" aria-pressed="${S2.view!='teacher'}">Students' view</button><button data-sview="teacher" aria-pressed="${S2.view=='teacher'}">Teacher's view</button></div>
