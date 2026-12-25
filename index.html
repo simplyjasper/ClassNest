@@ -1366,6 +1366,9 @@ body.present #view{padding-top:12px}
 .vt-sub .tset{flex-wrap:nowrap!important}
 @media(max-width:1000px){.vtop .vt-sub{order:10!important;flex:1 1 100%!important;border-left:0!important;border-top:1.5px solid #E2E8F0;padding:6px 0 0!important;margin:0!important}.vtop .vt-right{margin-left:auto!important}}
 body.fsopen .vtop,body:has(#fs:not([hidden])) .vtop,body.fsopen #presx{display:none!important}
+.vt-sub .vt-ssz{gap:8px!important;padding-right:3px!important}
+.vt-sub .vt-ssz .seg{background:#fff!important;padding:2px!important}
+.vt-sub .vt-ssz .seg button{min-height:32px!important;min-width:32px!important;padding:0 8px!important}
 </style>
 </head>
 <body>
@@ -2271,6 +2274,10 @@ function vtGroups(body){const claimed=new Set(),G=[];
 function vtDecorate(v,el){const rail=$('#vrail');rail&&(rail.hidden=true);document.body.classList.remove('hasrail','railmin');
  const body=vtBuildBody(v,el),{G,loose}=vtGroups(body),page={class:'Class',seats:'Seats',hw:'Homework',ck:'Checklist',tools:'Tools',rep:'Reports'}[tab]||tab;
  let groups=G;if(tab=='rep')groups=G.filter(g=>g.label!='Time period');
+ if(tab=='seats'){const lay=groups.find(g=>g.label=='Room layout'),tall=groups.find(g=>g.label=='Tall students'),sg=lay&&lay.items.find(x=>x.classList&&x.classList.contains('setgs'));
+  if(sg){const tag=body.querySelector('#sTallTag'),tl=tag&&tag.closest('label');const items=[];if(tl){items.push(tl);if(tall)tall.items=tall.items.filter(x=>x!==tl)}[...sg.children].forEach(c=>items.push(c));lay.items=lay.items.filter(x=>x!==sg);
+groups.splice(groups.indexOf(lay)+1,0,{label:'Show',items})}
+  if(lay){const sp=lay.items.find(x=>x.classList&&x.classList.contains('sestep')&&/Seats per table/.test(x.textContent)),sz=lay.items.find(x=>x.querySelector&&x.querySelector('[data-ssize]'));if(sp&&sz&&sp!==sz){sp.appendChild(sz);sp.classList.add('vt-ssz');lay.items=lay.items.filter(x=>x!==sz)}}}
  const pri=groups.find(g=>VTPRI.includes(g.label)),rest=groups.filter(g=>g!==pri);
  S.vtG=S.vtG||{};const dflt={ck:'Checklists',seats:'Seating'}[tab];let act=S.vtG[tab];if(!rest.some(g=>g.label==act))act=rest.some(g=>g.label==dflt)?dflt:(rest[0]&&rest[0].label);
  const bar=document.createElement('div');bar.id='vtop';bar.className='vtop';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label',page+' options');
