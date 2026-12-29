@@ -1414,7 +1414,10 @@ body.fsopen .vtop,body:has(#fs:not([hidden])) .vtop,body.fsopen #presx{display:n
 
 /* point milestone cards: 10 bronze, 30 silver, 80 gold, 150 rainbow */
 .crow{position:relative}
-.crow[class*=tier-],.seat[class*=tier-]{border-color:transparent!important;color:#1e293b}
+.crow[class*=tier-],.seat[class*=tier-]{border-style:solid!important;border-width:3px!important;color:#1e293b}
+.crow.tier-cu,.seat.tier-cu{border-color:#C46A2B!important}
+.crow.tier-ag,.seat.tier-ag{border-color:#8E9DB2!important}
+.crow.tier-au,.seat.tier-au{border-color:#E0A800!important}
 .crow.tier-cu,.seat.tier-cu{background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.75) 47%,rgba(255,255,255,.2) 53%,transparent 62%),linear-gradient(135deg,#FFE9D6 0%,#F9C9A1 38%,#FFE3CB 62%,#F2B686 100%)!important;background-size:260% 100%,100% 100%!important;background-repeat:no-repeat!important;box-shadow:0 3px 10px rgba(194,106,44,.22),inset 0 1px 0 rgba(255,255,255,.7)!important;animation:sheen 4.6s ease-in-out infinite}
 .crow.tier-ag,.seat.tier-ag{background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.75) 47%,rgba(255,255,255,.2) 53%,transparent 62%),linear-gradient(135deg,#F8FAFC 0%,#DCE3EC 38%,#FFFFFF 60%,#C9D3DF 100%)!important;background-size:260% 100%,100% 100%!important;background-repeat:no-repeat!important;box-shadow:0 3px 10px rgba(100,116,139,.25),inset 0 1px 0 #fff!important;animation:sheen 4.2s ease-in-out infinite}
 .crow.tier-au,.seat.tier-au{background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.75) 47%,rgba(255,255,255,.2) 53%,transparent 62%),linear-gradient(135deg,#FFF8D6 0%,#FFE27A 38%,#FFF4C2 62%,#F7CD4C 100%)!important;background-size:260% 100%,100% 100%!important;background-repeat:no-repeat!important;box-shadow:0 4px 14px rgba(234,179,8,.35),inset 0 1px 0 rgba(255,255,255,.8)!important;animation:sheen 3.6s ease-in-out infinite}
@@ -1456,6 +1459,11 @@ body.fsopen .vtop,body:has(#fs:not([hidden])) .vtop,body.fsopen #presx{display:n
 @media (prefers-reduced-motion:reduce){.crow[class*=tier-],.seat[class*=tier-],.crow[class*=tier-]::after,.seat[class*=tier-]::after,.crow[class*=tier-]::before,.seat[class*=tier-]::before{animation:none!important}.crow[class*=tier-]::after,.seat[class*=tier-]::after{display:none}}
 
 .vt-sub .vt-hint{font-size:13px;font-weight:700;color:#475569;white-space:normal;max-width:360px;line-height:1.3}
+@property --rba{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes rbspin{to{--rba:360deg}}
+
+.crow.tier-rb,.seat.tier-rb{border-color:transparent!important;background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.75) 47%,rgba(255,255,255,.2) 53%,transparent 62%) padding-box,linear-gradient(120deg,#FFD6E8 0%,#FFE5C7 18%,#FFF6B8 36%,#D4F7DC 54%,#CDEBFF 72%,#E5D9FF 88%,#FFD6E8 100%) padding-box,conic-gradient(from var(--rba,0deg),#FF4D6D,#FF9F1C,#FFD60A,#2DD881,#2D9CFF,#8B5CF6,#FF4DB8,#FF4D6D) border-box!important;background-size:260% 100%,100% 100%,100% 100%!important;background-repeat:no-repeat!important;animation:sheenrb 3s ease-in-out infinite,rbspin 5s linear infinite!important}
+@keyframes sheenrb{0%{background-position:130% 0,0 0,0 0}55%,100%{background-position:-130% 0,0 0,0 0}}
 </style>
 </head>
 <body>
