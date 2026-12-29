@@ -1411,6 +1411,23 @@ body.fsopen .vtop,body:has(#fs:not([hidden])) .vtop,body.fsopen #presx{display:n
 .nbbot .nbb-gr[aria-pressed=true]{border:1.5px solid var(--acc)!important}
 
 .sytoast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#12344A;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:9998;box-shadow:0 8px 24px #0f172a40}
+
+/* point milestone borders: 20 bronze, 50 silver, 100 gold, 150 rainbow */
+.crow{position:relative}
+.crow[class*=tier-]::after,.seat[class*=tier-]::after{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:4px;pointer-events:none;z-index:2;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.crow[class*=tier-],.seat[class*=tier-]{border-color:transparent!important}
+.tier-cu::after{background:linear-gradient(135deg,#8C4A1E,#E2A06B 30%,#B8692F 55%,#F1C39A 75%,#9A5626)}
+.tier-ag::after{background:linear-gradient(135deg,#7F8A99,#F4F7FB 30%,#A9B3C1 55%,#FFFFFF 72%,#8E99A8)}
+.tier-au::after{background:linear-gradient(135deg,#A8740B,#FFE27A 30%,#E0A81E 55%,#FFF1B0 72%,#B8860B)}
+.tier-rb::after{background:conic-gradient(from var(--rba,0deg),#FF4D4D,#FF9F1C,#FFE03D,#3DDC84,#3BA7FF,#8B5CF6,#FF4DB8,#FF4D4D);animation:rbspin 4s linear infinite}
+.tier-au{box-shadow:0 0 0 0 transparent,0 4px 14px rgba(234,179,8,.35)!important}
+.tier-rb{box-shadow:0 4px 16px rgba(139,92,246,.35)!important}
+@property --rba{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes rbspin{to{--rba:360deg}}
+@media (prefers-reduced-motion:reduce){.tier-rb::after{animation:none}}
+
+.crow[class*=tier-]::after{inset:0;padding:3.5px}
 </style>
 </head>
 <body>
@@ -1692,6 +1709,8 @@ function eggFx(total){overlay(`<div class="aw"><div class="eggo"><div class="ray
 
 /* derived */
 const ptsOf=(c,sid)=>c.log.reduce((a,l)=>l.sid==sid?a+l.pts:a,0);
+const ptTier=p=>p>=150?' tier-rb':p>=100?' tier-au':p>=50?' tier-ag':p>=20?' tier-cu':'';
+const ptTierName=p=>p>=150?'Rainbow':p>=100?'Gold':p>=50?'Silver':p>=20?'Bronze':'';
 const wowCount=c=>c.log.filter(l=>l.pts>0).length;
 const CCARDS=[{id:'k1',name:'Great teamwork',pts:1,ic:'team'},{id:'k2',name:'Lined up quietly',pts:1,ic:'thumb'},{id:'k3',name:'Everyone on task',pts:1,ic:'star'},{id:'k4',name:'All homework in',pts:2,ic:'book'},{id:'k5',name:'Kind and respectful',pts:1,ic:'heart'},{id:'k6',name:'Super quick transition',pts:1,ic:'bolt'},{id:'k7',name:'Too noisy',pts:-1,ic:'chat'},{id:'k8',name:'Messy classroom',pts:-1,ic:'cloud'}];
 const classPts=c=>Math.max(0,(c.clog||[]).reduce((a,l)=>a+l.pts,0));
@@ -1743,7 +1762,7 @@ function seatedOrder(c){const s=seatsOf(c);return s.map.filter(Boolean).concat(s
 let seatMode='arrange',picked=null,layOpen=false;
 function seatBtn(c,sid,slot,award,a){if(!sid)return `<button class="seat empty" data-slot="${slot}" aria-label="Empty seat">${award?'':'Empty'}</button>`;
  const s=c.students.find(x=>x.id==sid),p=ptsOf(c,sid);
- return `<button class="seat ${a[sid]=='A'?'abs':''} ${picked==sid?'picked':''} ${bumped.has(sid)?'bump':''}" data-slot="${slot}" ${award?`data-stu="${sid}"`:`data-sid="${sid}"`}>${S.showG!==false?gb(s):''}${s.tall&&!award&&c.tallTag!==false?'<span class="tallb" title="Tall">↑ Tall</span>':''}${av(s.av,0,s.g)}<b class="nm">${esc(s.name)}</b>${clsTag(s)}<span class="pts ${p<0?'lo':''}">${p}</span></button>`}
+ return `<button class="seat ${a[sid]=='A'?'abs':''} ${picked==sid?'picked':''} ${bumped.has(sid)?'bump':''}${ptTier(p)}" data-slot="${slot}" ${award?`data-stu="${sid}"`:`data-sid="${sid}"`}>${S.showG!==false?gb(s):''}${s.tall&&!award&&c.tallTag!==false?'<span class="tallb" title="Tall">↑ Tall</span>':''}${av(s.av,0,s.g)}<b class="nm">${esc(s.name)}</b>${clsTag(s)}<span class="pts ${p<0?'lo':''}">${p}</span></button>`}
 function seatRoom(c,arrange,noTray){const S2=seatsOf(c),a=c.att[today()]||{},ac=ACROSS[S2.size]||S2.size,teacher=S2.view=='teacher';
  const tables=[];for(let t=0;t<S2.tables;t++)tables.push(t);
  const rows=[];for(let i=0;i<tables.length;i+=S2.cols){const r=tables.slice(i,i+S2.cols);while(r.length<S2.cols)r.push(-1);rows.push(r)}
@@ -1844,7 +1863,7 @@ const LSORT=[['no','Register No.'],['cls','Class'],['row','Row'],['name','Name A
 function clsSorted(c){const st=c.students.slice(),k=c.listSort||'no',num=s=>{const n=parseInt(s.no);return isNaN(n)?1e9:n},nm=(a,b)=>a.name.localeCompare(b.name);
  if(k=='name')st.sort(nm);else if(k=='cls')st.sort((a,b)=>(clsLabel(a.cls)||'~').localeCompare(clsLabel(b.cls)||'~')||num(a)-num(b)||nm(a,b));else st.sort((a,b)=>num(a)-num(b)||nm(a,b));return st}
 function cRow(s,c,abs){const p=ptsOf(c,s.id),on=sel.has(s.id);
- return `<div class="crow${on?' on':''}${abs?' abs':''}"><button class="cck" data-csel="${s.id}" aria-pressed="${on}" aria-label="Select ${esc(s.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+ return `<div class="crow${on?' on':''}${abs?' abs':''}${ptTier(p)}"${ptTierName(p)?` title="${ptTierName(p)} star: ${p} points"`:''}><button class="cck" data-csel="${s.id}" aria-pressed="${on}" aria-label="Select ${esc(s.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
  <button class="cmain" data-stu="${s.id}" aria-label="Give ${esc(s.name)} a card"><span class="cno">${s.no?esc(s.no):''}</span>${av(s.av,0,s.g)}<span class="cnm"><b>${esc(s.name)}</b>${s.cls||abs?`<small>${esc(clsLabel(s.cls)||'')}${abs?`${s.cls?' · ':''}absent`:''}</small>`:''}</span>${S.showG!==false&&s.g?`<i class="gbd ${s.g}" title="${s.g=='B'?'Boy':'Girl'}"></i>`:''}<span class="pts ${p<0?'lo':''} ${bumped.has(s.id)?'bump':''}">${p}</span></button></div>`}
 const cuteEgg=(w,gold)=>`<svg class="cegg" viewBox="0 0 40 46" width="${w}" height="${w*1.15}" aria-hidden="true"><defs><linearGradient id="egG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe17a"/><stop offset="1" stop-color="#ffb627"/></linearGradient></defs><ellipse cx="20" cy="25" rx="16" ry="19.5" fill="${gold?'url(#egG)':'#eef0f6'}" stroke="${gold?'#e59a00':'#d5d9e4'}" stroke-width="1.6"/><ellipse cx="14" cy="16" rx="4" ry="6" fill="#fff" opacity=".6"/>${gold?'<circle cx="14.5" cy="27" r="1.9" fill="#4a2c00"/><circle cx="25.5" cy="27" r="1.9" fill="#4a2c00"/><circle cx="15.2" cy="26.3" r=".6" fill="#fff"/><circle cx="26.2" cy="26.3" r=".6" fill="#fff"/><ellipse cx="11" cy="31" rx="2.6" ry="1.6" fill="#ff8fa3" opacity=".7"/><ellipse cx="29" cy="31" rx="2.6" ry="1.6" fill="#ff8fa3" opacity=".7"/><path d="M17.5 31q2.5 2.4 5 0" fill="none" stroke="#4a2c00" stroke-width="1.5" stroke-linecap="round"/>':''}</svg>`;
 function goalBar(c){const w=classPts(c),g=c.eggGoal,e=Math.floor(w/g),r=w%g,ts=c.rw.tiers,cur=ts.filter(t=>e>=t.from).pop(),nx=ts.find(t=>e<t.from),pend=pendingSpins(c),med={bronze:'🥉',silver:'🥈',gold:'🥇'};
