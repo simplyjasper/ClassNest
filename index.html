@@ -1454,6 +1454,18 @@ body.fsopen .vtop,body:has(#fs:not([hidden])) .vtop,body.fsopen #presx{display:n
 .tier-ag::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z' fill='%238A9AB0' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z' fill='%238A9AB0' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z' fill='%238A9AB0' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E")!important}
 .tier-au::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z' fill='%23F2B300' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z' fill='%23F2B300' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z' fill='%23F2B300' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E")!important}
 .tier-rb::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z' fill='%23A855F7' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z' fill='%233BA7FF' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z' fill='%23FF4DB8' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E")!important}
+
+.ptadj{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 12px}
+.ptadj .ptn{display:inline-flex;align-items:center;background:#f1f3f9;border-radius:12px;padding:3px}
+.ptadj .ptn button{min-width:44px;min-height:44px;font-size:22px;font-weight:800;background:#fff;border-radius:10px}
+.ptadj .ptn input{width:76px;min-height:44px;text-align:center;font-size:20px;font-weight:800;border:0;background:transparent}
+.ptadj .ptq{display:inline-flex;gap:4px}
+.ptadj .ptq button{min-width:44px;min-height:44px;border-radius:10px;font-weight:800;background:#f1f3f9}
+.ptadj .ptgo{min-height:46px;padding:0 16px;border-radius:12px;font-weight:800;font-size:16px}
+.ptadj .ptgo.w{background:#DCFCE7;color:#166534;border:1.5px solid #86EFAC}
+.ptadj .ptgo.n{background:#FFE4E6;color:#9F1239;border:1.5px solid #FDA4AF}
+.ptrst{background:#FFF7ED!important;color:#9A3412!important;border:1.5px solid #FDBA74!important;font-weight:800}
+.ptadj .ptbtns{display:inline-flex;gap:8px;flex-wrap:nowrap}
 </style>
 </head>
 <body>
@@ -1735,12 +1747,12 @@ function eggFx(total){overlay(`<div class="aw"><div class="eggo"><div class="ray
 
 /* derived */
 const ptsOf=(c,sid)=>c.log.reduce((a,l)=>l.sid==sid?a+l.pts:a,0);
-const ptTier=p=>p>=150?' tier-rb':p>=100?' tier-au':p>=50?' tier-ag':p>=20?' tier-cu':'';
-const ptTierName=p=>p>=150?'Rainbow':p>=100?'Gold':p>=50?'Silver':p>=20?'Bronze':'';
+const ptTier=p=>p>=150?' tier-rb':p>=80?' tier-au':p>=30?' tier-ag':p>=10?' tier-cu':'';
+const ptTierName=p=>p>=150?'Rainbow':p>=80?'Gold':p>=30?'Silver':p>=10?'Bronze':'';
 const wowCount=c=>c.log.filter(l=>l.pts>0).length;
 const CCARDS=[{id:'k1',name:'Great teamwork',pts:1,ic:'team'},{id:'k2',name:'Lined up quietly',pts:1,ic:'thumb'},{id:'k3',name:'Everyone on task',pts:1,ic:'star'},{id:'k4',name:'All homework in',pts:2,ic:'book'},{id:'k5',name:'Kind and respectful',pts:1,ic:'heart'},{id:'k6',name:'Super quick transition',pts:1,ic:'bolt'},{id:'k7',name:'Too noisy',pts:-1,ic:'chat'},{id:'k8',name:'Messy classroom',pts:-1,ic:'cloud'}];
 const classPts=c=>Math.max(0,(c.clog||[]).reduce((a,l)=>a+l.pts,0));
-function wn(c,sid){let w=0,n=0,p=0,m=0;c.log.forEach(l=>{if(l.sid!=sid)return;if(l.memo){m++;return}l.pts>0?w++:n++;p+=l.pts});return{w,n,p,m}}
+function wn(c,sid){let w=0,n=0,p=0,m=0;c.log.forEach(l=>{if(l.sid!=sid)return;if(l.memo){m++;return}if(l.adj){p+=l.pts;return}l.pts>0?w++:n++;p+=l.pts});return{w,n,p,m}}
 const PER={today:'Today',week:'This week',month:'This month',all:'All time'};
 function inPer(t,p){if(p=='all')return true;const d=new Date(t),n=new Date();if(p=='today')return d.toDateString()==n.toDateString();
  if(p=='month')return d.getMonth()==n.getMonth()&&d.getFullYear()==n.getFullYear();const m=new Date(n);m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));return d>=m}
@@ -1926,7 +1938,7 @@ function viewClass(){const c=C(),a=c.att[today()]||{};multi=false;
  else if((c.listSort||'no')=='cls'){const g=[];st.forEach(s=>{const k=clsLabel(s.cls)||'No class';let G=g.find(x=>x.k==k);if(!G)g.push(G={k,s:[]});G.s.push(s)});
   body=g.map((G,gi)=>{const all=G.s.every(s=>sel.has(s.id));return `<div class="cgrp band" ${gBand(gi,G.k=='No class'?'#64748B':null)}><h4><button class="cgck" data-cselg="${esc(G.k)}" aria-pressed="${all}">${all?'✓ ':''}${esc(G.k)}</button><span>${G.s.length} student${G.s.length==1?'':'s'}</span></h4><div class="clist${nono}">${G.s.map(s=>cRow(s,c,a[s.id]=='A')).join('')}</div></div>`}).join('')}
  else body=`<div class="clist${nono}">${st.map(s=>cRow(s,c,a[s.id]=='A')).join('')}</div>`;
- const rec=c.log.filter(l=>!l.memo).slice(-10).reverse();
+ const rec=c.log.filter(l=>!l.memo&&!l.adj).slice(-10).reverse();
  const recent=`<div class="recent" aria-label="Recently awarded">${rec.length?rec.map(l=>{const s=c.students.find(x=>x.id==l.sid);if(!s)return'';const k=c.cards.find(x=>x.id==l.cid)||{pts:l.pts};return `<div>${av(s.av,0,s.g)}<span class="ic ${l.pts<0?'no':''}">${icon(k)}</span>${esc(s.name)} <span class="note">${l.pts>0?'+':''}${l.pts}</span></div>`}).join(''):'<div style="animation:none">No cards given yet. Tap a name to give a card, or tick a few students first.</div>'}</div>`;
  const n=sel.size,pres=c.students.filter(s=>a[s.id]!='A').length;
  return `<div class="row"><h2>${esc(c.name)}${c.grade?` <span class="note" style="font-family:Nunito;font-size:16px">${esc(c.grade)}</span>`:''}</h2>
@@ -2214,16 +2226,16 @@ function perLbl(c,p){const r=perRange(p,0);if(p=='today')return new Date().toLoc
  if(p=='month')return new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'});
  const f=c.log.reduce((a,l)=>Math.min(a,l.t),Infinity);return f<Infinity?'Since '+fdm(f):'Everything recorded'}
 function schoolDays(n){const o=[],d=new Date();d.setHours(0,0,0,0);while(o.length<n){if(d.getDay()%6)o.unshift(new Date(d));d.setDate(d.getDate()-1)}return o}
-function dayBars(c,sid,n){return schoolDays(n).map(d=>{const a=d.getTime(),e=a+864e5,dl=c.log.filter(l=>!l.memo&&l.t>=a&&l.t<e&&(!sid||l.sid==sid));return{d,w:dl.filter(l=>l.pts>0).length,n:dl.filter(l=>l.pts<0).length}})}
+function dayBars(c,sid,n){return schoolDays(n).map(d=>{const a=d.getTime(),e=a+864e5,dl=c.log.filter(l=>!l.memo&&!l.adj&&l.t>=a&&l.t<e&&(!sid||l.sid==sid));return{d,w:dl.filter(l=>l.pts>0).length,n:dl.filter(l=>l.pts<0).length}})}
 function trendHTML(days){const dm=Math.max(1,...days.map(x=>Math.max(x.w,x.n)));return `<div class="trend t${days.length}">${days.map(x=>`<div title="${x.d.toDateString()}: ${x.w} Wows, ${x.n} No-nos"><em><i style="height:${x.w/dm*100}%;background:var(--ok)"></i><i style="height:${x.n/dm*100}%;background:var(--tom)"></i></em><span>${'SMTWTFS'[x.d.getDay()]}<br>${x.d.getDate()}</span></div>`).join('')}</div>`}
 const rpn=(s,extra='')=>`<button class="rpn" data-rpt="${s.id}">${av(s.av,0,s.g)}<span>${esc(s.name)}</span>${extra}</button>`;
 function delta(cur,prev,goodUp,unit,p){if(prev==null||cur==null||!PREV[p])return '';const d=cur-prev;if(!d)return `<em class="dl same">same as ${PREV[p]}</em>`;
  const good=goodUp?d>0:d<0;return `<em class="dl ${good?'up':'down'}">${d>0?'▲':'▼'} ${Math.abs(d)}${unit} vs ${PREV[p]}</em>`}
-function repData(c,p){const per=x=>inPer(x.t,p),L=c.log.filter(l=>!l.memo&&per(l));
+function repData(c,p){const per=x=>inPer(x.t,p),L=c.log.filter(l=>!l.memo&&!l.adj&&per(l));
  const open=c.checks.filter(k=>p=='all'||!k.due||inPer(new Date(k.due+'T12:00').getTime(),p)),od=open.filter(isDue);
- const ps=prevSpan(p);let PL=ps?c.log.filter(l=>!l.memo&&l.t>=ps[0]&&l.t<ps[1]):null;if(PL&&!PL.length)PL=null;
+ const ps=prevSpan(p);let PL=ps?c.log.filter(l=>!l.memo&&!l.adj&&l.t>=ps[0]&&l.t<ps[1]):null;if(PL&&!PL.length)PL=null;
  const st=c.students.map(s=>{const my=L.filter(l=>l.sid==s.id),w=my.filter(l=>l.pts>0).length,n=my.filter(l=>l.pts<0).length,pts=my.reduce((a,l)=>a+l.pts,0);
-  const lastW=c.log.filter(l=>l.sid==s.id&&l.pts>0&&!l.memo).reduce((a,l)=>Math.max(a,l.t),0);
+  const lastW=c.log.filter(l=>l.sid==s.id&&l.pts>0&&!l.memo&&!l.adj).reduce((a,l)=>Math.max(a,l.t),0);
   const miss=od.filter(k=>!k.st[s.id]),late=open.filter(k=>k.st[s.id]=='L').length;
   let pr=null;if(PL){const q=PL.filter(l=>l.sid==s.id),pw=q.filter(l=>l.pts>0).length,pn=q.length-pw;pr=pw+pn>=3?Math.round(pw/(pw+pn)*100):null}
   return{s,w,n,pts,ratio:w+n?Math.round(w/(w+n)*100):null,pr,lastW,miss,late,memos:c.log.filter(l=>l.sid==s.id&&l.memo&&per(l)).length}});
@@ -2420,9 +2432,13 @@ function giveSheet(ids){target=ids;rowPend=null;const c=C();const who=ids.length
  ${who?(()=>{const x=wn(c,who.id);return `<div class="stats"><span>${x.w} Wow</span><span>${x.n} No-no</span><span>${x.p} points</span><span>${x.m} memo${x.m==1?'':'s'}</span></div>`})():''}
  <h3 style="font-size:18px;margin-top:8px">Wow cards</h3><div class="cards">${cards.filter(k=>k.pts>0).map(k=>`<button class="w" data-card="${k.id}">${icon(k,'#e0a010')}<em>+${k.pts}</em>${esc(k.name)}</button>`).join('')}</div>
  <h3 style="font-size:18px">No-no cards</h3><div class="cards">${cards.filter(k=>k.pts<0).map(k=>`<button class="n" data-card="${k.id}">${icon(k,'#ff5d47')}<em>${k.pts}</em>${esc(k.name)}</button>`).join('')}</div>
+ <h3 style="font-size:18px">Add or take away points</h3>
+ <div class="ptadj"><span class="seg ptn"><button data-act="ptStep" data-d="-1" aria-label="Fewer points">−</button><input id="ptN" type="number" inputmode="numeric" min="1" max="999" value="${S.ptN||5}" aria-label="Number of points"><button data-act="ptStep" data-d="1" aria-label="More points">+</button></span>
+  <span class="ptq">${[2,5,10,20].map(v=>`<button data-act="ptSet" data-v="${v}">${v}</button>`).join('')}</span>
+  <span class="ptbtns"><button class="w ptgo" data-act="ptGive" data-s="1">＋ Add points</button><button class="n ptgo" data-act="ptGive" data-s="-1">− Take away</button></span></div>
  <details style="margin:6px 0 12px"><summary style="font-weight:800;cursor:pointer;min-height:36px">Open memo</summary><textarea id="memoTx" rows="3" placeholder="Note about important behaviour"></textarea><button class="pri" data-act="saveMemo" style="margin-top:8px">Save memo</button></details>
- <div class="row">${who?`<button data-act="undo">Undo last card</button><button data-hist="${who.id}">History</button>`:''}</div>`)}
-function give(cid){const c=C(),k=c.cards.find(x=>x.id==cid);if(!k)return;const before=Math.floor(classPts(c)/c.eggGoal);const t=Date.now();
+ <div class="row">${who?`<button data-act="undo">Undo last card</button><button data-hist="${who.id}">History</button>`:''}<button class="ptrst" data-act="ptReset">↺ Reset ${who?'points':'their points'} to 0</button></div>`)}
+function give(cid,kk){const c=C(),k=kk||c.cards.find(x=>x.id==cid);if(!k)return;const before=Math.floor(classPts(c)/c.eggGoal);const t=Date.now();
  target.forEach(sid=>c.log.push({t,sid,cid,name:k.name,pts:k.pts}));if(rowPend&&target.length){(c.rowHist=c.rowHist||[]).push({t,k:rowPend.k,label:rowPend.label,card:k.name,pts:k.pts,ids:target.slice()});c.rowHist=c.rowHist.slice(-10)}rowPend=null;if(c.log.length>3000)c.log=c.log.slice(-3000);
  const after=Math.floor(classPts(c)/c.eggGoal);closeSheet();sel.clear();multi=false;save();
  bumped=new Set(target);render();bumped=new Set();
@@ -2930,6 +2946,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(A=='giveSel')giveSheet([...sel]);
  if(A=='giveAll'){const a=c.att[today()]||{};giveSheet(c.students.filter(s=>a[s.id]!='A').map(s=>s.id))}
  if(A=='shuffleSeats'){c.students=shuffle(c.students);save();render()}
+ if(A=='ptStep'||A=='ptSet'){const i=$('#ptN');if(i){let v=A=='ptSet'?+b.dataset.v:(parseInt(i.value)||0)+(+b.dataset.d);i.value=Math.max(1,Math.min(999,v))}return}
+ if(A=='ptGive'){const n=Math.max(1,Math.min(999,parseInt(($('#ptN')||{}).value)||0));if(!n)return;S.ptN=n;const s=+b.dataset.s;give('pts',{id:'pts',name:s>0?'Bonus points':'Points taken away',pts:s*n,ic:s>0?'star':'down'});return}
+ if(A=='ptReset'){const ids=target.slice(),one=ids.length==1&&c.students.find(x=>x.id==ids[0]);confirmSheet(`Reset ${one?esc(one.name)+"'s":ids.length+" students'"} points to 0? Their cards stay in History and Reports.`,()=>{const t=Date.now();let k=0;ids.forEach(sid=>{const tot=ptsOf(c,sid);if(tot){c.log.push({t:t+k++,sid,cid:'reset',name:'Points reset',pts:-tot,adj:1})}});sel.clear();multi=false;save();closeSheet();render();try{syToast(one?esc(one.name)+"'s points are back to 0":'Points reset for '+ids.length+' students')}catch(e){}});return}
  if(A=='undo'){const sid=target[0];for(let i=c.log.length-1;i>=0;i--)if(c.log[i].sid==sid){c.log.splice(i,1);break}save();closeSheet();render()}
  if(A=='allP'){c.att[attDate]={};save();render()}
  if(A=='draw'){const D=drawData(c);let pool=c.students.slice();if(S.noRepeat){let left=pool.filter(s=>!D.drawn.includes(s.id));if(!left.length){D.drawn=[];left=pool}pool=left}
@@ -2938,9 +2957,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(A=='drawRows'){const D=drawData(c),rows=seatRows(c);if(!rows.length){openSheet(`<h2 style="font-size:22px;margin-bottom:8px">No rows yet</h2><p>Seat your students in the <b>Seats</b> tab first, then you can pick one from each row.</p><div class="row"><button class="pri" data-act="close">OK</button></div>`);return}
   drawOut=null;drawRows=rows.map(r=>({label:r.label,sid:null}));render();const btns=document.querySelectorAll('[data-act=draw],[data-act=drawRows]');btns.forEach(x=>x.disabled=true);
   const pools=rows.map(r=>{let p=r.ids;if(S.noRepeat){const l=p.filter(id=>!D.drawn.includes(id));p=l.length?l:p}return p});
-  const fin=pools.map(p=>p[Math.floor(Math.random()*p.length)]),stop=rows.map((_,i)=>14+i*3),last=Math.max(...stop);let n=0,dl=60;
+  const fin=pools.map(p=>p[Math.floor(Math.random()*p.length)]),stop=rows.map(()=>20),last=Math.max(...stop);let n=0,dl=60;
   const show=(i,id)=>{const s=c.students.find(x=>x.id==id),a=$('#drAv'+i),b2=$('#drN'+i);if(s&&a&&b2){a.innerHTML=av(s.av,0,s.g);b2.textContent=s.name}};
-  const go=()=>{n++;rows.forEach((r,i)=>{if(n<stop[i])show(i,r.ids[Math.floor(Math.random()*r.ids.length)]);else if(n==stop[i]){show(i,fin[i]);const a=$('#drAv'+i);a&&a.classList.add('win');beep(true)}});if(n%2)sfx('tick');
+  const go=()=>{n++;rows.forEach((r,i)=>{if(n<stop[i])show(i,r.ids[Math.floor(Math.random()*r.ids.length)]);else if(n==stop[i]){show(i,fin[i]);const a=$('#drAv'+i);a&&a.classList.add('win');i==0&&beep(true)}});if(n%2)sfx('tick');
    if(n<last){dl=Math.min(dl*1.08,180);setTimeout(go,dl)}else{drawRows=rows.map((r,i)=>({label:r.label,sid:fin[i]}));fin.forEach(id=>{D.log.push({t:Date.now(),sid:id});if(S.noRepeat&&!D.drawn.includes(id))D.drawn.push(id)});if(D.log.length>200)D.log=D.log.slice(-200);if(S.noRepeat&&c.students.every(s=>D.drawn.includes(s.id))){}save();confetti(140);render();document.querySelectorAll('.drav').forEach(x=>x.classList.add('win'))}};go();return}
  if(A=='drGive'){const ids=(b.dataset.ids||'').split(',').filter(id=>c.students.some(s=>s.id==id));ids.length&&giveSheet(ids);return}
  if(A=='drawReset'){drawData(c).drawn=[];drawOut=null;drawRows=null;save();render()}
