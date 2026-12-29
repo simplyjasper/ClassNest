@@ -1409,6 +1409,8 @@ body.fsopen .vtop,body:has(#fs:not([hidden])) .vtop,body.fsopen #presx{display:n
 .nbbot .nbb-gr{min-width:116px;justify-content:center;padding:0 16px!important;font-size:14px!important;font-weight:800!important;border-radius:10px!important}
 .nbbot .nbb-gr[aria-pressed=false]{background:#F1F5F9!important;color:#1f2937!important;border:1.5px solid #CBD5E1!important}
 .nbbot .nbb-gr[aria-pressed=true]{border:1.5px solid var(--acc)!important}
+
+.sytoast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#12344A;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:9998;box-shadow:0 8px 24px #0f172a40}
 </style>
 </head>
 <body>
@@ -2437,7 +2439,7 @@ const clsTag=s=>{if(!s)return '';const t=[s.cls?clsLabel(s.cls):'',s.no?'No. '+s
 function parseNames(txt){txt=txt.trim();if(!txt)return[];return (txt.includes('\n')?txt.split('\n'):txt.split(/[,;]\s*(?![bgBG]\b)/)).map(l=>l.trim()).filter(Boolean).map(l=>{let g='',cls='';let t=l.trim();const m=t.match(/^(.*?)[\s,;(-]+(b|g|boy|girl|m|f|male|female)\)?$/i);if(m){const k=m[2].toLowerCase()[0];g=k=='b'||k=='m'?'B':'G';t=m[1].trim()}const c2=splitCls(t);if(c2.cls){t=c2.name;cls=c2.cls;const m2=t.match(/^(.*?)[\s,;(-]+(b|g|boy|girl)\)?$/i);if(m2&&!g){const k=m2[2].toLowerCase()[0];g=k=='b'?'B':'G';t=m2[1].trim()}}return{name:t,g,cls}})}
 let setTab='class';
 function settingsSheet(tabk){if(typeof tabk=='string')setTab=tabk;tmpAvt=C().avType||'animal';const c=C();openSheet(`<div class="row" style="margin:0"><h2 style="font-size:26px">Settings · ${esc(c.name)}</h2><button class="ghost" data-act="close">Close</button></div>
- <div class="stabs seg" role="tablist" aria-label="Settings sections">${[['class','Class'],['stu','Students'],['cards','Student cards'],['egg','Class points & eggs'],['data','Backup']].map(([k,n])=>`<button role="tab" data-stab="${k}" aria-pressed="${setTab==k}">${n}</button>`).join('')}</div>
+ <div class="stabs seg" role="tablist" aria-label="Settings sections">${[['class','Class'],['stu','Students'],['cards','Student cards'],['egg','Class points & eggs'],['data','Sync & backup']].map(([k,n])=>`<button role="tab" data-stab="${k}" aria-pressed="${setTab==k}">${n}</button>`).join('')}</div>
  <section class="stp" data-p="class" ${setTab=='class'?'':'hidden'}>
  <label class="f">Class name<input id="sName" value="${esc(c.name)}"></label>
  <label class="f">Level<select id="sGrade"><option value="">Choose a level</option>${[...[1,2,3,4,5,6].map(n=>'Primary '+n),...[1,2,3,4,5].map(n=>'Secondary '+n)].map(g=>`<option ${c.grade==g?'selected':''}>${g}</option>`).join('')}${c.grade&&!/^(Primary [1-6]|Secondary [1-5])$/.test(c.grade)?`<option selected value="${esc(c.grade)}">${esc(c.grade)}</option>`:''}</select></label>
@@ -2472,6 +2474,7 @@ function settingsSheet(tabk){if(typeof tabk=='string')setTab=tabk;tmpAvt=C().avT
  <div id="tierList">${c.rw.tiers.map((t,i)=>`<div class="tierEd"><div class="row" style="margin:0"><input class="tn" value="${esc(t.name)}" aria-label="Tier name" style="flex:1 1 140px"><label style="display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px">From egg <input class="tf" type="number" min="1" value="${t.from}" style="width:76px"></label></div><textarea rows="4" aria-label="Rewards for ${esc(t.name)}">${esc(t.items.join('\n'))}</textarea></div>`).join('')}</div>
  </section>
  <section class="stp" data-p="data" ${setTab=='data'?'':'hidden'}>
+  ${syBox()}
   <h3 style="margin:4px 0">Backup and restore</h3>
   <p class="note">${SY.ready?'Your classes are saved to your Claude account. A backup file is still a good safety copy.':'Everything is saved in this browser on this device only. Make a backup now and then, especially before clearing browser data or changing devices.'}</p>
   <div class="row"><button class="pri" data-act="bkSave">Download backup</button><label class="btn" style="cursor:pointer">Restore from backup<input type="file" id="bkFile" accept=".json,application/json" hidden></label></div>
@@ -2770,6 +2773,10 @@ document.addEventListener('toggle',e=>{if(e.target.id=='layBox'){layOpen=e.targe
 document.addEventListener('change',e=>{if(e.target.id=='bBg'){bd().bg=e.target.value;bSave();render()}if(e.target.id=='bkFile'&&e.target.files[0]){bkLoad(e.target.files[0]);e.target.value=''}if(e.target.id=='cGoalBar'){C().goalBar=e.target.checked;save();render()}if(e.target.id=='cFame'){C().fame=e.target.checked;save();render()}if(e.target.id=='cRowBar'){C().rowBar=e.target.checked;save();render()}if(e.target.id=='sTallTag'){C().tallTag=e.target.checked;save();render()}if(e.target.id=='sTall'){const c=C();c.tallBack=e.target.checked;if(c.tallBack)tallBack(c);save();render()}if(e.target.id=='bFinger'){S.bFinger=e.target.checked;save();render()}if(e.target.id=='tMin'||e.target.id=='tSec'){const m=Math.max(0,Math.min(180,parseInt($('#tMin').value)||0)),s=Math.max(0,Math.min(59,parseInt($('#tSec').value)||0)),tot=m*60+s;$('#tSec').value=String(s).padStart(2,'0');$('#tMin').value=m;if(tot>0){tLeft=tTotal=tot;S.tLast=tot;save();const v=$('#tVal');v&&(v.style.strokeDashoffset=0);document.querySelectorAll('.tpre [data-tset]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.tset==tot))}}if(e.target.id=='hwDue'){hwForm.due=e.target.value;document.querySelectorAll('[data-hwdue]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.hwdue==e.target.value))}if(e.target.id=='ckSubj'){const c=C(),k=c.checks.find(x=>x.id==c.ckSel);if(k){k.subj=e.target.value.trim().slice(0,30);save();render()}}if(e.target.id=='stuPhoto'&&e.target.files[0]){readPhoto(e.target.files[0]);e.target.value=''}if(e.target.id=='sFit'){S.seatFit=e.target.checked;save();render()}if(e.target.id=='ckDue'){const c=C(),k=c.checks.find(x=>x.id==c.ckSel);if(k){k.due=e.target.value;save();render()}}if(e.target.id=='sShowG'){S.showG=e.target.checked;save();render()}if(e.target.id=='alarmSel'){S.alarm=e.target.value;save();cuteAlarm(true)}if(e.target.id=='s3d'){seatsOf(C()).d3=e.target.checked;save();render()}if(e.target.id=='attDate'){attDate=e.target.value||today();render()}if(e.target.id=='noRepeat'){S.noRepeat=e.target.checked;drawData(C()).drawn=[];save();render()}if(e.target.id=='wRemove'){S.wRemove=e.target.checked;wHi=-1;save();render()}if(e.target.id=='wListSel'){S.wList=e.target.value;wHi=-1;wheelLast='';wLastIds=[];wAng=0;save();render()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=C();
  if(d.act=='bkSave'){bkSave();return}
+ if(d.act=='syNow'||d.act=='syGet'||d.act=='sySend'){const say=t=>{const m=$('#syMsg');m&&(m.textContent=t)};
+  if(d.act=='syNow'){say('Syncing…');(async()=>{try{const c=await syPull();if(c)render();await syPush();syShow();say('Up to date.')}catch(e){say("Couldn't reach your Claude account. Try again in a moment.")}})();return}
+  if(d.act=='syGet'){confirmSheet('Replace the classes on this device with the ones saved in your Claude account?',async()=>{try{const keep=SY.ts;SY.ts={};const c=await syPull();if(c===null){SY.ts=keep;syToast('Your Claude account has no classes saved yet.');return}render();syShow();syToast('Classes loaded from your Claude account')}catch(e){syToast("Couldn't reach your Claude account.")}});return}
+  confirmSheet("Replace the classes in your Claude account with the ones on this device? Your other devices will then get these.",async()=>{SY.sent={};SY.dirty=true;await syPush();syShow();syToast(SY.err?"Couldn't reach your Claude account.":"Sent this device's classes to your Claude account")});return}
  if(d.act=='fsTg'){S.fsHide=!S.fsHide;save();renderFs();return}
  if(d.act=='tabTg'){S.tabHide=!S.tabHide;save();document.body.classList.toggle('tabhide',S.tabHide);return}
  if(d.act=='vhTg'){S.subHide=!S.subHide;save();render();return}
@@ -3510,17 +3517,18 @@ document.addEventListener('keydown',e=>{if(!NBS||e.target.closest('textarea,inpu
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 /* account sync v2: each class is its own record, and its points history is kept one week per record */
-const SY={db:null,id:null,ready:false,sent:{},ts:{},busy:false,again:false,dirty:false,err:'',last:0};
+const syAct=c=>Math.max(0,...(c.log||[]).map(l=>l.t||0),...(c.clog||[]).map(l=>l.t||0));
+const SY={db:null,id:null,ready:false,state:'checking',n:null,sent:{},ts:{},busy:false,again:false,dirty:false,err:'',last:0};
 try{SY.ts=JSON.parse(localStorage.getItem('classcrew-ts')||'{}')||{}}catch(e){SY.ts={}}
 const syKeep=()=>{try{localStorage.setItem('classcrew-ts',JSON.stringify(SY.ts))}catch(e){}};
 const syPath=k=>`data/users/${SY.id}/cn_${k}`;
 const syVal=s=>{if(!s||s.exists===false)return null;const v=typeof s.data=='function'?s.data():s;return v&&v.json?v:null};
 const syWk=t=>{const d=new Date(t||0);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
-function syParts(){const P={},m={...S};delete m.classes;delete m.cur;m.order=S.classes.map(c=>c.id);P.meta=JSON.stringify(m);
+function syParts(){const P={},m={...S};delete m.classes;delete m.cur;m.order=S.classes.map(c=>c.id);m.act=Object.fromEntries(S.classes.map(c=>[c.id,syAct(c)]));P.meta=JSON.stringify(m);
  S.classes.forEach(c=>{const core={...c};delete core.log;delete core.clog;P['c_'+c.id]=JSON.stringify(core);const by={};
   const add=(l,f)=>{const w=syWk(l.t);(by[w]=by[w]||{log:[],clog:[]})[f].push(l)};(c.log||[]).forEach(l=>add(l,'log'));(c.clog||[]).forEach(l=>add(l,'clog'));
   Object.keys(by).forEach(w=>P['l_'+c.id+'_'+w]=JSON.stringify(by[w]))});return P}
-function syStatus(){return !SY.ready?'':SY.err?"Couldn't reach your Claude account just now. Changes are kept on this device and will sync when it's back.":SY.last?'Synced to your Claude account at '+new Date(SY.last).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.':'Saved to your Claude account.'}
+function syStatus(){if(SY.state=='checking')return 'Checking your Claude account…';if(SY.state=='off')return "This copy of ClassNest isn't signed in to Claude, so classes are saved on this device only. Open ClassNest from the Claude app or claude.ai while signed in to sync.";return !SY.ready?'':SY.err?"Couldn't reach your Claude account just now. Changes are kept on this device and will sync when it's back.":SY.last?'Synced to your Claude account at '+new Date(SY.last).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(SY.n!=null?' · '+SY.n+' class'+(SY.n==1?'':'es')+' in your account.':'.'):'Saved to your Claude account.'}
 async function syPush(){if(!SY.ready)return;if(SY.busy){SY.again=true;return}SY.busy=true;
  try{const P=syParts(),now=Date.now(),gone=Object.keys(SY.sent).filter(k=>!(k in P));let ch=SY.dirty||gone.length>0;
   for(const k in P)if(P[k]!==SY.sent[k]){SY.ts[k]=now;ch=true}
@@ -3528,7 +3536,7 @@ async function syPush(){if(!SY.ready)return;if(SY.busy){SY.again=true;return}SY.
   for(const k in P){if(k=='meta'||P[k]===SY.sent[k])continue;await SY.db.doc(syPath(k)).set({json:P[k],t:SY.ts[k]});SY.sent[k]=P[k]}
   for(const k of gone){try{await SY.db.doc(syPath(k)).delete()}catch(e){}delete SY.sent[k];delete SY.ts[k]}
   const parts={};for(const k in P)if(k!='meta')parts[k]=SY.ts[k]||now;SY.ts.meta=now;
-  await SY.db.doc(syPath('meta')).set({json:P.meta,t:now,parts:JSON.stringify(parts)});SY.sent.meta=P.meta;SY.dirty=false;SY.err='';SY.last=Date.now();syKeep()}
+  await SY.db.doc(syPath('meta')).set({json:P.meta,t:now,parts:JSON.stringify(parts)});SY.sent.meta=P.meta;SY.dirty=false;SY.err='';SY.last=Date.now();SY.n=S.classes.length;syKeep()}
  catch(e){SY.err='x';clearTimeout(SY.rt);SY.rt=setTimeout(syPush,30000)}
  finally{SY.busy=false;const n=$('#syncNote');n&&(n.textContent=syStatus());if(SY.again){SY.again=false;syPush()}}}
 async function syPull(){const mv=syVal(await SY.db.doc(syPath('meta')).get());if(!mv)return null;
@@ -3537,25 +3545,30 @@ async function syPull(){const mv=syVal(await SY.db.doc(syPath('meta')).get());if
  if((mv.t||0)>(SY.ts.meta||0)){const m=JSON.parse(mv.json),order=m.order||[];delete m.order;
   Object.keys(S).forEach(k=>{if(k!='classes'&&k!='cur')delete S[k]});Object.assign(S,m);
   const list=order.map(id=>byId[id]||{id,log:[],clog:[]});
-  S.classes.forEach(c=>{if(!order.includes(c.id)&&(SY.ts['c_'+c.id]||0)>(mv.t||0))list.push(c)});
+  S.classes.forEach(c=>{if(!order.includes(c.id)&&(!(('c_'+c.id) in SY.ts)||(SY.ts['c_'+c.id]||0)>(mv.t||0))&&!c.sample)list.push(c)});SY.ract=m.act||{};SY.n=order.length;
   S.classes=list;SY.ts.meta=mv.t;changed=true}
- for(const c of S.classes){const k='c_'+c.id;
+ if(!SY.ract)SY.ract=(JSON.parse(mv.json).act)||{};if(SY.n==null)SY.n=(JSON.parse(mv.json).order||[]).length;
+ for(const c of S.classes){const k='c_'+c.id;if(!(k in SY.ts)&&c.students&&!c.sample&&syAct(c)>(SY.ract[c.id]||0)){c._keep=1;continue}
   if((rp[k]||0)>(SY.ts[k]||0)||!c.students){const v=await get(k);if(v){const core=JSON.parse(v.json);Object.keys(c).forEach(x=>{if(x!='log'&&x!='clog')delete c[x]});Object.assign(c,core);c.log=c.log||[];c.clog=c.clog||[];SY.ts[k]=v.t||rp[k];changed=true}}
   for(const pk of Object.keys(rp).filter(x=>x.startsWith('l_'+c.id+'_')))if((rp[pk]||0)>(SY.ts[pk]||0)){const v=await get(pk);if(!v)continue;const w=pk.slice(pk.lastIndexOf('_')+1),d=JSON.parse(v.json);
    c.log=(c.log||[]).filter(l=>syWk(l.t)!=w).concat(d.log||[]).sort((a,b)=>a.t-b.t);c.clog=(c.clog||[]).filter(l=>syWk(l.t)!=w).concat(d.clog||[]).sort((a,b)=>a.t-b.t);SY.ts[pk]=v.t||rp[pk];changed=true}
   Object.keys(loc).filter(x=>x.startsWith('l_'+c.id+'_')&&!(x in rp)&&(SY.ts[x]||0)<=(mv.t||0)).forEach(pk=>{const w=pk.slice(pk.lastIndexOf('_')+1);c.log=(c.log||[]).filter(l=>syWk(l.t)!=w);c.clog=(c.clog||[]).filter(l=>syWk(l.t)!=w);delete SY.ts[pk];changed=true})}
- S.classes=S.classes.filter(c=>c.students);if(!S.classes.length)return null;
+ const kept=S.classes.filter(c=>c._keep).map(c=>c.id);S.classes.forEach(c=>delete c._keep);S.classes=S.classes.filter(c=>c.students);if(!S.classes.length)return null;
  const ci=S.classes.findIndex(c=>c.id==curId);S.cur=ci<0?Math.min(S.cur||0,S.classes.length-1):ci;
- const now=syParts();SY.sent={};for(const k in now){if(k=='meta'){if((SY.ts.meta||0)<=(mv.t||0))SY.sent.meta=now.meta;continue}if((rp[k]||0)>=(SY.ts[k]||0)&&k in rp)SY.sent[k]=now[k]}
+ const now=syParts();SY.sent={};for(const k in now){if(k=='meta'){if((SY.ts.meta||0)<=(mv.t||0))SY.sent.meta=now.meta;continue}if((rp[k]||0)>=(SY.ts[k]||0)&&k in rp&&!kept.some(id=>k.startsWith('c_'+id)||k.startsWith('l_'+id+'_')))SY.sent[k]=now[k]}if(kept.length)SY.dirty=true;
  for(const k in rp)if(!(k in now))SY.sent[k]='';
  if(changed){migrate();try{localStorage.setItem('classcrew',JSON.stringify(S))}catch(e){}}syKeep();return changed}
-(async()=>{try{const d=await claude.use('db'),u=await claude.use('user');if(!d||!u)return;const id=await u.id();if(!id)return;SY.db=d;SY.id=id;
- let changed=await syPull();
- if(changed===null){const os=syVal(await d.doc('data/users/'+id+'/state').get());if(os&&!SY.ts.meta){S=JSON.parse(os.json);migrate();try{localStorage.setItem('classcrew',os.json)}catch(e){}changed=true}SY.sent={}}
- SY.ready=true;if(changed)render();syPush();
+async function syStart(){try{const d=await claude.use('db'),u=await claude.use('user');const id=d&&u?await u.id():null;if(!id){SY.state='off';syShow();return}SY.db=d;SY.id=id;
+ let changed;try{changed=await syPull()}catch(e){SY.err='x';SY.state='retry';syShow();setTimeout(syStart,20000);return}
+ if(changed===null){const os=syVal(await d.doc('data/users/'+id+'/state').get());if(os&&!SY.ts.meta){const O=JSON.parse(os.json),la=x=>Math.max(0,...(x.classes||[]).map(syAct)),onlySample=S.classes.every(c=>c.sample);if(onlySample||la(O)>=la(S)){S=O;migrate();try{localStorage.setItem('classcrew',os.json)}catch(e){}changed=true}}SY.sent={}}
+ SY.ready=true;SY.state='ok';if(changed){render();syToast('Classes loaded from your Claude account')}syPush();syShow();
  try{d.doc(syPath('meta')).onSnapshot(s=>{const v=syVal(s);if(v&&(v.t||0)>(SY.ts.meta||0)&&!SY.busy&&!SY.dirty)syPull().then(c=>{if(c)render()}).catch(()=>{})})}catch(e){}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&SY.ready&&!SY.busy&&!SY.dirty)syPull().then(c=>{if(c)render()}).catch(()=>{})});
-}catch(e){SY.err='x'}})();
+}catch(e){SY.err='x';SY.state='retry';syShow();setTimeout(syStart,20000)}}
+function syToast(t){try{const d=document.createElement('div');d.className='sytoast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}catch(e){}}
+function syShow(){const n=$('#syncNote');n&&(n.textContent=syStatus());const b=$('#syncBox');b&&(b.outerHTML=syBox())}
+function syBox(){return `<div id="syncBox" class="card" style="margin:0 0 14px"><h3 style="margin:0 0 4px">Sync with your Claude account</h3><p class="note" style="margin:0 0 8px">${esc(syStatus())}</p>${SY.ready?`<div class="row"><button data-act="syNow">Sync now</button><button data-act="syGet">Get classes from my account</button><button data-act="sySend">Send this device's classes</button></div><p class="note" id="syMsg" aria-live="polite" style="margin:6px 0 0"></p>`:''}</div>`}
+setTimeout(syStart,0);
 
 }
 </script>
