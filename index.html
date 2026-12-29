@@ -3569,7 +3569,7 @@ async function syPull(){const mv=syVal(await SY.db.doc(syPath('meta')).get());if
  if(changed){migrate();try{localStorage.setItem('classcrew',JSON.stringify(S))}catch(e){}}syKeep();return changed}
 /* Firebase sync for copies of ClassNest that run outside Claude (for example on GitHub Pages).
    Paste the web app config from the Firebase console here to switch it on. */
-const FB_CONFIG=null;
+const FB_CONFIG={apiKey:"AIzaSyC6zoB84j_IUJH_F28-Pt1_hxhliO6xI48",authDomain:"classnest-abb86.firebaseapp.com",databaseURL:"https://classnest-abb86-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"classnest-abb86",storageBucket:"classnest-abb86.firebasestorage.app",messagingSenderId:"879898500808",appId:"1:879898500808:web:9a643f96ed83ee011b8ffd"};
 const FBV='10.12.2',FBU=n=>`https://www.gstatic.com/firebasejs/${FBV}/firebase-${n}.js`;
 function fbUse(){if(!FB_CONFIG)return Promise.resolve(null);if(fbUse.p)return fbUse.p;fbUse.p=(async()=>{try{
   const [A,U,F]=await Promise.all([import(FBU('app')),import(FBU('auth')),import(FBU('firestore'))]);
