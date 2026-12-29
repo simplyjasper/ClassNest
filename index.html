@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClassNest</title>
+<meta name="claude:search" content="A cheerful classroom management app for primary school teachers on iPad. Award points to students and rows, plan seating charts, track homework and checklists, run classroom timers and random pickers, and annotate PDF worksheets with an Apple Pencil. Bright tropical aqua design with cute student avatars, like ClassDojo.">
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1489,7 +1490,7 @@ function migrate(){S.classes.forEach(c=>{if(c.sample&&c.eggGoal==20)c.eggGoal=10
 let tab='class',sel=new Set(),multi=false,db=null,docRef=null,saveT=null;
 const C=()=>S.classes[S.cur]||S.classes[0];
 function save(){try{localStorage.setItem('classcrew',JSON.stringify(S))}catch(e){}
- if(docRef){clearTimeout(saveT);saveT=setTimeout(()=>{docRef.set({json:JSON.stringify(S),at:Date.now()}).catch(()=>{})},900)}}
+ clearTimeout(saveT);saveT=setTimeout(()=>{try{syPush()}catch(e){}},1200)}
 
 /* critter avatars */
 const COLS=['#ff8a5b','#5bc0eb','#9bc53d','#c38dff','#ff6f91','#ffc93c','#2ec4b6','#f7a072','#7d8cff','#e86a92'];
@@ -2472,11 +2473,11 @@ function settingsSheet(tabk){if(typeof tabk=='string')setTab=tabk;tmpAvt=C().avT
  </section>
  <section class="stp" data-p="data" ${setTab=='data'?'':'hidden'}>
   <h3 style="margin:4px 0">Backup and restore</h3>
-  <p class="note">${docRef?'Your classes are saved to your Claude account. A backup file is still a good safety copy.':'Everything is saved in this browser on this device only. Make a backup now and then, especially before clearing browser data or changing devices.'}</p>
+  <p class="note">${SY.ready?'Your classes are saved to your Claude account. A backup file is still a good safety copy.':'Everything is saved in this browser on this device only. Make a backup now and then, especially before clearing browser data or changing devices.'}</p>
   <div class="row"><button class="pri" data-act="bkSave">Download backup</button><label class="btn" style="cursor:pointer">Restore from backup<input type="file" id="bkFile" accept=".json,application/json" hidden></label></div>
   <p class="note" id="bkMsg">The backup includes all classes, students, points, homework, checklists, and your Notes library with its PDFs and writing.</p>
  </section>
- <div class="savebar"><button class="pri" data-act="saveSet">Save changes</button><span class="note">${docRef?'Saved to your Claude account, so it follows you across devices.':'Saved in this browser only.'}</span></div>`)}
+ <div class="savebar"><button class="pri" data-act="saveSet">Save changes</button><span class="note">${SY.ready?`<span id="syncNote">${syStatus()}</span> It follows you across devices.`:'Saved in this browser only.'}</span></div>`)}
 async function iall(st){const d=await idb();if(!d)return[];return new Promise(r=>{const out=[];try{const q=d.transaction(st).objectStore(st).openCursor();q.onsuccess=()=>{const x=q.result;if(!x)return r(out);out.push([x.key,x.value]);x.continue()};q.onerror=()=>r(out)}catch(e){r(out)}})}
 const b64of=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});
 async function enc(v){if(v instanceof Blob)return{__blob:await b64of(v)};if(v instanceof ArrayBuffer||ArrayBuffer.isView(v))return{__blob:await b64of(new Blob([v]))};if(Array.isArray(v)){const o=[];for(const x of v)o.push(await enc(x));return o}if(v&&typeof v=='object'){const o={};for(const k in v)o[k]=await enc(v[k]);return o}return v}
@@ -3508,10 +3509,54 @@ addEventListener('resize',()=>{if(NBS){clearTimeout(nbLayout.t);nbLayout.t=setTi
 document.addEventListener('keydown',e=>{if(!NBS||e.target.closest('textarea,input'))return;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=='z'){e.preventDefault();const bt=document.querySelector(`[data-n="${e.shiftKey?'redo':'undo'}"]`);bt&&!bt.disabled&&bt.click()}});
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-/* account sync */
-(async()=>{try{const d=await claude.use('db'),u=await claude.use('user');if(!d||!u)return;const id=await u.id();if(!id)return;
- docRef=d.doc('data/users/'+id+'/state');const snap=await docRef.get();const val=snap&&(snap.data?snap.data():snap);
- if(val&&val.json){S=JSON.parse(val.json);migrate();try{localStorage.setItem('classcrew',val.json)}catch(e){}render()}else{save()}}catch(e){docRef=null}})();
+/* account sync v2: each class is its own record, and its points history is kept one week per record */
+const SY={db:null,id:null,ready:false,sent:{},ts:{},busy:false,again:false,dirty:false,err:'',last:0};
+try{SY.ts=JSON.parse(localStorage.getItem('classcrew-ts')||'{}')||{}}catch(e){SY.ts={}}
+const syKeep=()=>{try{localStorage.setItem('classcrew-ts',JSON.stringify(SY.ts))}catch(e){}};
+const syPath=k=>`data/users/${SY.id}/cn_${k}`;
+const syVal=s=>{if(!s||s.exists===false)return null;const v=typeof s.data=='function'?s.data():s;return v&&v.json?v:null};
+const syWk=t=>{const d=new Date(t||0);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+function syParts(){const P={},m={...S};delete m.classes;delete m.cur;m.order=S.classes.map(c=>c.id);P.meta=JSON.stringify(m);
+ S.classes.forEach(c=>{const core={...c};delete core.log;delete core.clog;P['c_'+c.id]=JSON.stringify(core);const by={};
+  const add=(l,f)=>{const w=syWk(l.t);(by[w]=by[w]||{log:[],clog:[]})[f].push(l)};(c.log||[]).forEach(l=>add(l,'log'));(c.clog||[]).forEach(l=>add(l,'clog'));
+  Object.keys(by).forEach(w=>P['l_'+c.id+'_'+w]=JSON.stringify(by[w]))});return P}
+function syStatus(){return !SY.ready?'':SY.err?"Couldn't reach your Claude account just now. Changes are kept on this device and will sync when it's back.":SY.last?'Synced to your Claude account at '+new Date(SY.last).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.':'Saved to your Claude account.'}
+async function syPush(){if(!SY.ready)return;if(SY.busy){SY.again=true;return}SY.busy=true;
+ try{const P=syParts(),now=Date.now(),gone=Object.keys(SY.sent).filter(k=>!(k in P));let ch=SY.dirty||gone.length>0;
+  for(const k in P)if(P[k]!==SY.sent[k]){SY.ts[k]=now;ch=true}
+  if(!ch)return;SY.dirty=true;syKeep();
+  for(const k in P){if(k=='meta'||P[k]===SY.sent[k])continue;await SY.db.doc(syPath(k)).set({json:P[k],t:SY.ts[k]});SY.sent[k]=P[k]}
+  for(const k of gone){try{await SY.db.doc(syPath(k)).delete()}catch(e){}delete SY.sent[k];delete SY.ts[k]}
+  const parts={};for(const k in P)if(k!='meta')parts[k]=SY.ts[k]||now;SY.ts.meta=now;
+  await SY.db.doc(syPath('meta')).set({json:P.meta,t:now,parts:JSON.stringify(parts)});SY.sent.meta=P.meta;SY.dirty=false;SY.err='';SY.last=Date.now();syKeep()}
+ catch(e){SY.err='x';clearTimeout(SY.rt);SY.rt=setTimeout(syPush,30000)}
+ finally{SY.busy=false;const n=$('#syncNote');n&&(n.textContent=syStatus());if(SY.again){SY.again=false;syPush()}}}
+async function syPull(){const mv=syVal(await SY.db.doc(syPath('meta')).get());if(!mv)return null;
+ const rp=JSON.parse(mv.parts||'{}'),loc=syParts(),get=async k=>syVal(await SY.db.doc(syPath(k)).get());let changed=false;
+ const curId=C()&&C().id,byId=Object.fromEntries(S.classes.map(c=>[c.id,c]));
+ if((mv.t||0)>(SY.ts.meta||0)){const m=JSON.parse(mv.json),order=m.order||[];delete m.order;
+  Object.keys(S).forEach(k=>{if(k!='classes'&&k!='cur')delete S[k]});Object.assign(S,m);
+  const list=order.map(id=>byId[id]||{id,log:[],clog:[]});
+  S.classes.forEach(c=>{if(!order.includes(c.id)&&(SY.ts['c_'+c.id]||0)>(mv.t||0))list.push(c)});
+  S.classes=list;SY.ts.meta=mv.t;changed=true}
+ for(const c of S.classes){const k='c_'+c.id;
+  if((rp[k]||0)>(SY.ts[k]||0)||!c.students){const v=await get(k);if(v){const core=JSON.parse(v.json);Object.keys(c).forEach(x=>{if(x!='log'&&x!='clog')delete c[x]});Object.assign(c,core);c.log=c.log||[];c.clog=c.clog||[];SY.ts[k]=v.t||rp[k];changed=true}}
+  for(const pk of Object.keys(rp).filter(x=>x.startsWith('l_'+c.id+'_')))if((rp[pk]||0)>(SY.ts[pk]||0)){const v=await get(pk);if(!v)continue;const w=pk.slice(pk.lastIndexOf('_')+1),d=JSON.parse(v.json);
+   c.log=(c.log||[]).filter(l=>syWk(l.t)!=w).concat(d.log||[]).sort((a,b)=>a.t-b.t);c.clog=(c.clog||[]).filter(l=>syWk(l.t)!=w).concat(d.clog||[]).sort((a,b)=>a.t-b.t);SY.ts[pk]=v.t||rp[pk];changed=true}
+  Object.keys(loc).filter(x=>x.startsWith('l_'+c.id+'_')&&!(x in rp)&&(SY.ts[x]||0)<=(mv.t||0)).forEach(pk=>{const w=pk.slice(pk.lastIndexOf('_')+1);c.log=(c.log||[]).filter(l=>syWk(l.t)!=w);c.clog=(c.clog||[]).filter(l=>syWk(l.t)!=w);delete SY.ts[pk];changed=true})}
+ S.classes=S.classes.filter(c=>c.students);if(!S.classes.length)return null;
+ const ci=S.classes.findIndex(c=>c.id==curId);S.cur=ci<0?Math.min(S.cur||0,S.classes.length-1):ci;
+ const now=syParts();SY.sent={};for(const k in now){if(k=='meta'){if((SY.ts.meta||0)<=(mv.t||0))SY.sent.meta=now.meta;continue}if((rp[k]||0)>=(SY.ts[k]||0)&&k in rp)SY.sent[k]=now[k]}
+ for(const k in rp)if(!(k in now))SY.sent[k]='';
+ if(changed){migrate();try{localStorage.setItem('classcrew',JSON.stringify(S))}catch(e){}}syKeep();return changed}
+(async()=>{try{const d=await claude.use('db'),u=await claude.use('user');if(!d||!u)return;const id=await u.id();if(!id)return;SY.db=d;SY.id=id;
+ let changed=await syPull();
+ if(changed===null){const os=syVal(await d.doc('data/users/'+id+'/state').get());if(os&&!SY.ts.meta){S=JSON.parse(os.json);migrate();try{localStorage.setItem('classcrew',os.json)}catch(e){}changed=true}SY.sent={}}
+ SY.ready=true;if(changed)render();syPush();
+ try{d.doc(syPath('meta')).onSnapshot(s=>{const v=syVal(s);if(v&&(v.t||0)>(SY.ts.meta||0)&&!SY.busy&&!SY.dirty)syPull().then(c=>{if(c)render()}).catch(()=>{})})}catch(e){}
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&SY.ready&&!SY.busy&&!SY.dirty)syPull().then(c=>{if(c)render()}).catch(()=>{})});
+}catch(e){SY.err='x'}})();
+
 }
 </script>
 <div id="ja-copyright" style="position:fixed;right:8px;bottom:6px;z-index:2147483647;font:11px/1.2 system-ui,-apple-system,sans-serif;color:#555;background:rgba(255,255,255,.75);padding:2px 6px;border-radius:6px;pointer-events:none;">© 2027 Jasper Ang</div>
